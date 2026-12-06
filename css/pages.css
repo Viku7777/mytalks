@@ -112,7 +112,7 @@ body:has(.cookie-banner.is-visible) .wa-float {
   position: relative;
   z-index: 1;
   max-width: none;
-  padding: 38vh 0 2rem;
+  padding: 16vh 0 1.5rem;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -186,7 +186,7 @@ body:has(.cookie-banner.is-visible) .wa-float {
 .home-hero__note {
   color: #525252;
   font-size: 0.9375rem;
-  margin-bottom: var(--space-8);
+  margin-bottom: 0.75rem;
   max-width: 28rem;
   line-height: 1.5;
 }
@@ -195,6 +195,10 @@ body:has(.cookie-banner.is-visible) .wa-float {
   .home-hero__sub {
     font-size: 1.125rem;
     margin-bottom: var(--space-3);
+  }
+
+  .home-hero__note {
+    margin-bottom: var(--space-8);
   }
 }
 

@@ -223,25 +223,19 @@
     } catch (hintErr) {
       sessionHint = null;
     }
-    if (sessionHint && sessionHint.uid) showBookingUI();
+    showBookingUI();
 
     var authReady = waitForAuth().then(async function (readyAuth) {
       Auth = readyAuth;
-      if (!readyAuth || !readyAuth.requireAuth) {
-        var base = window.MyTalksBase || "..";
-        var next = encodeURIComponent(window.location.pathname + window.location.search);
-        var loadingTitle = document.querySelector(".booking-loading__title");
-        var loadingText = document.querySelector(".booking-loading__text");
-        if (loadingTitle) loadingTitle.textContent = "Redirecting to sign in";
-        if (loadingText) {
-          loadingText.textContent = "You need an account to book. Taking you to login…";
+      var signedIn = null;
+      if (readyAuth && readyAuth.ready) {
+        try {
+          signedIn = await readyAuth.ready;
+        } catch (authErr) {
+          signedIn = readyAuth.getUser ? readyAuth.getUser() : null;
         }
-        window.location.href = base + "/pages/login?next=" + next;
-        return null;
       }
-      var signedIn = await readyAuth.requireAuth();
       if (!signedIn) return null;
-      showBookingUI();
       prefillContact(form, readyAuth);
       if (phoneInput && typeof updateSummary === "function") {
         fillPhoneFromProfile(phoneInput, readyAuth).then(function () {
@@ -290,10 +284,6 @@
     }
 
     advisors = await window.MyTalksData.getAdvisors();
-    if (!sessionHint || !sessionHint.uid) {
-      var gateUser = await authReady;
-      if (!gateUser) return;
-    }
     document.addEventListener("mytalks:advisors-updated", function (event) {
       if (!event.detail || !event.detail.length) return;
       var keep = advisorPicker ? advisorPicker.value : "";
@@ -1516,6 +1506,40 @@
       return startProblem(new Date()).text;
     }
 
+    function restoreBookingDraft() {
+      var raw = "";
+      try {
+        raw = sessionStorage.getItem("mytalks-booking-draft") || "";
+        if (raw) sessionStorage.removeItem("mytalks-booking-draft");
+      } catch (err) {
+        return;
+      }
+      if (!raw) return;
+      var draft;
+      try {
+        draft = JSON.parse(raw);
+      } catch (err) {
+        return;
+      }
+      if (advisorPicker && draft.advisor) advisorPicker.value = draft.advisor;
+      if (dateInput && draft.date) dateInput.value = draft.date;
+      if (timeInput && draft.start) timeInput.value = draft.start;
+      if (draft.mode) {
+        var modeInput = form.querySelector('[name="mode"][value="' + draft.mode + '"]');
+        if (modeInput) modeInput.checked = true;
+      }
+      if (draft.duration && durationHost) {
+        var durationInput = durationHost.querySelector(
+          '[name="duration"][value="' + draft.duration + '"]'
+        );
+        if (durationInput) durationInput.checked = true;
+      }
+      if (couponInput && draft.coupon) couponInput.value = draft.coupon;
+      if (emailInput && draft.email) emailInput.value = draft.email;
+      if (phoneInput && draft.phone) phoneInput.value = draft.phone;
+      if (typeof paintDatePicker === "function") paintDatePicker();
+    }
+
     form.addEventListener("submit", async function (e) {
       e.preventDefault();
       if (form.querySelector("[name=website]").value) return;
@@ -1529,7 +1553,33 @@
       if (!contact) return;
 
       const sessionUser = (await authReady) || (Auth && Auth.getUser ? Auth.getUser() : null);
-      if (!sessionUser) return;
+      if (!sessionUser) {
+        try {
+          sessionStorage.setItem(
+            "mytalks-booking-draft",
+            JSON.stringify({
+              advisor: selectedAdvisorId(),
+              date: dateInput ? dateInput.value : "",
+              start: timeInput ? timeInput.value : "",
+              duration: String(selectedDuration() || ""),
+              mode: selectedMode(),
+              coupon: couponInput ? couponInput.value : "",
+              email: contact.email,
+              phone: contact.phone,
+            })
+          );
+        } catch (draftErr) {
+          /* the login page can still return them to booking */
+        }
+        if (Auth && Auth.requireAuth) {
+          await Auth.requireAuth();
+          return;
+        }
+        var nextPath = window.location.pathname + window.location.search;
+        window.location.href =
+          (window.MyTalksBase || "..") + "/pages/login?next=" + encodeURIComponent(nextPath);
+        return;
+      }
       const advisor = currentAdvisor();
       const coupon = (couponInput.value || "").trim().toUpperCase();
       var quote = await resolveCoupon(priceFor(), coupon);
@@ -1817,6 +1867,7 @@
       });
     });
 
+    restoreBookingDraft();
     refreshTimer();
     updateSummary();
     setInterval(refreshTimer, 1000);

@@ -609,12 +609,13 @@
       recordSignedIn();
       return;
     }
-    if (key === "index" && !hinted) {
+    if (!hinted) {
       var sendGuest = function () {
         postVisit(key, "");
       };
-      if (window.requestIdleCallback) requestIdleCallback(sendGuest, { timeout: 1500 });
-      else setTimeout(sendGuest, 400);
+      if (key === "index" && window.requestIdleCallback) requestIdleCallback(sendGuest, { timeout: 1500 });
+      else if (key === "index") setTimeout(sendGuest, 400);
+      else sendGuest();
       return;
     }
     if (key === "index") return;

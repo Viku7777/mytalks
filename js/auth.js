@@ -921,48 +921,8 @@
   }
 
   function bindBookingAuthGate() {
-    document.addEventListener(
-      "click",
-      function (e) {
-        var link =
-          e.target && e.target.closest
-            ? e.target.closest("a[href*='book-session']")
-            : null;
-        if (!link) return;
-        // Allow modified clicks (new tab, etc.)
-        if (
-          e.defaultPrevented ||
-          e.button !== 0 ||
-          e.metaKey ||
-          e.ctrlKey ||
-          e.shiftKey ||
-          e.altKey
-        ) {
-          return;
-        }
-        // Signed-in users book normally.
-        if (currentUser) return;
-        // Auth still resolving — let book-session.html enforce requireAuth.
-        if (!ready) return;
-
-        e.preventDefault();
-        var href = link.getAttribute("href") || "";
-        var absolute;
-        try {
-          absolute = new URL(href, window.location.href);
-        } catch (err) {
-          absolute = null;
-        }
-        var nextPath = absolute
-          ? absolute.pathname + absolute.search
-          : href;
-        storeAuthNext(nextPath);
-        var base = window.MyTalksBase || ".";
-        window.location.href =
-          base + "/pages/login?next=" + encodeURIComponent(nextPath);
-      },
-      true
-    );
+    // Guests open the booking page and choose a session first.
+    // Sign-in happens when they press Pay, inside booking.js.
   }
 
   function finishRedirectHandled() {

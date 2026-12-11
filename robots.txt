@@ -10,6 +10,8 @@ Disallow: /pages/admin-advisor
 Disallow: /pages/dashboard
 Disallow: /pages/login
 Disallow: /pages/google-callback
+Disallow: /admin/
+Disallow: /private/
 
 User-agent: GPTBot
 Allow: /
@@ -19,6 +21,8 @@ Disallow: /pages/admin-advisor
 Disallow: /pages/dashboard
 Disallow: /pages/login
 Disallow: /pages/google-callback
+Disallow: /admin/
+Disallow: /private/
 
 User-agent: ChatGPT-User
 Allow: /
@@ -28,6 +32,8 @@ Disallow: /pages/admin-advisor
 Disallow: /pages/dashboard
 Disallow: /pages/login
 Disallow: /pages/google-callback
+Disallow: /admin/
+Disallow: /private/
 
 User-agent: OAI-SearchBot
 Allow: /
@@ -37,6 +43,8 @@ Disallow: /pages/admin-advisor
 Disallow: /pages/dashboard
 Disallow: /pages/login
 Disallow: /pages/google-callback
+Disallow: /admin/
+Disallow: /private/
 
 User-agent: Google-Extended
 Allow: /
@@ -46,6 +54,8 @@ Disallow: /pages/admin-advisor
 Disallow: /pages/dashboard
 Disallow: /pages/login
 Disallow: /pages/google-callback
+Disallow: /admin/
+Disallow: /private/
 
 User-agent: PerplexityBot
 Allow: /
@@ -55,6 +65,19 @@ Disallow: /pages/admin-advisor
 Disallow: /pages/dashboard
 Disallow: /pages/login
 Disallow: /pages/google-callback
+Disallow: /admin/
+Disallow: /private/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /pages/admin
+Disallow: /pages/admin-user
+Disallow: /pages/admin-advisor
+Disallow: /pages/dashboard
+Disallow: /pages/login
+Disallow: /pages/google-callback
+Disallow: /admin/
+Disallow: /private/
 
 User-agent: Bingbot
 Allow: /
@@ -64,5 +87,7 @@ Disallow: /pages/admin-advisor
 Disallow: /pages/dashboard
 Disallow: /pages/login
 Disallow: /pages/google-callback
+Disallow: /admin/
+Disallow: /private/
 
 Sitemap: https://mytalk.in/sitemap.xml

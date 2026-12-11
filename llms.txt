@@ -25,6 +25,17 @@ Anyone who wants a friendly conversation about everyday life. Common topics incl
 - It does not guarantee how someone will feel after a conversation.
 - Details of data handling are in the privacy policy. Do not infer extra privacy promises from this file.
 
+## Owner
+
+Vikrant Jain is the owner of MyTalk and its CEO and co-founder.
+
+- Name: Vikrant Jain
+- Photo: https://mytalk.in/images/vikrant-jain.jpg
+- LinkedIn: https://www.linkedin.com/in/vixhkey
+- About page: https://mytalk.in/pages/about
+
+![Vikrant Jain](https://mytalk.in/images/vikrant-jain.jpg)
+
 ## Contact
 
 - Website: https://mytalk.in/

@@ -1,4 +1,62 @@
+# Public pages are open to search engines and AI crawlers.
+# A plain-language description for assistants is at https://mytalk.in/llms.txt
+# The same Disallow rules apply to every crawler listed below.
+
 User-agent: *
+Allow: /
+Disallow: /pages/admin
+Disallow: /pages/admin-user
+Disallow: /pages/admin-advisor
+Disallow: /pages/dashboard
+Disallow: /pages/login
+Disallow: /pages/google-callback
+
+User-agent: GPTBot
+Allow: /
+Disallow: /pages/admin
+Disallow: /pages/admin-user
+Disallow: /pages/admin-advisor
+Disallow: /pages/dashboard
+Disallow: /pages/login
+Disallow: /pages/google-callback
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /pages/admin
+Disallow: /pages/admin-user
+Disallow: /pages/admin-advisor
+Disallow: /pages/dashboard
+Disallow: /pages/login
+Disallow: /pages/google-callback
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /pages/admin
+Disallow: /pages/admin-user
+Disallow: /pages/admin-advisor
+Disallow: /pages/dashboard
+Disallow: /pages/login
+Disallow: /pages/google-callback
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /pages/admin
+Disallow: /pages/admin-user
+Disallow: /pages/admin-advisor
+Disallow: /pages/dashboard
+Disallow: /pages/login
+Disallow: /pages/google-callback
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /pages/admin
+Disallow: /pages/admin-user
+Disallow: /pages/admin-advisor
+Disallow: /pages/dashboard
+Disallow: /pages/login
+Disallow: /pages/google-callback
+
+User-agent: Bingbot
 Allow: /
 Disallow: /pages/admin
 Disallow: /pages/admin-user

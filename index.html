@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+!function(w,d,s,u){
+  if(w.oaiq)return;
+  var q=function(){q.q.push(arguments)};
+  q.q=[];w.oaiq=q;
+  var j=d.createElement(s);j.async=1;j.src=u;
+  var f=d.getElementsByTagName(s)[0];
+  f.parentNode.insertBefore(j,f);
+}(window,document,"script",
+  "https://bzrcdn.openai.com/sdk/oaiq.min.js");
+oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
+</script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -33,17 +45,17 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="favicon.ico" sizes="32x32" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <title>MyTalk — Someone to Talk. Someone to Understand. | mytalk.in</title>
-  <meta name="description" content="Your safe space to talk. Speak privately with trusted listeners through chat, voice, or video. Real conversations. Real support. You're never alone." />
+  <title>MyTalk — Someone to Talk To | Non-clinical Listening</title>
+  <meta name="description" content="MyTalk is a non-clinical listening service for friendly conversations online. Book someone to talk to by chat, voice, or video. Not a clinic or an emergency service." />
   <link rel="canonical" href="https://mytalk.in/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="MyTalk — Someone to Talk. Someone to Understand." />
-  <meta property="og:description" content="Your safe space to talk. Talk freely. Feel better. Real conversations. Real support." />
+  <meta property="og:title" content="MyTalk — Someone to Talk To | Non-clinical Listening" />
+  <meta property="og:description" content="MyTalk is a non-clinical listening service for friendly conversations online. Book someone to talk to by chat, voice, or video. Not a clinic or an emergency service." />
   <meta property="og:url" content="https://mytalk.in/" />
   <meta property="og:image" content="https://mytalk.in/assets/images/hero.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="MyTalk — Someone to Talk. Someone to Understand." />
-  <meta name="twitter:description" content="Your safe space to talk. Real conversations. Real support on mytalk.in." />
+  <meta name="twitter:title" content="MyTalk — Someone to Talk To | Non-clinical Listening" />
+  <meta name="twitter:description" content="MyTalk is a non-clinical listening service for friendly conversations online. Book someone to talk to by chat, voice, or video. Not a clinic or an emergency service." />
   <meta name="twitter:image" content="https://mytalk.in/assets/images/hero.jpg" />
   <link rel="preload" as="image" type="image/webp" href="assets/images/hero-800.webp" imagesrcset="assets/images/hero-800.webp 800w, assets/images/hero.webp 1200w" imagesizes="100vw" fetchpriority="high" />
   <style>
@@ -107,13 +119,43 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "MyTalk",
-    "url": "https://mytalk.in/",
-    "logo": "https://mytalk.in/assets/brand/logo-full-hd.png",
-    "image": "https://mytalk.in/assets/images/hero.jpg",
-    "sameAs": ["https://www.instagram.com/mytalkdotin/"],
-    "description": "Someone to talk. Someone to understand. Your safe space for private emotional support and relationship guidance."
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://mytalk.in/#organization",
+        "name": "MyTalk",
+        "url": "https://mytalk.in/",
+        "logo": "https://mytalk.in/assets/brand/logo-full-hd.png",
+        "image": "https://mytalk.in/assets/images/hero.jpg",
+        "email": "support@mytalk.in",
+        "sameAs": ["https://www.instagram.com/mytalkdotin/"],
+        "description": "MyTalk is a non-clinical listening service for friendly conversations online. It is not a medical provider or an emergency service."
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://mytalk.in/#website",
+        "name": "MyTalk",
+        "url": "https://mytalk.in/",
+        "publisher": { "@id": "https://mytalk.in/#organization" },
+        "description": "Book a one-to-one listening conversation by chat, voice, or video."
+      },
+      {
+        "@type": "Service",
+        "@id": "https://mytalk.in/#service",
+        "name": "Non-clinical listening and friendly conversations",
+        "serviceType": "Online listening",
+        "url": "https://mytalk.in/pages/services",
+        "provider": { "@id": "https://mytalk.in/#organization" },
+        "description": "A booked conversation with a listener about everyday life, relationships, family, stress, or loneliness. Not therapy, medical care, or emergency help.",
+        "offers": {
+          "@type": "Offer",
+          "url": "https://mytalk.in/pages/pricing",
+          "priceCurrency": "INR",
+          "price": "499",
+          "description": "Sessions from ₹499 for 30 minutes."
+        }
+      }
+    ]
   }
   </script>
   <script src="js/theme.js" defer></script>
@@ -141,8 +183,8 @@
       <div class="container home-hero__content">
         <p class="home-hero__brand">My<span>Talk</span></p>
         <h1>Someone to Talk.<br />Someone to Understand.</h1>
-        <p class="home-hero__sub">Your safe space to talk—private, respectful, and judgment-free. Talk freely. Feel better.</p>
-        <p class="home-hero__note">Sessions from ₹499. A private listener, not a clinic or an emergency service.</p>
+        <p class="home-hero__sub">A safe space to talk. Friendly conversations online with a listener, when you want someone to talk to.</p>
+        <p class="home-hero__note">Sessions from ₹499. Non-clinical listening, not a clinic or an emergency service.</p>
         <div class="btn-group">
           <a class="btn btn--accent" href="pages/book-session">Book a Session</a>
           <a class="btn btn--primary" href="pages/find-advisor">Find an Advisor</a>
@@ -158,6 +200,19 @@
           <li><strong>Private</strong><span>Just you and your advisor</span></li>
           <li><strong>UPI &amp; cards</strong><span>Pay the usual way</span></li>
         </ul>
+      </div>
+    </section>
+
+    <section class="section section--light" id="what-is-mytalk">
+      <div class="container prose">
+        <h2>What is MyTalk?</h2>
+        <p>MyTalk is a non-clinical listening service. It is a place for friendly conversations online when you want someone to talk to. You book a listener for a set time. The conversation can be chat, voice, or video.</p>
+        <h2>Who it is for</h2>
+        <p>Anyone who wants to talk about everyday life. That includes relationships, family, stress, loneliness, or a decision you are turning over. You do not need a diagnosis, and MyTalk is not for a medical or safety emergency.</p>
+        <h2>How to book a conversation</h2>
+        <p>Choose a listener on <a href="pages/find-advisor">Find an Advisor</a>, or open <a href="pages/book-session">Book a Session</a>. Pick a length and a time, then pay to confirm. Sessions start from ₹499 for 30 minutes. Sign-in is requested when you pay.</p>
+        <h2>What makes it different</h2>
+        <p>The session is one conversation with one listener, at a time you choose, about ordinary life. MyTalk does not diagnose, treat, or replace a doctor, a counsellor, or emergency help.</p>
       </div>
     </section>
 
@@ -186,8 +241,8 @@
           </li>
           <li class="steps__item">
             <span class="steps__num" aria-hidden="true">4</span>
-            <h3>Talk privately</h3>
-            <p>Share openly in a confidential session.</p>
+            <h3>Talk one to one</h3>
+            <p>Have the conversation by chat, voice, or video.</p>
           </li>
           <li class="steps__item">
             <span class="steps__num" aria-hidden="true">5</span>
@@ -204,7 +259,7 @@
           <div class="home-split__intro">
             <span class="section__eyebrow">Services</span>
             <h2>What you can talk about</h2>
-            <p>Whether it’s relationships, stress, or simply needing someone to listen—MyTalk is here for real conversations and real support.</p>
+            <p>People use MyTalk for relationship talks, family stress, loneliness, or a friendly conversation when they want someone to listen. It is an online listening service, not medical care.</p>
             <a class="btn btn--primary mt-6" href="pages/services">Explore services</a>
           </div>
           <ul class="topic-list">

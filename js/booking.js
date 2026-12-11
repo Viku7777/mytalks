@@ -114,6 +114,15 @@
     }
   }
 
+  function trackAppointmentScheduled() {
+    try {
+      if (typeof window.oaiq !== "function") return;
+      window.oaiq("measure", "appointment_scheduled", { type: "customer_action" });
+    } catch (e) {
+      /* The pixel must never break booking */
+    }
+  }
+
   function isValidEmail(value) {
     return /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(value);
   }
@@ -1652,6 +1661,7 @@
         if (adsPurchaseTracked) return;
         adsPurchaseTracked = true;
         trackAdsPurchase(total, booking.razorpayPaymentId || booking.bookingId || "");
+        trackAppointmentScheduled();
         trackMetaCommerce("Purchase", booking.advisorId, booking.advisorName, total, {
           order_id: booking.razorpayPaymentId || booking.bookingId || "",
         });

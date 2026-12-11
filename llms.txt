@@ -1,0 +1,54 @@
+# MyTalk
+
+> MyTalk (https://mytalk.in/) is a non-clinical listening service for friendly conversations online. People book a one-to-one session when they want someone to talk to.
+
+MyTalk is not a medical provider, therapist, psychologist, counsellor, or emergency service. It does not diagnose, treat, or promise an outcome.
+
+## What MyTalk is
+
+MyTalk gives people a place to talk and be heard. A person chooses a listener, a session length, and a time, then pays to confirm a conversation. Sessions can be chat, voice, or video. Sessions start from ₹499 for 30 minutes.
+
+## Who can use it
+
+Anyone who wants a friendly conversation about everyday life. Common topics include relationships, family, stress, loneliness, and decisions. A person does not need a diagnosis to book.
+
+## How booking works
+
+1. Open Find an Advisor or Book a Session.
+2. Choose a listener, a session length, and a time.
+3. Pay to confirm the booking. An account is requested at payment.
+4. Talk with that listener by chat, voice, or video.
+
+## What MyTalk does not do
+
+- It does not provide medical care, therapy, or crisis response.
+- It does not guarantee how someone will feel after a conversation.
+- Details of data handling are in the privacy policy. Do not infer extra privacy promises from this file.
+
+## Contact
+
+- Website: https://mytalk.in/
+- Email: support@mytalk.in
+- WhatsApp: https://wa.me/917777050076
+- Instagram: https://www.instagram.com/mytalkdotin/
+
+## Key pages
+
+- [Home](https://mytalk.in/): What MyTalk is and how to start
+- [Services](https://mytalk.in/pages/services): Topics people can talk about
+- [How it works](https://mytalk.in/pages/how-it-works): Booking steps
+- [Find an advisor](https://mytalk.in/pages/find-advisor): Choose a listener
+- [Book a session](https://mytalk.in/pages/book-session): Choose a time and pay
+- [Pricing](https://mytalk.in/pages/pricing): Session lengths and prices
+- [About](https://mytalk.in/pages/about): Why MyTalk exists
+- [FAQ](https://mytalk.in/pages/faq): Common questions
+- [Blog](https://mytalk.in/pages/blog): Articles about relationships and everyday conversations
+- [Contact](https://mytalk.in/pages/contact): Email and WhatsApp
+- [Privacy policy](https://mytalk.in/pages/privacy): How account, booking, and visit data is handled
+- [Disclaimer](https://mytalk.in/pages/disclaimer): Limits of the service
+- [Emergency notice](https://mytalk.in/pages/emergency): MyTalk is not an emergency service
+- [Sitemap](https://mytalk.in/sitemap.xml): Public URLs for crawlers
+
+## Optional
+
+- [Become an advisor](https://mytalk.in/pages/become-advisor): Apply to listen on MyTalk

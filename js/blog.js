@@ -294,8 +294,12 @@
         })
         .join("") +
       "</div>" +
-      '<div class="comment-form"><h2>Comments</h2><p class="mt-4 mb-4">Share your thoughts.</p>' +
-      '<form data-demo-form data-success="Comment submitted."><div class="form-group"><label for="c-name">Name</label><input class="form-control" id="c-name" required /></div><div class="form-group"><label for="c-body">Comment</label><textarea class="form-textarea" id="c-body" required></textarea></div><button class="btn btn--primary" type="submit">Post comment</button></form></div>';
+      '<div class="blog-book card">' +
+      "<h2>Book a session</h2>" +
+      '<p class="mt-4 mb-4">Choose a listener and book a time when you want to talk this through.</p>' +
+      '<a class="btn btn--primary" href="' +
+      base +
+      '/pages/find-advisor">Book a session</a></div>';
 
     root.querySelector("[data-share=copy]").addEventListener("click", function () {
       navigator.clipboard.writeText(window.location.href).then(function () {

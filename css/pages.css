@@ -32,8 +32,27 @@
   background: #1ebe5d;
 }
 
-body:has(.cookie-banner.is-visible) .wa-float {
+body:has(.cookie-banner.is-visible) .wa-float,
+body:has(.cookie-banner.is-visible) .blog-book-float {
   bottom: 7.5rem;
+}
+
+.blog-book-float {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right, 0px));
+  bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  z-index: 180;
+  padding: 0.85rem 1.15rem;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.blog-book-float:hover {
+  background: var(--color-secondary);
+  color: #fff;
 }
 
 /* Home hero — portrait on the right, copy locked to the open left */
@@ -2394,10 +2413,8 @@ a.blog-card:hover h3 {
   font-weight: 600;
 }
 
-.comment-form {
+.blog-book {
   margin-top: var(--space-8);
-  padding-top: var(--space-8);
-  border-top: 1px solid var(--color-border);
 }
 
 /* Full-screen Google sign-in (redirect / return) */

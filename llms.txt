@@ -45,21 +45,301 @@ Vikrant Jain is the owner of MyTalk and its CEO and co-founder.
 
 ## Key pages
 
+Every public page, from the home page through the policies.
+
 - [Home](https://mytalk.in/): What MyTalk is and how to start
-- [Services](https://mytalk.in/pages/services): Topics people can talk about
-- [How it works](https://mytalk.in/pages/how-it-works): Booking steps
-- [Find an advisor](https://mytalk.in/pages/find-advisor): Choose a listener
-- [Book a session](https://mytalk.in/pages/book-session): Choose a time and pay
-- [Pricing](https://mytalk.in/pages/pricing): Session lengths and prices
+- [llms.txt](https://mytalk.in/llms.txt): Short index of MyTalk for AI assistants, including every blog link
+- [llms-full.txt](https://mytalk.in/llms-full.txt): Full text of every MyTalk blog article
 - [About](https://mytalk.in/pages/about): Why MyTalk exists
-- [FAQ](https://mytalk.in/pages/faq): Common questions
-- [Blog](https://mytalk.in/pages/blog): Articles about relationships and everyday conversations
+- [Become an advisor](https://mytalk.in/pages/become-advisor): Apply to listen on MyTalk
+- [Blog](https://mytalk.in/pages/blog): Articles about relationships, feelings, and everyday conversations
+- [Book a session](https://mytalk.in/pages/book-session): Choose a time and pay
+- [Cancellation policy](https://mytalk.in/pages/cancellation-policy): How to cancel a booking
+- [Careers](https://mytalk.in/pages/careers): Jobs at MyTalk
+- [Code of conduct](https://mytalk.in/pages/code-of-conduct): How people are expected to behave on MyTalk
+- [Community guidelines](https://mytalk.in/pages/community-guidelines): Rules for a respectful conversation
 - [Contact](https://mytalk.in/pages/contact): Email and WhatsApp
-- [Privacy policy](https://mytalk.in/pages/privacy): How account, booking, and visit data is handled
+- [Cookie policy](https://mytalk.in/pages/cookie-policy): How cookies are used
 - [Disclaimer](https://mytalk.in/pages/disclaimer): Limits of the service
 - [Emergency notice](https://mytalk.in/pages/emergency): MyTalk is not an emergency service
-- [Sitemap](https://mytalk.in/sitemap.xml): Public URLs for crawlers
+- [FAQ](https://mytalk.in/pages/faq): Common questions
+- [Find an advisor](https://mytalk.in/pages/find-advisor): Choose a listener
+- [Help center](https://mytalk.in/pages/help-center): Help with booking, payment, and the account
+- [How it works](https://mytalk.in/pages/how-it-works): Booking steps
+- [Pricing](https://mytalk.in/pages/pricing): Session lengths and prices
+- [Privacy policy](https://mytalk.in/pages/privacy): How account, booking, and visit data is handled
+- [Refund policy](https://mytalk.in/pages/refund-policy): When a payment can be refunded
+- [Create an account](https://mytalk.in/pages/register): Sign up before paying for a session
+- [Safety policy](https://mytalk.in/pages/safety-policy): How to report a problem and stay safe
+- [Services](https://mytalk.in/pages/services): Topics people can talk about
+- [Support](https://mytalk.in/pages/support): Help with the site
+- [Terms](https://mytalk.in/pages/terms): Terms of use
+- [Testimonials](https://mytalk.in/pages/testimonials): What people say about MyTalk
 
-## Optional
+## Listeners
 
-- [Become an advisor](https://mytalk.in/pages/become-advisor): Apply to listen on MyTalk
+- [Meera Sharma](https://mytalk.in/pages/advisor-profile?id=meera-sharma): Relationship Guidance, Breakup Support
+- [Arjun Singh](https://mytalk.in/pages/advisor-profile?id=arjun-singh): Career Stress, Life Decisions
+- [Kavya Iyer](https://mytalk.in/pages/advisor-profile?id=kavya-iyer): Family Problems, Friendship Issues
+- [Aditya Kulkarni](https://mytalk.in/pages/advisor-profile?id=aditya-kulkarni): Family Problems, Marriage Discussions
+- [Anjali Deshmukh](https://mytalk.in/pages/advisor-profile?id=anjali-deshmukh): Career Stress, Life Decisions
+- [Karthik Subramanian](https://mytalk.in/pages/advisor-profile?id=karthik-subramanian): Loneliness, Emotional Support
+- [Sneha Reddy](https://mytalk.in/pages/advisor-profile?id=sneha-reddy): Marriage Discussions, Stress Support
+- [Rahul Verma](https://mytalk.in/pages/advisor-profile?id=rahul-verma): Dating Advice, Breakup Support
+- [Fatima Khan](https://mytalk.in/pages/advisor-profile?id=fatima-khan): Family Problems, Emotional Support
+- [Imran Qureshi](https://mytalk.in/pages/advisor-profile?id=imran-qureshi): Family Problems, Emotional Support
+- [Neha Kapoor](https://mytalk.in/pages/advisor-profile?id=neha-kapoor): Dating Advice, Loneliness
+- [Riya Chatterjee](https://mytalk.in/pages/advisor-profile?id=riya-chatterjee): Loneliness, Friendship Issues
+- [Sandeep Yadav](https://mytalk.in/pages/advisor-profile?id=sandeep-yadav): Career Stress, Life Decisions
+- [Divya Menon](https://mytalk.in/pages/advisor-profile?id=divya-menon): Friendship Issues, Loneliness
+- [Nikhil Bose](https://mytalk.in/pages/advisor-profile?id=nikhil-bose): Friendship Issues, Emotional Support
+- [Ishita Banerjee](https://mytalk.in/pages/advisor-profile?id=ishita-banerjee): Relationship Guidance, Family Problems
+- [Harsh Patel](https://mytalk.in/pages/advisor-profile?id=harsh-patel): Career Stress, Stress Support
+- [Pooja Joshi](https://mytalk.in/pages/advisor-profile?id=pooja-joshi): Career Stress, Stress Support
+- [Manish Reddy](https://mytalk.in/pages/advisor-profile?id=manish-reddy): Marriage Discussions, Family Problems
+- [Lakshmi Rao](https://mytalk.in/pages/advisor-profile?id=lakshmi-rao): Marriage Discussions, Family Problems
+- [Siddharth Nair](https://mytalk.in/pages/advisor-profile?id=siddharth-nair): Breakup Support, Loneliness
+- [Harpreet Kaur](https://mytalk.in/pages/advisor-profile?id=harpreet-kaur): Relationship Guidance, Breakup Support
+
+
+## Blog
+
+Every public article is listed below, in the same order as the sitemap. The full text of every article is in [llms-full.txt](https://mytalk.in/llms-full.txt). robots.txt allows these articles and points crawlers at this file.
+
+- [Looking for Free Online Counselling in India? Here's Where You Can Get Help](https://mytalk.in/pages/blog-details?slug=free-online-counselling-india): Free online counselling in India is a set of real helplines, not a single website. Here is which door does what, and which door MyTalk is not.
+- [Free Online Counselling vs Paid Therapy: What's the Difference?](https://mytalk.in/pages/blog-details?slug=free-online-counselling-vs-paid-therapy): A free helpline, a paid therapist, and a paid listening hour are three different rooms. The fee is not what makes one of them therapy.
+- [Need Someone to Talk to for Free? 7 Ways to Find Emotional Support Online](https://mytalk.in/pages/blog-details?slug=someone-to-talk-to-for-free): Someone to talk to for free is a fair ask. These seven routes are real. A paid listener is a separate choice when none of them fit.
+- [Free Online Counselling for Students: Where to Find Support for Stress and Relationships](https://mytalk.in/pages/blog-details?slug=free-online-counselling-for-students): Free online counselling for students starts with the campus you already belong to, then the national helplines. A paid listener is outside that free list.
+- [Free Online Relationship Counselling: What Are Your Options?](https://mytalk.in/pages/blog-details?slug=free-online-relationship-counselling): Free online relationship counselling is usually one person calling a helpline about a relationship, not a free couples clinic. Know which you are asking for.
+- [Can You Get Free Online Counselling for Anxiety, Loneliness and Overthinking?](https://mytalk.in/pages/blog-details?slug=free-online-counselling-for-anxiety): Free online counselling for anxiety exists as helpline support, not as a personal treatment plan. Loneliness and overthinking can be heard there too. A clinic is a different step.
+- [Is Free Online Counselling Really Confidential? What You Should Know Before Sharing Personal Feelings](https://mytalk.in/pages/blog-details?slug=confidential-free-online-counselling): Confidential free online counselling depends on the service’s own rules. Anonymous is a different promise. Read the page before you tell the story.
+- [Online Counselling or Just Someone to Listen? Understanding What You Really Need](https://mytalk.in/pages/blog-details?slug=online-counselling-or-someone-to-talk-to): Online counselling or someone to talk to is a sorting question. Clinical care, a helpline, and a friendly listening hour solve different problems.
+- [Free 24/7 Online Counselling in India: What Support Is Available at Night?](https://mytalk.in/pages/blog-details?slug=free-24-7-online-counselling-india): Free 24/7 online counselling India is not every helpline. A few lines are built for the night. Others close in the evening. MyTalk is a booking, not a night shift.
+- [Free Counselling, Peer Support or Friendly Conversations: Which Is Right for You?](https://mytalk.in/pages/blog-details?slug=free-counselling-peer-support-or-friendly-conversations): Free counselling online, a peer, and a friendly conversation are three kinds of company. The right one is the one whose job matches the weight of what you are carrying.
+- [Is Crying in Front of Your Boyfriend a Sign of Weakness or Emotional Trust?](https://mytalk.in/pages/blog-details?slug=crying-in-front-of-your-boyfriend-weakness): Tears in front of a partner are usually a bid for closeness, not a loss of rank. What the crying research actually describes.
+- [Why Do I Cry So Easily When My Boyfriend Gets Upset With Me?](https://mytalk.in/pages/blog-details?slug=crying-when-boyfriend-gets-angry): Tears when he is angry are often fear, shame, or a body that learned to fold. Here is how to slow the spiral without calling yourself too sensitive.
+- [Why Do I Feel So Emotional When My Partner Doesn't Understand Me?](https://mytalk.in/pages/blog-details?slug=boyfriend-doesnt-understand-my-feelings): Being missed in a conversation hurts like a small abandonment. The emotion is a bid for understanding, not proof you are too much.
+- [Why Do I Feel Lonely Even When I Have a Boyfriend?](https://mytalk.in/pages/blog-details?slug=feeling-lonely-in-a-relationship): A relationship can be real and still lonely if you share logistics and not an inner life. Company is not the same as being known.
+- [Situationship vs Relationship: Why Is Modern Dating So Confusing?](https://mytalk.in/pages/blog-details?slug=situationship-vs-relationship): A situationship is closeness without a decision. The confusion is often the point of never deciding.
+- [Why Does He Text Me Every Day but Avoid Talking About Commitment?](https://mytalk.in/pages/blog-details?slug=texting-every-day-but-no-commitment): Daily texting is contact. Commitment is a decision about the future. They are not the same offering.
+- [Mixed Signals in Dating: Does He Like Me or Just Like My Attention?](https://mytalk.in/pages/blog-details?slug=mixed-signals-from-a-guy): Warmth that depends on your attention, and disappears when you want a plan, is an answer. Here is how to read it.
+- [Are We Dating or Just Passing Time? Signs You're in a Situationship](https://mytalk.in/pages/blog-details?slug=are-we-dating-or-just-talking): Talking every day is not dating. Dating has plans that count and a name you could both say.
+- [Why Do I Get Attached So Quickly Even When I Know Better?](https://mytalk.in/pages/blog-details?slug=getting-attached-even-when-i-know-better): Knowing better does not reach the part of you that bonds in the gap. The knowledge and the attachment are running on different clocks.
+- [Why Do I Overthink When My Boyfriend Doesn't Reply?](https://mytalk.in/pages/blog-details?slug=overthinking-when-boyfriend-doesnt-text-back): A silent phone becomes a story. The story is usually older than this particular delay.
+- [Why Am I Always Afraid My Boyfriend Will Leave Me?](https://mytalk.in/pages/blog-details?slug=fear-of-losing-boyfriend): A constant fear of being left is often an old alarm, sometimes a shaky relationship, and usually both until you look.
+- [Am I Too Clingy or Am I Just Asking for the Bare Minimum?](https://mytalk.in/pages/blog-details?slug=am-i-too-clingy-or-bare-minimum): Clingy is often the name given to a fair request by someone who does not want to meet it. Here is how to tell the difference.
+- [Instagram Likes, Female Best Friends and Jealousy: What's Normal in a Relationship?](https://mytalk.in/pages/blog-details?slug=boyfriend-liking-other-girls-pictures): A like is not an affair. Secrecy and contempt are not normal. Here is a way to talk about the phone without becoming a detective.
+- [Why Does My Boyfriend Spend More Time on His Phone Than With Me?](https://mytalk.in/pages/blog-details?slug=boyfriend-always-on-his-phone): Phubbing is the habit of being with someone and being on the phone instead. It is common, and it still lands as rejection.
+- [Soft Launch, Hard Launch and Breakup Posts: How Social Media Changed Relationships](https://mytalk.in/pages/blog-details?slug=relationship-soft-launch-meaning): A soft launch is a hint, not a commitment. The feed has become a third party in dating, and it is a bad place to settle what you are.
+- [Why Does My Partner Go Silent Whenever We Have an Argument?](https://mytalk.in/pages/blog-details?slug=boyfriend-gives-silent-treatment): Silence can be a flood or a punishment. A return time makes one of them usable. The other is a refusal to stay in the relationship while it is hard.
+- [Why Do I Miss My Ex Even Though I Know We Weren't Right for Each Other?](https://mytalk.in/pages/blog-details?slug=missing-my-ex-after-breakup): Missing an ex is grief for a routine and a hope, not a vote to go back. The knowing and the missing can both be true.
+- [How to Stop Begging for Attention in a Relationship](https://mytalk.in/pages/blog-details?slug=begging-for-attention-in-relationship): Begging is what a fair need becomes after it has been ignored. Stop the chase, and see what attention remains when you are not purchasing it.
+- [Choosing Yourself: How to Stop Losing Your Identity in a Relationship](https://mytalk.in/pages/blog-details?slug=losing-yourself-in-a-relationship): Losing yourself is a series of small cancellations. Choosing yourself is putting one cancelled thing back, without making him the enemy of your life.
+- [When You Can't Tell Your Friends About Your Relationship Problems, Who Can You Talk To?](https://mytalk.in/pages/blog-details?slug=someone-to-talk-to-about-relationship-problems): Some problems cannot go to the group chat. A listener is a room that does not attend your dinner or pick a side for life.
+- [Why Do I Feel Lonely Even When I Am Surrounded by People?](https://mytalk.in/pages/blog-details?slug=feeling-lonely-even-when-surrounded): A full room can still leave you lonely if nobody is close to the part of you that hurts. Emotional loneliness is different from being alone.
+- [Nobody Checks on Me: Why Does It Feel Like Nobody Cares?](https://mytalk.in/pages/blog-details?slug=nobody-checks-on-me): Feeling forgotten is often a mix of real absence and a mind that keeps score in secret. Here is how to tell them apart, and what to ask for.
+- [I Need Someone to Talk To: Where Can I Find Someone Who Listens?](https://mytalk.in/pages/blog-details?slug=i-need-someone-to-talk-to): A listener can be a friend, a family member, or a person you book. The fit matters more than the title.
+- [Feeling Lonely After Moving to a New City? Here's How to Cope](https://mytalk.in/pages/blog-details?slug=lonely-after-moving-to-a-new-city): Relocation splits you in two: homesick for a particular life, and unknown where you live now. Cope with both, on purpose.
+- [Why Do I Get Attached So Quickly? Understanding Emotional Attachment](https://mytalk.in/pages/blog-details?slug=why-do-i-get-attached-so-quickly): Fast attachment is often loneliness, uncertainty, and a small kindness landing in a thin week. You can understand it without obeying it.
+- [Why Is Someone Suddenly Acting Cold Towards Me?](https://mytalk.in/pages/blog-details?slug=why-is-he-acting-cold): A cold shift is sometimes a hard week and sometimes a punishment for a fair ask. One question tells you more than a night of theories.
+- [Breadcrumbing in Relationships: Signs Someone Is Giving You Just Enough Attention](https://mytalk.in/pages/blog-details?slug=breadcrumbing-signs-just-enough-attention): A meme, a midnight voice note, a plan that never gets a day. Breadcrumbing is attention without a next step.
+- [Why Do I Miss Someone Who Doesn't Treat Me Right?](https://mytalk.in/pages/blog-details?slug=missing-someone-who-hurt-you): Missing a person who hurt you is not proof they were good for you. It is often the warm parts, the gap, and a bond that learned to wait.
+- [Why Does My Mind Never Stop Thinking? 7 Ways to Manage Overthinking](https://mytalk.in/pages/blog-details?slug=how-to-stop-overthinking): A mind that will not stop is often a loop with no exit. Seven ways to give it a door, without pretending you can switch thought off.
+- [Emotionally Exhausted but Not Physically Tired? Here's Why](https://mytalk.in/pages/blog-details?slug=emotional-exhaustion-symptoms): You slept. Your legs are fine. The day still feels impossible. Emotional exhaustion is a drain on care, attention, and self-control.
+- [Why Do I Feel Empty Even When Everything Seems Fine?](https://mytalk.in/pages/blog-details?slug=feeling-empty-even-when-fine): The life can look correct and still feel hollow. Emptiness often means the days are full of tasks and thin on anything that feels like yours.
+- [I Don't Know What I'm Feeling: How to Understand Your Emotions](https://mytalk.in/pages/blog-details?slug=cant-understand-my-feelings): You do not need the perfect label first. Start with the body, the time of day, and one scene.
+- [Why Do I Feel Lonely After Spending Hours on Social Media?](https://mytalk.in/pages/blog-details?slug=social-media-loneliness): The feed offers company and then leaves you more alone. A 2018 study on limiting use, and a smaller evening that does not end in a scroll.
+- [Gen Z and Emotional Burnout: Why Are Young People Feeling So Drained?](https://mytalk.in/pages/blog-details?slug=gen-z-emotional-burnout): Study, work, family duty, and a phone that never clocks out. Drain is a structural week, not a weak generation.
+- [Always Online but Still Lonely: The Modern Connection Problem](https://mytalk.in/pages/blog-details?slug=lonely-despite-social-media): Being reachable is not the same as being known. The modern connection problem is a surplus of contact and a shortage of confidence.
+- [Work, Stress and No Personal Life: How to Find Emotional Balance](https://mytalk.in/pages/blog-details?slug=work-stress-and-emotional-balance): Balance is not a perfect split. It is a week in which work is not the only voice you hear after you log off.
+- [Why Talking to Someone About Your Feelings Can Make a Difference](https://mytalk.in/pages/blog-details?slug=talking-about-your-feelings-makes-a-difference): A feeling said to another person gets edges. It stops being a private verdict that you are the only one who could hear it.
+- [What Is Emotional Support? And Why Does Everyone Need It?](https://mytalk.in/pages/blog-details?slug=what-is-emotional-support): Emotional support is being understood in a hard moment. It is not the same as advice, money, or a pep talk, and people do poorly without some form of it.
+- [Difference Between Therapy, Counselling and Friendly Conversations](https://mytalk.in/pages/blog-details?slug=therapy-vs-counselling-vs-talking): These words get used as if they are the same door. They are not. Here is a clear difference, and where MyTalk sits.
+- [What Happens When You Finally Have Someone Who Listens Without Judging?](https://mytalk.in/pages/blog-details?slug=someone-who-listens-without-judging): Being heard before you are graded lets the real sentence out. Here is what that hour can change, and what it cannot promise.
+- [Breadcrumbing in Relationships: Why Someone Gives You Mixed Signals](https://mytalk.in/pages/blog-details?slug=breadcrumbing-in-relationships-mixed-signals): A like, a late voice note, a plan that never lands. What researchers mean by breadcrumbing, and how it differs from a busy week.
+- [Feeling Stuck in a Breadcrumbing Relationship? Here's What You Can Do](https://mytalk.in/pages/blog-details?slug=stuck-in-a-breadcrumbing-relationship): The trap is the hope between crumbs. A record, one question, and a week of not supplying the other half.
+- [How to Find Emotional Support When Someone Keeps Giving You False Hope](https://mytalk.in/pages/blog-details?slug=emotional-support-when-false-hope): False hope isolates you, because the story sounds silly when you say it out loud. Here is where the story can go.
+- [Why Do I Catch Feelings So Quickly? Understanding Your Emotions](https://mytalk.in/pages/blog-details?slug=why-do-i-catch-feelings-so-quickly): Fast feelings are often a mix of loneliness, uncertainty, and a body that reads intensity as proof. Here is how to see the mix without shaming it.
+- [Getting Attached Too Easily? 7 Things You Should Understand About Yourself](https://mytalk.in/pages/blog-details?slug=getting-attached-too-easily): Attachment that arrives before knowledge has a shape. Seven things worth seeing before you call it your personality.
+- [Why Small Acts of Attention Can Make You Emotionally Attached](https://mytalk.in/pages/blog-details?slug=small-acts-of-attention-emotional-attachment): A remembered detail can feel like love when your days are thin. Here is why the small act sticks, and how to keep it in proportion.
+- [Feeling Lonely in a New City? 7 Ways to Feel More Connected](https://mytalk.in/pages/blog-details?slug=feeling-lonely-in-a-new-city): A new job and a full phone can still leave the evenings empty. Seven practical ways to build contact without pretending you are fine.
+- [Moved to a New City and Have No Friends? Here's How to Cope](https://mytalk.in/pages/blog-details?slug=moved-to-a-new-city-no-friends): No friends yet is a season, not a verdict. How to cope with the first months without faking a social life.
+- [How to Deal With Loneliness When You're Living Away From Home](https://mytalk.in/pages/blog-details?slug=loneliness-living-away-from-home): Homesickness and loneliness are cousins, not the same thing. What helps when the people who know you are in another city.
+- [Why Is Someone Suddenly Acting Cold Towards Me?](https://mytalk.in/pages/blog-details?slug=why-is-someone-suddenly-acting-cold): A cold shift has a few ordinary causes and a few that are a choice. How to tell a bad week from a withdrawal.
+- [How to Deal With Someone's Cold Behaviour Without Overthinking](https://mytalk.in/pages/blog-details?slug=how-to-deal-with-cold-behaviour): Overthinking is what you do when the other person will not say a sentence. Here is a smaller loop.
+- [When Someone's Behaviour Changes: Understanding Emotional Distance](https://mytalk.in/pages/blog-details?slug=when-behaviour-changes-emotional-distance): Distance can be protection, grief, or a slow exit. Understanding it starts with what changed, not with who is crazy.
+- [Need Emotional Support but Don't Know Whom to Talk To?](https://mytalk.in/pages/blog-details?slug=need-emotional-support-whom-to-talk-to): When the contact list is long and nobody feels usable, the problem is fit, not the existence of a person.
+- [Why Everyone Needs Someone Who Can Listen Without Judging](https://mytalk.in/pages/blog-details?slug=someone-who-can-listen-without-judging): Judgment is what makes people edit the truth. A listening hour is a place to say the unedited version once.
+- [Where Can You Find Emotional Support When Life Feels Overwhelming?](https://mytalk.in/pages/blog-details?slug=where-to-find-emotional-support): Overwhelmed is a pile, not a single problem. Sort the pile, then pick a support that matches one piece of it.
+- [I Want to Talk About My Feelings but Don't Know Where to Start](https://mytalk.in/pages/blog-details?slug=i-want-to-talk-about-my-feelings): You do not need a thesis. You need a first sentence that is a feeling, not a résumé.
+- [Why Talking About Your Feelings Can Make You Feel Less Alone](https://mytalk.in/pages/blog-details?slug=why-talking-about-feelings-helps): A feeling said out loud stops being a private verdict. It does not have to be solved to loosen.
+- [Don't Have Anyone to Talk To? Understanding Your Need for Connection](https://mytalk.in/pages/blog-details?slug=dont-have-anyone-to-talk-to): Needing someone to talk to is not neediness. It is what a social mind does when the day has nowhere to go.
+- [Feeling Stuck in Life? How to Understand What's Holding You Back](https://mytalk.in/pages/blog-details?slug=feeling-stuck-in-life): Stuck is often three different brakes at once: fear, loyalty, and a decision you will not name.
+- [Why Do I Feel Trapped in My Own Thoughts?](https://mytalk.in/pages/blog-details?slug=why-do-i-feel-trapped-in-my-thoughts): A thought loop tightens when it has no exit into speech or into the body. Here is a way to open a door.
+- [Feeling Emotionally Stuck? Sometimes You Just Need Someone to Listen](https://mytalk.in/pages/blog-details?slug=feeling-emotionally-stuck): When advice has piled up and nothing has moved, the missing piece is often being heard all the way through.
+- [What Is MyTalk? A Simple Guide to Friendly Conversations](https://mytalk.in/pages/blog-details?slug=what-is-mytalk): MyTalk is a booked, one-to-one listening conversation at mytalk.in. Here is how it works, and how it differs from a similar name.
+- [How MyTalk Helps You Find Someone to Talk To](https://mytalk.in/pages/blog-details?slug=how-mytalk-helps-you-find-someone-to-talk-to): The hard part is not the wish. It is finding a person who is actually free to hear you. A booking solves that part.
+- [MyTalk: A Space Where You Can Share Your Thoughts Without Feeling Alone](https://mytalk.in/pages/blog-details?slug=mytalk-a-space-to-share-your-thoughts): A reserved hour is a small room for a large thought. Here is what that room is for, and what it will not do.
+- [Compatibility Questions for Couples Before You Call It Forever](https://mytalk.in/pages/blog-details?slug=compatibility-questions-for-couples): A practical list for money, family, children, faith, and daily life, and what a 2020 couples study says a quiz cannot prove.
+- [How to Ask Compatibility Questions Without Turning Love into an Interview](https://mytalk.in/pages/blog-details?slug=how-to-ask-compatibility-questions): Timing, tone, and a way to hear a no. The questions fail when they are used as a trap.
+- [When Your Compatibility Answers Do Not Match](https://mytalk.in/pages/blog-details?slug=when-compatibility-answers-do-not-match): A mismatch on city, children, or faith is a real problem. Here is how to tell a deal-breaker from a difference you can carry.
+- [MyTalk Mobile: How to Use MyTalk on Your Phone](https://mytalk.in/pages/blog-details?slug=mytalk-on-your-mobile): There is no separate MyTalk app to install. The mobile site at mytalk.in is how you find a listener and book from a phone.
+- [How to Book a MyTalk Session from Your Phone](https://mytalk.in/pages/blog-details?slug=book-a-mytalk-session-from-your-phone): A step-by-step for the mobile browser: listener, time, payment, and the minute you join.
+- [What a MyTalk Session on Mobile Is, and What It Is Not](https://mytalk.in/pages/blog-details?slug=mytalk-mobile-what-a-session-is): The phone changes the door you enter. It does not change the kind of conversation you booked.
+- [What Hot Behavior Means When Someone Is Intense, Then Gone](https://mytalk.in/pages/blog-details?slug=what-hot-behavior-means-in-dating): Early warmth is not a character reference. Here is how to read hot behavior without calling yourself dramatic.
+- [Hot Behavior at Night, Silence the Next Day](https://mytalk.in/pages/blog-details?slug=hot-behavior-then-silence): What to say after an intense evening goes cold, and how to stop auditing your own last message.
+- [When Hot Behavior Is a Pattern, Not a Mood](https://mytalk.in/pages/blog-details?slug=when-hot-behavior-is-a-pattern): Three cycles is a pattern. Here is a line to say once, and the decision if the cycle returns.
+- [May Talk: If You Typed That, You May Have Meant MyTalk](https://mytalk.in/pages/blog-details?slug=may-talk-looking-for-mytalk): “May talk” is a common miss for MyTalk. Here is the site, what a session is, and how to book if you wanted someone to talk to.
+- [When You May Talk About Something Hard, and When to Wait](https://mytalk.in/pages/blog-details?slug=when-you-may-talk-about-something-hard): Permission is not the same as a perfect mood. A timing rule for the conversation you keep postponing.
+- [May I Talk to Someone Who Is Not Already in My Life?](https://mytalk.in/pages/blog-details?slug=may-i-talk-to-someone-who-is-not-my-friend): When friends are tired and family is the subject, a booked stranger is a reasonable place to put the story.
+- [If You Searched my talkindia.com, Read the Address First](https://mytalk.in/pages/blog-details?slug=searched-my-talkindia-this-is-mytalk): mytalkindia.com and mytalk.in are different. This page is about MyTalk at mytalk.in, a paid listening service.
+- [MyTalk and MyTalkIndia: Two Names, Two Services](https://mytalk.in/pages/blog-details?slug=mytalk-and-mytalkindia-are-different): A clear difference so you do not book, pay, or tell your story on the wrong site.
+- [How MyTalk at mytalk.in Works, If the Other Name Confused You](https://mytalk.in/pages/blog-details?slug=how-mytalk-in-works): Listener, time, price, and what the hour is for. A plain guide for anyone who arrived through a similar search.
+- [How to Apologize in a Relationship So the Sorry Has a Spine](https://mytalk.in/pages/blog-details?slug=how-to-apologize-in-a-relationship): Research on apologies puts responsibility above a bare sorry. A kitchen example, and the sentence that replaces “I’m sorry you feel that way.”
+- [The Apology That Names What You Did](https://mytalk.in/pages/blog-details?slug=apology-that-names-what-you-did): Three failed sorrys, and one repair, after you dismissed her, forgot her, or made her public.
+- [When You Apologize and They Are Not Ready to Forgive](https://mytalk.in/pages/blog-details?slug=when-they-are-not-ready-to-forgive): A real sorry can still meet a no. What to do in the days after, without repeating the speech or punishing the wait.
+- [Relationship Advice for Confusing Mixed Signals](https://mytalk.in/pages/blog-details?slug=relationship-advice-for-confusing-mixed-signals): Warm words and a cold calendar are not a mystery you must solve alone. A way to read the mix, and one question that ends the essay in your head.
+- [A Perspective on Mixed Signals: Interest, Fear, and Disrespect](https://mytalk.in/pages/blog-details?slug=a-perspective-on-mixed-signals): Three different reasons the signal splits, and why they do not deserve the same patience.
+- [What to Say When the Mixed Signals Do Not Clear](https://mytalk.in/pages/blog-details?slug=what-to-say-when-signals-stay-mixed): A second ask, a step back, and the message you send when you stop auditioning.
+- [None of These Are Free in a Relationship](https://mytalk.in/pages/blog-details?slug=none-of-these-are-free-in-a-relationship): Time, a real apology, attention, and trust each cost something. Pretending they are free is how one person goes bankrupt.
+- [A MyTalk Session Is Not Free: What the Fee Is For](https://mytalk.in/pages/blog-details?slug=a-mytalk-session-is-not-free): Sessions start from ₹499 for 30 minutes. Why the hour is paid, and what you should not expect the money to buy.
+- [Attention, Repair, and Time Are Not Free](https://mytalk.in/pages/blog-details?slug=attention-repair-and-time-are-not-free): A week where one person keeps spending the other’s evening, and a ledger you can actually discuss.
+- [Why You Are Catching Feelings Too Fast](https://mytalk.in/pages/blog-details?slug=why-you-are-catching-feelings-too-fast): A racing start is often about uncertainty, a loud body, and a story you wrote in the blanks. How to see it without shaming the feeling.
+- [What to Do After You Catch Feelings Too Fast](https://mytalk.in/pages/blog-details?slug=what-to-do-after-catching-feelings-too-fast): A 72-hour rule for declarations, a smaller plan, and how to tell him without handing him your whole future.
+- [Catching Feelings Too Fast for Someone Who Is Inconsistent](https://mytalk.in/pages/blog-details?slug=catching-feelings-too-fast-for-someone-inconsistent): The hottest feelings often attach to the least steady person. How to slow down when the gap is doing half the work.
+- [Why You Say Sorry the Moment You Cry in Front of Your Boyfriend](https://mytalk.in/pages/blog-details?slug=sorry-for-crying-in-front-of-your-boyfriend): A real evening where the tears were about a missed moment, and the apology erased them. Plus the sentence that keeps the feeling in the room.
+- [When Your Boyfriend Tries to Fix Your Tears in One Minute](https://mytalk.in/pages/blog-details?slug=boyfriend-tries-to-fix-you-when-you-cry): She needed ten quiet minutes about her mother. He offered a solution and a phone. Here is the ask that comes before the advice.
+- [When Your Boyfriend Thinks You Cry to Win the Argument](https://mytalk.in/pages/blog-details?slug=boyfriend-thinks-you-cry-to-win): Tears showed up in a fight about late nights, and he called them a tactic. How to separate the feeling from the request, without pretending tears are never strategic.
+- [When Your Boyfriend Leaves the Room Because You Are Crying](https://mytalk.in/pages/blog-details?slug=boyfriend-leaves-the-room-when-you-cry): He calls it space. You experience it as being left with the tears. A return time, agreed in advance, changes the meaning of the door.
+- [Why You Cry in the Bathroom and Not in Front of Your Boyfriend](https://mytalk.in/pages/blog-details?slug=crying-in-the-bathroom-not-in-front-of-him): The relationship looks calm because the tears have a hiding place. A smaller first disclosure is safer than a sudden full collapse.
+- [When You Cry About Work and Your Boyfriend Thinks It Is About Him](https://mytalk.in/pages/blog-details?slug=boyfriend-thinks-your-tears-are-about-him): A bad appraisal became a fight about the relationship because the first sentence never named the subject. Name it before the tears take over the plot.
+- [When Your Boyfriend Gets Angry Because You Started Crying](https://mytalk.in/pages/blog-details?slug=boyfriend-gets-angry-when-you-cry): The tears made him feel accused, so he shouted. A pause with a return time stops the spiral where his anger creates more tears and the tears create more anger.
+- [The Interfaith Chat You Owe Each Other Before Anyone Else](https://mytalk.in/pages/blog-details?slug=the-private-interfaith-chat): Before parents, notices, and weddings, two people need one private conversation about faith, names, children, and what will not be negotiated.
+- [How to Talk to Your Family About an Interfaith Relationship](https://mytalk.in/pages/blog-details?slug=telling-family-about-an-interfaith-relationship): A calmer order for a conversation Indian families rarely allow to stay calm, and a clear line for when the risk is safety rather than hurt feelings.
+- [Festivals, Children, and the Interfaith Chat That Never Really Ends](https://mytalk.in/pages/blog-details?slug=festivals-children-and-the-interfaith-home): The wedding is one day. Diwali, Eid, Christmas, Gurpurab, and a child’s questions come back every year.
+- [Someone to Talk to When Your Friends Are Tired of the Story](https://mytalk.in/pages/blog-details?slug=someone-to-talk-to-when-friends-are-tired): A repeating worry does not mean you are too much. It means you need a place that was booked for the conversation.
+- [What a MyTalk Session Is, and What It Is Not](https://mytalk.in/pages/blog-details?slug=what-a-mytalk-session-is): A clear look at a booked listening conversation: who it is for, how it runs, and where it stops.
+- [How to Start Talking When You Only Have a Feeling](https://mytalk.in/pages/blog-details?slug=how-to-start-talking-when-you-only-have-a-feeling): You do not need a neat problem statement. Here is a way to enter a conversation from a mood.
+- [Late-Night Overthinking, and Why a Real Voice Helps](https://mytalk.in/pages/blog-details?slug=late-night-overthinking-and-a-voice): The mind gets louder after midnight. A planned conversation is different from another hour of scrolling.
+- [Talking About Shaadi Pressure Without Starting a Fight](https://mytalk.in/pages/blog-details?slug=shaadi-pressure-without-a-fight): Marriage talk in Indian families is rarely only about marriage. Here is a way to speak without a war.
+- [After a Breakup, When You Want Company but Not a New Date](https://mytalk.in/pages/blog-details?slug=after-a-breakup-company-not-dating): The lonely weeks are real. You can want a person to talk to without wanting a replacement relationship.
+- [The Work Stress You Cannot Take Home](https://mytalk.in/pages/blog-details?slug=work-stress-you-cannot-take-home): Some jobs follow you into the kitchen. Here is how to put the day into words before it becomes a mood.
+- [How to Choose a Listener on MyTalk](https://mytalk.in/pages/blog-details?slug=how-to-choose-a-listener-on-mytalk): Language, pace, and the kind of hour you want matter more than a perfect profile.
+- [Why a Booked Conversation Can Be Easier Than Texting a Friend](https://mytalk.in/pages/blog-details?slug=booked-conversation-easier-than-texting): Messages are always open, which is why they are so hard. A set time gives the talk a door.
+- [Leave a Conversation With One Next Step, Not a New Personality](https://mytalk.in/pages/blog-details?slug=one-next-step-after-a-conversation): The hour worked if you can name one honest action. It did not fail because you are still yourself.
+- [When Love Starts Feeling Like a Secret Affair](https://mytalk.in/pages/blog-details?slug=when-love-starts-feeling-like-an-affair): How secrecy changes intimacy—and how to bring honesty back without shame.
+- [How to Talk After Catching a Cheating Partner](https://mytalk.in/pages/blog-details?slug=how-to-talk-after-catching-a-cheating-partner): A calm first 48 hours when trust has cracked and emotions are raw.
+- [Emotional Affair vs Physical Affair: Why Both Hurt](https://mytalk.in/pages/blog-details?slug=emotional-affair-vs-physical-affair): Understanding betrayal styles so you can name the wound and start repair.
+- [Long-Distance Love in India: Making It Feel Real](https://mytalk.in/pages/blog-details?slug=long-distance-love-in-india): Practical rituals for couples split across cities, hostels, or visas.
+- [Family Pressure and Love Marriage: Staying Kind to Yourself](https://mytalk.in/pages/blog-details?slug=family-pressure-and-love-marriage): Navigating rishtas, comparison, and choosing a partner without losing yourself.
+- [7 Signs You’re Catching Feelings Too Fast](https://mytalk.in/pages/blog-details?slug=signs-you-are-catching-feelings-too-fast): Slow the rush without killing chemistry—especially after situationships.
+- [Healing After a Toxic Relationship in Your 20s](https://mytalk.in/pages/blog-details?slug=healing-after-a-toxic-relationship): Rebuild self-trust when love taught you to shrink.
+- [How to Apologise to Your Partner So It Actually Lands](https://mytalk.in/pages/blog-details?slug=how-to-apologise-to-your-partner): Skip the ‘I’m sorry you feel that way’ script. Try repair instead.
+- [How to Ask for Emotional Support Without Feeling Weak](https://mytalk.in/pages/blog-details?slug=how-to-ask-for-emotional-support): Simple scripts and mindset shifts that make opening up feel safer and more natural.
+- [Jealousy in Modern Dating: Instagram, Exes & Overthinking](https://mytalk.in/pages/blog-details?slug=jealousy-in-modern-dating): Turn jealousy from accusation into a useful conversation.
+- [How to Break Up Without Blocking Half of Instagram](https://mytalk.in/pages/blog-details?slug=breakup-without-blocking-everyone): End things with dignity when families, friends, and timelines are entangled.
+- [20 Compatibility Questions for Arranged Dating](https://mytalk.in/pages/blog-details?slug=arranged-dating-compatibility-questions): Move beyond biodata to values, money, care, and conflict style.
+- [Office Crush Ethics: When Attraction Crosses Teams](https://mytalk.in/pages/blog-details?slug=office-crush-ethics): Protect your job, dignity, and somebody else’s relationship status.
+- [Rebuilding Trust After Repeated Arguments](https://mytalk.in/pages/blog-details?slug=rebuild-trust-after-arguments): A practical framework for couples who want calmer conversations and clearer repair.
+- [Trust After Lying About Money in Marriage](https://mytalk.in/pages/blog-details?slug=trust-after-lying-about-money): Financial secrecy is emotional betrayal too—here’s a repair map.
+- [Soft-Launching a Relationship Without Family Drama](https://mytalk.in/pages/blog-details?slug=soft-launching-a-relationship): Introduce partners online and offline at a pace your nervous system can handle.
+- [Late-Night Chats That Quietly Become Affairs](https://mytalk.in/pages/blog-details?slug=late-night-chats-that-become-affairs): The slow slide from ‘just venting’ to secret intimacy—and how to stop it.
+- [Dating Boundaries That Still Feel Kind](https://mytalk.in/pages/blog-details?slug=dating-boundaries-that-feel-kind): How to protect your energy while staying open to connection.
+- [Should You Reconcile After a Separation?](https://mytalk.in/pages/blog-details?slug=reconciling-after-separation): A checklist before you unlock old chats and old patterns.
+- [Self-Worth After Ghosting](https://mytalk.in/pages/blog-details?slug=self-worth-after-ghosting): When someone disappears, your brain fills the silence with self-blame. Here’s a softer story.
+- [Your First Fight Is Not the End](https://mytalk.in/pages/blog-details?slug=your-first-fight-is-not-the-end): Conflict is information. Repair is the green flag.
+- [Talking About Intimacy Without Shame](https://mytalk.in/pages/blog-details?slug=talking-about-intimacy-without-shame): Language for desire, mismatch, and consent in long-term love.
+- [Talking About the Future Without Turning It Into Pressure](https://mytalk.in/pages/blog-details?slug=talking-about-the-future-without-pressure): Cities, marriage, children, and timing — said early enough to be kind.
+- [Listening Skills That Transform Partner Conversations](https://mytalk.in/pages/blog-details?slug=listening-skills-for-partners): Three listening habits that reduce defensiveness and increase understanding.
+- [You Were Ghosted and You Are Still Checking Their Profile](https://mytalk.in/pages/blog-details?slug=ghosted-and-still-checking): The silence already answered. The checking is the habit.
+- [Dating Again After Divorce in India](https://mytalk.in/pages/blog-details?slug=love-after-divorce-in-india): Navigating judgment, co-parenting, and cautious hope.
+- [How to Stop Overthinking Every Text](https://mytalk.in/pages/blog-details?slug=stop-overthinking-every-text): A short reply is not a novel. Here is how to get your evening back.
+- [What Emotional Safety Actually Feels Like](https://mytalk.in/pages/blog-details?slug=what-emotional-safety-feels-like): Safety is being able to tell the truth without bracing for contempt.
+- [Healthy Boundaries With an Ex Who Still Texts](https://mytalk.in/pages/blog-details?slug=healthy-boundaries-with-an-ex): When ‘we’re friends’ keeps reopening the wound.
+- [Beige Flags in Dating and What to Do With Them](https://mytalk.in/pages/blog-details?slug=beige-flags-in-dating): Not red, not green — the small oddities that still deserve a question.
+- [A Healing Era That Does Not Turn Into Isolation](https://mytalk.in/pages/blog-details?slug=healing-era-without-isolation): Rest and standards are healthy. Disappearing from all human contact is not the goal.
+- [A Realistic Timeline for Rebuilding Trust](https://mytalk.in/pages/blog-details?slug=realistic-timeline-for-rebuilding-trust): Trust returns through repeated proof, not a single apology.
+- [Forgiveness Is Not the Same as Getting Back Together](https://mytalk.in/pages/blog-details?slug=forgiveness-vs-getting-back-together): You can release bitterness and still keep the door closed.
+- [Feeling Lonely in a Busy City](https://mytalk.in/pages/blog-details?slug=lonely-in-a-busy-city): Why connection can feel scarce—and gentle ways to rebuild social energy.
+- [Parenting Stress and Protecting Couple Time](https://mytalk.in/pages/blog-details?slug=parenting-stress-and-couple-time): The child needs you. The relationship also needs a pulse.
+- [Career Guilt and Love](https://mytalk.in/pages/blog-details?slug=career-guilt-and-love): Ambition is not betrayal. Neglect is a separate choice.
+- [Consent in a Long-Term Relationship](https://mytalk.in/pages/blog-details?slug=consent-in-a-long-term-relationship): Years together do not retire the right to say yes, no, or not tonight.
+- [Body Image and Feeling Close to Someone](https://mytalk.in/pages/blog-details?slug=body-image-and-feeling-close): Shame is loud in intimate moments. Kindness can be specific.
+- [Stop Comparing Your Relationship to Instagram Couples](https://mytalk.in/pages/blog-details?slug=stop-comparing-to-instagram-couples): Their highlight reel is not your private life’s opponent.
+- [Calm After-Work Routines for Emotional Reset](https://mytalk.in/pages/blog-details?slug=calm-routines-after-work): A 20-minute transition ritual for people who bring stress home.
+- [Conversations to Have Before You Move In Together](https://mytalk.in/pages/blog-details?slug=conversations-before-moving-in): Chores, money, guests, and alone time — before the boxes.
+- [Wedding Stress and Your Mental Health](https://mytalk.in/pages/blog-details?slug=wedding-stress-and-mental-health): Shaadi planning can swallow the couple it is meant to celebrate.
+- [Post-Wedding Blues Are More Common Than the Photos Suggest](https://mytalk.in/pages/blog-details?slug=post-wedding-blues): The function ends. The feeling can dip. You are not ungrateful.
+- [Keeping Romance Alive After Years Together](https://mytalk.in/pages/blog-details?slug=keeping-romance-after-years): Long love needs ritual, novelty, and the decision to stay curious.
+- [12 Questions to Ask Your Partner Tonight](https://mytalk.in/pages/blog-details?slug=questions-to-ask-your-partner-tonight): Better than ‘how was your day’ when you want an actual conversation.
+- [How to Ask for Space Without Sounding Like Goodbye](https://mytalk.in/pages/blog-details?slug=how-to-ask-for-space): Space works when it has a reason, a shape, and a return.
+- [Needing Reassurance Without Shame](https://mytalk.in/pages/blog-details?slug=needing-reassurance-without-shame): Wanting to know you matter is human. Asking on repeat needs a better plan.
+- [Over-Apologising in Love](https://mytalk.in/pages/blog-details?slug=over-apologising-in-love): Saying sorry for existing teaches people to overlook your needs.
+- [When Anger Is Really Hurt](https://mytalk.in/pages/blog-details?slug=when-anger-is-really-hurt): The sharp sentence often protects a softer one you have not said.
+- [Crying in Front of Your Partner](https://mytalk.in/pages/blog-details?slug=crying-in-front-of-your-partner): Tears are information. They do not cancel your dignity.
+- [Men and Talking About Feelings in India](https://mytalk.in/pages/blog-details?slug=men-and-talking-about-feelings-in-india): You were told to be strong. Strength includes having someone to talk to.
+- [The Mental Load and the Quiet Resentment It Creates](https://mytalk.in/pages/blog-details?slug=mental-load-and-quiet-resentment): Remembering the milk, the forms, and the feelings will eventually speak.
+- [Emotional Labour in Marriage](https://mytalk.in/pages/blog-details?slug=emotional-labour-in-marriage): Who remembers birthdays, moods, and the fight that was never finished?
+- [Introvert Dating Without Burning Out](https://mytalk.in/pages/blog-details?slug=introvert-dating-without-burnout): You can want love and still need the evening to end.
+- [Grief After a Friendship Breakup](https://mytalk.in/pages/blog-details?slug=grief-after-a-friendship-breakup): Losing a best friend can hurt as much as a romance. Almost nobody brings food.
+- [Making Friends as an Adult](https://mytalk.in/pages/blog-details?slug=making-friends-as-an-adult): Friendship after college takes repetition, not a perfect personality.
+- [Festival Loneliness When Home Is Far Away](https://mytalk.in/pages/blog-details?slug=festival-loneliness-away-from-home): Diwali, Eid, Christmas, or Pongal can hurt when you are the one not travelling.
+- [Work-From-Home Isolation and Your Mood](https://mytalk.in/pages/blog-details?slug=work-from-home-isolation): When the office is your bed, loneliness arrives before lunch.
+- [Lonely in a Mumbai Crowd](https://mytalk.in/pages/blog-details?slug=lonely-in-a-mumbai-crowd): Local trains are full. Your evening can still be empty.
+- [Lonely in Bengaluru After a Move](https://mytalk.in/pages/blog-details?slug=lonely-in-bengaluru-after-a-move): A new job, a PG, and a city full of people who are not your people yet.
+- [NRI Love Across Time Zones](https://mytalk.in/pages/blog-details?slug=nri-love-across-time-zones): How couples in India and abroad stay close without living on opposite clocks.
+- [Social Media Jealousy in Modern Couples](https://mytalk.in/pages/blog-details?slug=social-media-jealousy): Likes, close friends lists, and the ex who still watches stories.
+- [Phone Privacy and Trust in a Relationship](https://mytalk.in/pages/blog-details?slug=phone-privacy-and-trust): You can have boundaries and still be honest. Snooping is not intimacy.
+- [Financial Honesty Before Marriage](https://mytalk.in/pages/blog-details?slug=financial-honesty-before-marriage): Debt, family support, and spending styles are love conversations.
+- [In-Law Conflict Without Starting a Permanent War](https://mytalk.in/pages/blog-details?slug=in-law-conflict-without-permanent-war): Stay married to your partner, not to every family opinion.
+- [Living With Parents and Still Needing a Private Life](https://mytalk.in/pages/blog-details?slug=living-with-parents-and-privacy): How to date, grieve, and breathe in a full house.
+- [Honest Conversations for an Interfaith Relationship in India](https://mytalk.in/pages/blog-details?slug=interfaith-relationship-conversations): Festivals, families, food, and children — talk before crisis, not during it.
+- [Talking to Family About a Love Marriage](https://mytalk.in/pages/blog-details?slug=talking-to-family-about-love-marriage): A calmer order of operations when you are ready to tell them.
+- [Shaadi Pressure After 28: How to Stay Sane](https://mytalk.in/pages/blog-details?slug=shaadi-pressure-after-28): Wedding questions at every function do not get to run your nervous system.
+- [Boundaries With Parents While You Are Dating](https://mytalk.in/pages/blog-details?slug=boundaries-with-parents-while-dating): Love your family without handing them the keys to your relationship.
+- [How to Say No Without Guilt](https://mytalk.in/pages/blog-details?slug=how-to-say-no-without-guilt): Short refusals for family, partners, and the group chat.
+- [Self-Worth After Being Chosen Last](https://mytalk.in/pages/blog-details?slug=self-worth-after-being-chosen-last): You are not a backup plan. Here is how to stop living like one.
+- [Trauma Bond vs Love: Why Chaos Can Feel Like Chemistry](https://mytalk.in/pages/blog-details?slug=trauma-bond-vs-love): Intensity after harm is not proof you are soulmates.
+- [Codependency vs Healthy Closeness](https://mytalk.in/pages/blog-details?slug=codependency-vs-healthy-closeness): Caring deeply is not the same as losing your own life.
+- [People Pleasing in Relationships: The Hidden Cost of Being Easy](https://mytalk.in/pages/blog-details?slug=people-pleasing-in-relationships): If you never disagree, you eventually disappear.
+- [Slow Dating in a Fast Feed](https://mytalk.in/pages/blog-details?slug=slow-dating-in-a-fast-feed): Take the pace that lets you see someone, not just their highlight reel.
+- [Dating App Fatigue in Indian Cities](https://mytalk.in/pages/blog-details?slug=dating-app-fatigue-in-indian-cities): Swiping is not a personality. Here is how to date without the burnout.
+- [What to Expect in Your First MyTalk Session](https://mytalk.in/pages/blog-details?slug=what-to-expect-in-your-first-mytalk-session): A simple map for people who have never asked a stranger for emotional support.
+- [Chat or Call: How to Choose Emotional Support on MyTalk](https://mytalk.in/pages/blog-details?slug=chat-or-call-for-emotional-support): Voice feels brave. Text feels possible. Both can be honest.
+- [Why a Confidential Listener Helps You Think Clearly](https://mytalk.in/pages/blog-details?slug=why-a-confidential-listener-helps): Saying it out loud, to someone with no stake in the outcome, changes the story.
+- [Someone to Talk to When Your Friends Are Busy](https://mytalk.in/pages/blog-details?slug=someone-to-talk-to-when-friends-are-busy): You should not have to wait for a free weekend to feel less alone.
+- [Lonely at Night Even When You Are in a Relationship](https://mytalk.in/pages/blog-details?slug=lonely-at-night-in-a-relationship): Sharing a bed is not the same as feeling known.
+- [Sunday Scaries and Your Relationship](https://mytalk.in/pages/blog-details?slug=sunday-scaries-and-your-relationship): The weekend dread that turns into snappy evenings at home.
+- [Burnout Is Stealing Your Intimacy](https://mytalk.in/pages/blog-details?slug=burnout-is-stealing-your-intimacy): When work empties you, love starts to feel like another task.
+- [Supporting a Partner Through a Low Mood](https://mytalk.in/pages/blog-details?slug=supporting-a-partner-through-low-mood): Presence beats pep talks. Here is how to stay close without disappearing into their sadness.
+- [How to Talk About Anxiety With Your Partner](https://mytalk.in/pages/blog-details?slug=talk-about-anxiety-with-your-partner): Tell them what anxiety does, what helps, and what makes it worse.
+- [Emotional Intelligence on Early Dates](https://mytalk.in/pages/blog-details?slug=emotional-intelligence-on-early-dates): How to show warmth, boundaries, and curiosity before you are official.
+- [Active Listening Examples for Couples](https://mytalk.in/pages/blog-details?slug=active-listening-examples-for-couples): What to say when your partner needs to be understood, not fixed.
+- [I-Statements That Do Not Sound Like a Workshop](https://mytalk.in/pages/blog-details?slug=i-statements-that-sound-human): Say what you feel and what you need without corporate therapy voice.
+- [How to Repair After You Said Something Harsh](https://mytalk.in/pages/blog-details?slug=repair-after-harsh-words): Apologies that rebuild trust instead of rushing past the hurt.
+- [Criticism vs a Clear Complaint](https://mytalk.in/pages/blog-details?slug=criticism-vs-a-clear-complaint): Attack the problem, not the person — with examples you can steal.
+- [Stonewalling and the Silent Treatment Are Not the Same as Calm](https://mytalk.in/pages/blog-details?slug=stonewalling-and-the-silent-treatment): When quiet is regulation — and when it is punishment.
+- [How to Fight Fair With Your Partner](https://mytalk.in/pages/blog-details?slug=how-to-fight-fair-with-your-partner): Rules for conflict that leave the relationship intact.
+- [Four Everyday Habits That Quietly Predict a Breakup](https://mytalk.in/pages/blog-details?slug=habits-that-predict-a-breakup): Contempt, scorekeeping, silence, and phone walls — before the big fight.
+- [When Staying and Repairing Is the Braver Choice](https://mytalk.in/pages/blog-details?slug=when-staying-and-repairing-is-brave): Not every hard season is a sign to walk. Here is what real repair requires.
+- [When to Leave a Relationship: Questions That Cut Through Guilt](https://mytalk.in/pages/blog-details?slug=when-to-leave-a-relationship): A grounded checklist for people who stay because leaving feels selfish.
+- [How to Read Mixed Signals Without Losing Your Mind](https://mytalk.in/pages/blog-details?slug=how-to-read-mixed-signals): When behaviour and words disagree, believe the pattern.
+- [Exclusivity Conversation Scripts That Sound Like You](https://mytalk.in/pages/blog-details?slug=exclusivity-conversation-scripts): Words for asking ‘are we only seeing each other?’ without performing chill.
+- [How to Have the Define-the-Relationship Talk](https://mytalk.in/pages/blog-details?slug=define-the-relationship-talk): A clear DTR script that does not sound like an ultimatum.
+- [Hot and Cold Behaviour in Dating](https://mytalk.in/pages/blog-details?slug=hot-and-cold-behaviour): Why warmth followed by distance keeps you hooked — and how to step off.
+- [One-Sided Effort: When You Are the Only One Trying](https://mytalk.in/pages/blog-details?slug=one-sided-effort-in-love): Love should not feel like a job you cannot resign from.
+- [Is It a Rebound or a Real Beginning?](https://mytalk.in/pages/blog-details?slug=rebound-or-real-beginning): How to date again without using someone as pain relief.
+- [How to Move On After Heartbreak Without Pretending You Are Fine](https://mytalk.in/pages/blog-details?slug=how-to-move-on-after-heartbreak): A humane timeline for grief, routines, and the first ordinary day.
+- [How to Get Closure When They Will Not Apologise](https://mytalk.in/pages/blog-details?slug=closure-without-their-apology): You can finish a chapter without the speech you deserved.
+- [The No Contact Rule Without Cruelty](https://mytalk.in/pages/blog-details?slug=no-contact-rule-without-cruelty): Space after a breakup is a recovery tool, not a tactic to make them chase.
+- [Orbiting After a Breakup: When They Watch but Will Not Talk](https://mytalk.in/pages/blog-details?slug=orbiting-after-a-breakup): Story views and likes with no conversation keep the wound open.
+- [Breadcrumbing: Why Mixed Signals Feel So Addictive](https://mytalk.in/pages/blog-details?slug=breadcrumbing-and-mixed-signals): Random likes, late ‘you up’ texts, and just enough hope to keep you waiting.
+- [What Is a Situationship? Meaning, Signs, and a Clean Exit](https://mytalk.in/pages/blog-details?slug=what-is-a-situationship): Almost together, never defined — and why it exhausts you.
+- [Love Bombing vs Real Interest: How to Tell the Difference](https://mytalk.in/pages/blog-details?slug=love-bombing-vs-real-interest): Intense early attention can be romance — or a setup for control.
+- [What Gaslighting Sounds Like in Everyday Arguments](https://mytalk.in/pages/blog-details?slug=what-gaslighting-sounds-like): Phrases that make you doubt your memory — and how to steady yourself.
+- [Red Flags on a First Date in India](https://mytalk.in/pages/blog-details?slug=red-flags-on-a-first-date-in-india): Early warning signs that have nothing to do with astrology compatibility.
+- [Green Flags Worth Keeping: Signs of a Healthy Relationship](https://mytalk.in/pages/blog-details?slug=green-flags-worth-keeping): The quiet behaviours that matter more than chemistry on date three.
+- [Love Languages That Actually Land in Real Life](https://mytalk.in/pages/blog-details?slug=love-languages-that-actually-land): Words, time, help, touch, and gifts — translated for busy Indian couples.
+- [When Your Partner Pulls Away: Understanding Avoidant Distance](https://mytalk.in/pages/blog-details?slug=avoidant-partner-who-pulls-away): Space is not always a breakup. Here is how to tell the difference and what to say.
+- [Anxious Attachment and Texting: How to Stop the Double-Text Spiral](https://mytalk.in/pages/blog-details?slug=anxious-attachment-and-texting): A practical way to sit with silence without sending five follow-up messages.
+- [Attachment Styles in Indian Relationships: Anxious, Avoidant, and Secure](https://mytalk.in/pages/blog-details?slug=attachment-styles-in-indian-relationships): Why some people chase reassurance and others go quiet — and how family habits shape adult love.

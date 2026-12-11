@@ -21,6 +21,11 @@
       ]
     }
   ],
+  "functions": {
+    "api/render-page.js": {
+      "includeFiles": "data/**,lib/**,pages/blog-details.html,pages/advisor-profile.html"
+    }
+  },
   "rewrites": [
     {
       "source": "/__/auth/:path*",

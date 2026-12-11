@@ -21,6 +21,7 @@ const API = {
   "/api/debug-ingest": require("./api/debug-ingest"),
   "/api/visit": require("./api/visit"),
   "/api/admin-notice": require("./api/admin-notice"),
+  "/api/render-page": require("./api/render-page"),
 };
 
 const MIME = {
@@ -160,16 +161,20 @@ async function serveCanonicalPage(res, filePath, pathname, searchParams) {
   var href = tools.canonicalHref(pathname, searchParams);
   var rendered = tools.prerenderDocument(raw, pathname, searchParams);
   var body;
-  if (href && (rendered.found || rendered.dataMissing)) {
-    var source = rendered.found ? rendered.html : raw;
-    body = tools.rewritePageHtml(source, href).html;
+  var status = 200;
+  if (href && rendered.found) {
+    body = tools.rewritePageHtml(rendered.html, href).html;
+  } else if (href && rendered.dataMissing) {
+    body = tools.rewritePageHtml(raw, href).html;
   } else {
     body = tools.noindexShellHtml(rendered.html || raw);
+    status = 404;
   }
-  res.statusCode = 200;
+  res.statusCode = status;
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   res.setHeader("Cache-Control", "no-store");
-  if (href) res.setHeader("Link", "<" + href + '>; rel="canonical"');
+  if (status === 200 && href) res.setHeader("Link", "<" + href + '>; rel="canonical"');
+  if (status === 404) res.setHeader("X-Robots-Tag", "noindex");
   res.end(body);
 }
 

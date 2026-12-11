@@ -1,9 +1,18 @@
 # Public pages are open to search engines and AI crawlers.
-# A plain-language description for assistants is at https://mytalk.in/llms.txt
-# The same Disallow rules apply to every crawler listed below.
+# Every public page, every listener, and every blog URL is in https://mytalk.in/sitemap.xml
+# Every blog title and URL is listed in https://mytalk.in/llms.txt
+# The full text of every blog article is at https://mytalk.in/llms-full.txt
+# Blog index: https://mytalk.in/pages/blog
+# Blog articles: https://mytalk.in/pages/blog-details?slug=
+# The same Allow and Disallow rules apply to every crawler listed below.
 
 User-agent: *
 Allow: /
+Allow: /pages/blog
+Allow: /pages/blog-details
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /sitemap.xml
 Disallow: /pages/admin
 Disallow: /pages/admin-user
 Disallow: /pages/admin-advisor
@@ -15,6 +24,11 @@ Disallow: /private/
 
 User-agent: GPTBot
 Allow: /
+Allow: /pages/blog
+Allow: /pages/blog-details
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /sitemap.xml
 Disallow: /pages/admin
 Disallow: /pages/admin-user
 Disallow: /pages/admin-advisor
@@ -26,6 +40,11 @@ Disallow: /private/
 
 User-agent: ChatGPT-User
 Allow: /
+Allow: /pages/blog
+Allow: /pages/blog-details
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /sitemap.xml
 Disallow: /pages/admin
 Disallow: /pages/admin-user
 Disallow: /pages/admin-advisor
@@ -37,6 +56,11 @@ Disallow: /private/
 
 User-agent: OAI-SearchBot
 Allow: /
+Allow: /pages/blog
+Allow: /pages/blog-details
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /sitemap.xml
 Disallow: /pages/admin
 Disallow: /pages/admin-user
 Disallow: /pages/admin-advisor
@@ -48,6 +72,11 @@ Disallow: /private/
 
 User-agent: Google-Extended
 Allow: /
+Allow: /pages/blog
+Allow: /pages/blog-details
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /sitemap.xml
 Disallow: /pages/admin
 Disallow: /pages/admin-user
 Disallow: /pages/admin-advisor
@@ -59,6 +88,11 @@ Disallow: /private/
 
 User-agent: PerplexityBot
 Allow: /
+Allow: /pages/blog
+Allow: /pages/blog-details
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /sitemap.xml
 Disallow: /pages/admin
 Disallow: /pages/admin-user
 Disallow: /pages/admin-advisor
@@ -70,6 +104,11 @@ Disallow: /private/
 
 User-agent: Claude-SearchBot
 Allow: /
+Allow: /pages/blog
+Allow: /pages/blog-details
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /sitemap.xml
 Disallow: /pages/admin
 Disallow: /pages/admin-user
 Disallow: /pages/admin-advisor
@@ -81,6 +120,11 @@ Disallow: /private/
 
 User-agent: Bingbot
 Allow: /
+Allow: /pages/blog
+Allow: /pages/blog-details
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /sitemap.xml
 Disallow: /pages/admin
 Disallow: /pages/admin-user
 Disallow: /pages/admin-advisor

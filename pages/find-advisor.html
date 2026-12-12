@@ -55,7 +55,52 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div id="header-root"></div>
+  <div id="header-root"><!-- crawler-header:start -->
+<div class="site-chrome">
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" data-link="home" href="/">My<span>Talk</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a data-link="how" href="/pages/how-it-works">How it works</a>
+        <a data-link="advisors" href="/pages/find-advisor">Advisors</a>
+        <a data-link="services" href="/pages/services">Services</a>
+        <a data-link="pricing" href="/pages/pricing">Pricing</a>
+        <a data-link="about" href="/pages/about">About</a>
+        <a data-link="blog" href="/pages/blog">Blog</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn--ghost btn--sm" data-link="login" data-auth-guest hidden aria-hidden="true" href="/pages/login">Log in</a>
+        <div class="header-user" data-auth-user hidden aria-hidden="true">
+          <a class="header-user__link" data-link="dashboard" href="/pages/dashboard">
+            <i class="fa-solid fa-user" aria-hidden="true"></i>
+            <span data-auth-name>Account</span>
+          </a>
+        </div>
+        <a class="btn btn--ghost btn--sm" data-link="admin" data-auth-admin hidden aria-hidden="true" href="/pages/admin">Admin</a>
+        <a class="btn btn--primary btn--sm" data-link="book" href="/pages/book-session">Book a Session</a>
+        <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav" aria-label="Mobile">
+      <a data-link="how" href="/pages/how-it-works">How it works</a>
+      <a data-link="advisors" href="/pages/find-advisor">Advisors</a>
+      <a data-link="services" href="/pages/services">Services</a>
+      <a data-link="pricing" href="/pages/pricing">Pricing</a>
+      <a data-link="about" href="/pages/about">About</a>
+      <a data-link="blog" href="/pages/blog">Blog</a>
+      <a data-link="faq" href="/pages/faq">FAQ</a>
+      <a data-link="contact" href="/pages/contact">Contact</a>
+      <a data-link="login" data-auth-guest hidden aria-hidden="true" href="/pages/login">Log in</a>
+      <a data-link="dashboard" data-auth-user hidden aria-hidden="true" href="/pages/dashboard">My account</a>
+      <button type="button" class="mobile-nav__logout" data-logout data-auth-user hidden aria-hidden="true">Log out</button>
+      <a data-link="admin" data-auth-admin hidden aria-hidden="true" href="/pages/admin">Admin</a>
+      <a class="btn btn--primary" data-link="book" href="/pages/book-session">Book a Session</a>
+    </nav>
+</div>
+<!-- crawler-header:end --></div>
   <main id="main" class="page-main">
     <section class="page-hero">
       <div class="container">
@@ -73,23 +118,101 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
           <select class="form-select" data-filter-specialty aria-label="Specialization"><option value="">Specialization</option><option>Relationship Guidance</option><option>Breakup Support</option><option>Marriage Discussions</option><option>Family Problems</option><option>Career Stress</option><option>Loneliness</option><option>Life Decisions</option><option>Emotional Support</option><option>General Conversation</option><option>Dating Advice</option><option>Stress Support</option><option>Friendship Issues</option><option>Breakup Recovery</option></select>
           <select class="form-select" data-filter-rating aria-label="Minimum rating"><option value="">Rating</option><option value="4.5">4.5+</option><option value="4.8">4.8+</option><option value="4.9">4.9+</option></select>
         </div>
-        <p class="mb-6" data-advisors-status aria-live="polite" aria-busy="true">
-          <span class="sr-only">Loading advisors…</span>
-          <span class="skeleton skeleton--xl" aria-hidden="true"></span>
-        </p>
-        <div class="grid-3" data-advisors-grid aria-busy="true">
-          <article class="card advisor-card advisor-card--skeleton" aria-hidden="true"><div class="advisor-card__media"><span class="skeleton skeleton--avatar"></span><div><span class="skeleton skeleton--lg"></span><span class="skeleton skeleton--block"></span></div></div><span class="skeleton skeleton--block"></span><span class="skeleton skeleton--md"></span></article>
-          <article class="card advisor-card advisor-card--skeleton" aria-hidden="true"><div class="advisor-card__media"><span class="skeleton skeleton--avatar"></span><div><span class="skeleton skeleton--lg"></span><span class="skeleton skeleton--block"></span></div></div><span class="skeleton skeleton--block"></span><span class="skeleton skeleton--md"></span></article>
-          <article class="card advisor-card advisor-card--skeleton" aria-hidden="true"><div class="advisor-card__media"><span class="skeleton skeleton--avatar"></span><div><span class="skeleton skeleton--lg"></span><span class="skeleton skeleton--block"></span></div></div><span class="skeleton skeleton--block"></span><span class="skeleton skeleton--md"></span></article>
-          <article class="card advisor-card advisor-card--skeleton" aria-hidden="true"><div class="advisor-card__media"><span class="skeleton skeleton--avatar"></span><div><span class="skeleton skeleton--lg"></span><span class="skeleton skeleton--block"></span></div></div><span class="skeleton skeleton--block"></span><span class="skeleton skeleton--md"></span></article>
-          <article class="card advisor-card advisor-card--skeleton" aria-hidden="true"><div class="advisor-card__media"><span class="skeleton skeleton--avatar"></span><div><span class="skeleton skeleton--lg"></span><span class="skeleton skeleton--block"></span></div></div><span class="skeleton skeleton--block"></span><span class="skeleton skeleton--md"></span></article>
-          <article class="card advisor-card advisor-card--skeleton" aria-hidden="true"><div class="advisor-card__media"><span class="skeleton skeleton--avatar"></span><div><span class="skeleton skeleton--lg"></span><span class="skeleton skeleton--block"></span></div></div><span class="skeleton skeleton--block"></span><span class="skeleton skeleton--md"></span></article>
+        <p class="mb-6" data-advisors-status aria-live="polite">Listeners are listed below. A session is a private conversation, not therapy or medical care.</p>
+        <div class="grid-3" data-advisors-grid>
+          <!-- crawler-list:start -->
+<article class="card advisor-card"><h3>Meera Sharma</h3><p>English, Hindi · 8 yrs experience · rank 1</p><div class="advisor-card__tags"><span class="tag">Relationship Guidance</span><span class="tag">Breakup Support</span><span class="tag">Marriage Discussions</span></div><p>Meera listens with warmth when relationships feel confusing. She helps people talk through communication, breakups, and marriage check-ins without judgment.</p><p class="price">₹499 <small>for 30 min</small></p><p><a href="/pages/advisor-profile?id=meera-sharma">Profile</a> · <a href="/pages/book-session?advisor=meera-sharma">Book</a></p></article>
+<article class="card advisor-card"><h3>Arjun Singh</h3><p>English, Hindi · 8 yrs experience · rank 2</p><div class="advisor-card__tags"><span class="tag">Career Stress</span><span class="tag">Life Decisions</span><span class="tag">Stress Support</span></div><p>Arjun supports people dealing with work pressure, isolation, and choices about what comes next.</p><p class="price">₹499 <small>for 30 min</small></p><p><a href="/pages/advisor-profile?id=arjun-singh">Profile</a> · <a href="/pages/book-session?advisor=arjun-singh">Book</a></p></article>
+<article class="card advisor-card"><h3>Kavya Iyer</h3><p>English, Tamil, Hindi · 7 yrs experience · rank 3</p><div class="advisor-card__tags"><span class="tag">Family Problems</span><span class="tag">Friendship Issues</span><span class="tag">Emotional Support</span></div><p>Kavya offers a calm space for family tension, friendship ruptures, and days that feel heavier than they should.</p><p class="price">₹549 <small>for 30 min</small></p><p><a href="/pages/advisor-profile?id=kavya-iyer">Profile</a> · <a href="/pages/book-session?advisor=kavya-iyer">Book</a></p></article>
+<article class="card advisor-card"><h3>Aditya Kulkarni</h3><p>English, Marathi, Hindi · 9 yrs experience · rank 4</p><div class="advisor-card__tags"><span class="tag">Family Problems</span><span class="tag">Marriage Discussions</span><span class="tag">Relationship Guidance</span></div><p>Aditya helps families and partners have hard conversations with dignity, especially when everyone is talking past each other.</p><p class="price">₹549 <small>for 30 min</small></p><p><a href="/pages/advisor-profile?id=aditya-kulkarni">Profile</a> · <a href="/pages/book-session?advisor=aditya-kulkarni">Book</a></p></article>
+<article class="card advisor-card"><h3>Anjali Deshmukh</h3><p>English, Marathi, Hindi · 9 yrs experience · rank 5</p><div class="advisor-card__tags"><span class="tag">Career Stress</span><span class="tag">Life Decisions</span><span class="tag">Stress Support</span></div><p>Anjali helps people slow down when work pressure and big choices start to crowd everything else out.</p><p class="price">₹599 <small>for 30 min</small></p><p><a href="/pages/advisor-profile?id=anjali-deshmukh">Profile</a> · <a href="/pages/book-session?advisor=anjali-deshmukh">Book</a></p></article>
+<article class="card advisor-card"><h3>Karthik Subramanian</h3><p>English, Tamil · 5 yrs experience · rank 6</p><div class="advisor-card__tags"><span class="tag">Loneliness</span><span class="tag">Emotional Support</span><span class="tag">General Conversation</span></div><p>Karthik is a calm listener for loneliness, homesickness, and the days when you need to talk without being fixed.</p><p class="price">₹399 <small>for 30 min</small></p><p><a href="/pages/advisor-profile?id=karthik-subramanian">Profile</a> · <a href="/pages/book-session?advisor=karthik-subramanian">Book</a></p></article>
+<article class="card advisor-card"><h3>Sneha Reddy</h3><p>English, Telugu, Hindi · 6 yrs experience · rank 7</p><div class="advisor-card__tags"><span class="tag">Marriage Discussions</span><span class="tag">Stress Support</span><span class="tag">Breakup Recovery</span></div><p>Sneha talks with couples and individuals about trust, stress, and the quiet stretch after a breakup.</p><p class="price">₹499 <small>for 30 min</small></p><p><a href="/pages/advisor-profile?id=sneha-reddy">Profile</a> · <a href="/pages/book-session?advisor=sneha-reddy">Book</a></p></article>
+<article class="card advisor-card"><h3>Rahul Verma</h3><p>English, Hindi · 6 yrs experience · rank 8</p><div class="advisor-card__tags"><span class="tag">Dating Advice</span><span class="tag">Breakup Support</span><span class="tag">Relationship Guidance</span></div><p>Rahul talks with people about dating confidence, breakups, and relationships that have gone quiet or confusing.</p><p class="price">₹449 <small>for 30 min</small></p><p><a href="/pages/advisor-profile?id=rahul-verma">Profile</a> · <a href="/pages/book-session?advisor=rahul-verma">Book</a></p></article>
+<article class="card advisor-card"><h3>Fatima Khan</h3><p>English, Hindi, Urdu · 8 yrs experience · rank 9</p><div class="advisor-card__tags"><span class="tag">Family Problems</span><span class="tag">Emotional Support</span><span class="tag">Loneliness</span></div><p>Fatima is a steady listener for family worries, loneliness, and feelings that are hard to say out loud at home.</p><p class="price">₹549 <small>for 30 min</small></p><p><a href="/pages/advisor-profile?id=fatima-khan">Profile</a> · <a href="/pages/book-session?advisor=fatima-khan">Book</a></p></article>
+<article class="card advisor-card"><h3>Imran Qureshi</h3><p>English, Hindi, Urdu · 7 yrs experience · rank 10</p><div class="advisor-card__tags"><span class="tag">Family Problems</span><span class="tag">Emotional Support</span><span class="tag">Stress Support</span></div><p>Imran sits with family pressure, faith and home expectations, and the stress of holding too much for other people.</p><p class="price">₹499 <small>for 30 min</small></p><p><a href="/pages/advisor-profile?id=imran-qureshi">Profile</a> · <a href="/pages/book-session?advisor=imran-qureshi">Book</a></p></article>
+<article class="card advisor-card"><h3>Neha Kapoor</h3><p>English, Hindi, Punjabi · 5 yrs experience · rank 11</p><div class="advisor-card__tags"><span class="tag">Dating Advice</span><span class="tag">Loneliness</span><span class="tag">General Conversation</span></div><p>Neha keeps conversations easy when you want to talk about dating, loneliness, or a day that simply needs company.</p><p class="price">₹399 <small>for 30 min</small></p><p><a href="/pages/advisor-profile?id=neha-kapoor">Profile</a> · <a href="/pages/book-session?advisor=neha-kapoor">Book</a></p></article>
+<article class="card advisor-card"><h3>Riya Chatterjee</h3><p>English, Bengali · 4 yrs experience · rank 12</p><div class="advisor-card__tags"><span class="tag">Loneliness</span><span class="tag">Friendship Issues</span><span class="tag">General Conversation</span></div><p>Riya is an easy person to talk to when evenings feel quiet, friendships shift, or you just want someone attentive.</p><p class="price">₹349 <small>for 30 min</small></p><p><a href="/pages/advisor-profile?id=riya-chatterjee">Profile</a> · <a href="/pages/book-session?advisor=riya-chatterjee">Book</a></p></article>
+<article class="card advisor-card"><h3>Sandeep Yadav</h3><p>English, Hindi · 12 yrs experience · rank 13</p><div class="advisor-card__tags"><span class="tag">Career Stress</span><span class="tag">Life Decisions</span><span class="tag">Loneliness</span></div><p>Sandeep helps people who have been carrying work and family expectations for a long time find a steadier pace.</p><p class="price">₹599 <small>for 30 min</small></p><p><a href="/pages/advisor-profile?id=sandeep-yadav">Profile</a> · <a href="/pages/book-session?advisor=sandeep-yadav">Book</a></p></article>
+<article class="card advisor-card"><h3>Divya Menon</h3><p>English, Malayalam · 4 yrs experience · rank 14</p><div class="advisor-card__tags"><span class="tag">Friendship Issues</span><span class="tag">Loneliness</span><span class="tag">General Conversation</span></div><p>Divya is a gentle listener for friendship changes, homesickness, and the ordinary moments that feel heavy alone.</p><p class="price">₹349 <small>for 30 min</small></p><p><a href="/pages/advisor-profile?id=divya-menon">Profile</a> · <a href="/pages/book-session?advisor=divya-menon">Book</a></p></article>
+<article class="card advisor-card"><h3>Nikhil Bose</h3><p>English, Bengali, Hindi · 6 yrs experience · rank 15</p><div class="advisor-card__tags"><span class="tag">Friendship Issues</span><span class="tag">Emotional Support</span><span class="tag">General Conversation</span></div><p>Nikhil is unhurried and practical when friendships change, feelings pile up, or you want an ordinary conversation that still matters.</p><p class="price">₹449 <small>for 30 min</small></p><p><a href="/pages/advisor-profile?id=nikhil-bose">Profile</a> · <a href="/pages/book-session?advisor=nikhil-bose">Book</a></p></article>
+<article class="card advisor-card"><h3>Ishita Banerjee</h3><p>English, Bengali, Hindi · 10 yrs experience · rank 16</p><div class="advisor-card__tags"><span class="tag">Relationship Guidance</span><span class="tag">Family Problems</span><span class="tag">Marriage Discussions</span></div><p>Ishita guides difficult family and relationship talks with patience, so people can say what they have been holding back.</p><p class="price">₹649 <small>for 30 min</small></p><p><a href="/pages/advisor-profile?id=ishita-banerjee">Profile</a> · <a href="/pages/book-session?advisor=ishita-banerjee">Book</a></p></article>
+<article class="card advisor-card"><h3>Harsh Patel</h3><p>English, Gujarati, Hindi · 5 yrs experience · rank 17</p><div class="advisor-card__tags"><span class="tag">Career Stress</span><span class="tag">Stress Support</span><span class="tag">Life Decisions</span></div><p>Harsh talks with students and young professionals about exams, first jobs, family expectations, and what to do next.</p><p class="price">₹399 <small>for 30 min</small></p><p><a href="/pages/advisor-profile?id=harsh-patel">Profile</a> · <a href="/pages/book-session?advisor=harsh-patel">Book</a></p></article>
+<article class="card advisor-card"><h3>Pooja Joshi</h3><p>English, Hindi · 6 yrs experience · rank 18</p><div class="advisor-card__tags"><span class="tag">Career Stress</span><span class="tag">Stress Support</span><span class="tag">Life Decisions</span></div><p>Pooja helps working people sort through burnout, study pressure, and decisions that feel too big to make alone.</p><p class="price">₹449 <small>for 30 min</small></p><p><a href="/pages/advisor-profile?id=pooja-joshi">Profile</a> · <a href="/pages/book-session?advisor=pooja-joshi">Book</a></p></article>
+<article class="card advisor-card"><h3>Manish Reddy</h3><p>English, Telugu, Hindi · 8 yrs experience · rank 19</p><div class="advisor-card__tags"><span class="tag">Marriage Discussions</span><span class="tag">Family Problems</span><span class="tag">Relationship Guidance</span></div><p>Manish helps couples and families talk about marriage stress, distance, and the small fights that keep repeating.</p><p class="price">₹549 <small>for 30 min</small></p><p><a href="/pages/advisor-profile?id=manish-reddy">Profile</a> · <a href="/pages/book-session?advisor=manish-reddy">Book</a></p></article>
+<article class="card advisor-card"><h3>Lakshmi Rao</h3><p>English, Telugu, Hindi · 11 yrs experience · rank 20</p><div class="advisor-card__tags"><span class="tag">Marriage Discussions</span><span class="tag">Family Problems</span><span class="tag">Emotional Support</span></div><p>Lakshmi has spent years sitting with marriage stress, in-law tension, and the emotions people usually keep private.</p><p class="price">₹599 <small>for 30 min</small></p><p><a href="/pages/advisor-profile?id=lakshmi-rao">Profile</a> · <a href="/pages/book-session?advisor=lakshmi-rao">Book</a></p></article>
+<article class="card advisor-card"><h3>Siddharth Nair</h3><p>English, Malayalam, Hindi · 7 yrs experience · rank 21</p><div class="advisor-card__tags"><span class="tag">Breakup Support</span><span class="tag">Loneliness</span><span class="tag">Emotional Support</span></div><p>Siddharth stays with people through breakups, late-night loneliness, and the stretch of starting over.</p><p class="price">₹499 <small>for 30 min</small></p><p><a href="/pages/advisor-profile?id=siddharth-nair">Profile</a> · <a href="/pages/book-session?advisor=siddharth-nair">Book</a></p></article>
+<article class="card advisor-card"><h3>Harpreet Kaur</h3><p>English, Punjabi, Hindi · 7 yrs experience · rank 22</p><div class="advisor-card__tags"><span class="tag">Relationship Guidance</span><span class="tag">Breakup Support</span><span class="tag">Dating Advice</span></div><p>Harpreet talks straight and kindly about dating, breakups, and relationships that need a clearer next step.</p><p class="price">₹499 <small>for 30 min</small></p><p><a href="/pages/advisor-profile?id=harpreet-kaur">Profile</a> · <a href="/pages/book-session?advisor=harpreet-kaur">Book</a></p></article>
+          <!-- crawler-list:end -->
         </div>
       </div>
     </section>
 
   </main>
-  <div id="footer-root"></div>
+  <div id="footer-root"><!-- crawler-footer:start -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <a class="logo logo--on-dark" data-link="home" href="/" aria-label="MyTalk">
+          <img src="/assets/brand/logo.svg" class="logo__img logo__img--for-light" data-brand="logo.svg" alt="MyTalk" width="388" height="88" />
+          <img src="/assets/brand/logo-on-dark.svg" class="logo__img logo__img--for-dark" data-brand="logo-on-dark.svg" alt="" width="388" height="88" />
+        </a>
+        <p>Someone to talk. Someone to understand. Your safe space for private emotional support—real conversations, real support.</p>
+        <p class="site-footer__follow">Follow <a href="https://www.instagram.com/mytalkdotin/" rel="noopener noreferrer" target="_blank">@mytalkdotin on Instagram</a> for stories and updates.</p>
+        <form class="newsletter" data-newsletter-form>
+          <label class="sr-only" for="newsletter-email">Email for newsletter</label>
+          <input id="newsletter-email" type="email" name="email" placeholder="Your email" required autocomplete="email" />
+          <button class="btn btn--primary btn--sm" type="submit">Join</button>
+        </form>
+      </div>
+      <div class="site-footer__nav">
+        <h2>Explore</h2>
+        <ul>
+          <li><a data-link="about" href="/pages/about">About</a></li>
+          <li><a data-link="pricing" href="/pages/pricing">Pricing</a></li>
+          <li><a data-link="blog" href="/pages/blog">Blog</a></li>
+          <li><a data-link="contact" href="/pages/contact">Contact</a></li>
+          <li><a data-link="faq" href="/pages/faq">FAQ</a></li>
+          <li><a data-link="support" href="/pages/support">Support</a></li>
+          <li><a data-link="careers" href="/pages/careers">Careers</a></li>
+          <li><a data-link="become" href="/pages/become-advisor">Become an Advisor</a></li>
+          <li><a data-link="help" href="/pages/help-center">Help Center</a></li>
+        </ul>
+      </div>
+      <div class="site-footer__nav">
+        <h2>Trust &amp; Legal</h2>
+        <ul>
+          <li><a data-link="privacy" href="/pages/privacy">Privacy Policy</a></li>
+          <li><a data-link="terms" href="/pages/terms">Terms</a></li>
+          <li><a data-link="cookie" href="/pages/cookie-policy">Cookie Policy</a></li>
+          <li><a data-link="refund" href="/pages/refund-policy">Refund Policy</a></li>
+          <li><a data-link="cancellation" href="/pages/cancellation-policy">Cancellation Policy</a></li>
+          <li><a data-link="disclaimer" href="/pages/disclaimer">Disclaimer</a></li>
+          <li><a data-link="safety" href="/pages/safety-policy">Safety Policy</a></li>
+          <li><a data-link="emergency" href="/pages/emergency">Emergency Notice</a></li>
+          <li><a data-link="community" href="/pages/community-guidelines">Community Guidelines</a></li>
+          <li><a data-link="conduct" href="/pages/code-of-conduct">Code of Conduct</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="site-footer__crisis">
+      If you are in immediate danger, call <a href="tel:112">112</a>.
+      For mental health support in India, call Tele-MANAS <a href="tel:14416">14416</a>.
+      MyTalk is not an emergency service.
+      <a data-link="emergency" href="/pages/emergency">More helplines</a>
+    </p>
+    <div class="site-footer__bottom">
+      <p>&copy; <span data-year>2026</span> MyTalk. All rights reserved.</p>
+      <div class="site-footer__social">
+        <a href="https://www.instagram.com/mytalkdotin/" aria-label="Follow MyTalk on Instagram" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://wa.me/917777050076" aria-label="WhatsApp" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="mailto:support@mytalk.in" aria-label="Email support"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- crawler-footer:end --></div>
   <div id="cookie-root"></div>
   <script src="../js/includes.js" defer></script>
   <script src="../js/data-loader.js" defer></script>

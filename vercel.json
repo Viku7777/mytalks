@@ -26,6 +26,11 @@
       "includeFiles": "data/**,lib/**,pages/blog-details.html,pages/advisor-profile.html"
     }
   },
+  "redirects": [
+    { "source": "/blog", "destination": "/pages/blog", "permanent": true },
+    { "source": "/find-advisor", "destination": "/pages/find-advisor", "permanent": true },
+    { "source": "/advisors", "destination": "/pages/find-advisor", "permanent": true }
+  ],
   "rewrites": [
     {
       "source": "/__/auth/:path*",

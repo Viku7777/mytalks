@@ -167,7 +167,52 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
 </head>
 <body class="page-home">
   <a class="skip-link" href="#main">Skip to content</a>
-  <div id="header-root"></div>
+  <div id="header-root"><!-- crawler-header:start -->
+<div class="site-chrome">
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" data-link="home" href="/">My<span>Talk</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a data-link="how" href="/pages/how-it-works">How it works</a>
+        <a data-link="advisors" href="/pages/find-advisor">Advisors</a>
+        <a data-link="services" href="/pages/services">Services</a>
+        <a data-link="pricing" href="/pages/pricing">Pricing</a>
+        <a data-link="about" href="/pages/about">About</a>
+        <a data-link="blog" href="/pages/blog">Blog</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn--ghost btn--sm" data-link="login" data-auth-guest hidden aria-hidden="true" href="/pages/login">Log in</a>
+        <div class="header-user" data-auth-user hidden aria-hidden="true">
+          <a class="header-user__link" data-link="dashboard" href="/pages/dashboard">
+            <i class="fa-solid fa-user" aria-hidden="true"></i>
+            <span data-auth-name>Account</span>
+          </a>
+        </div>
+        <a class="btn btn--ghost btn--sm" data-link="admin" data-auth-admin hidden aria-hidden="true" href="/pages/admin">Admin</a>
+        <a class="btn btn--primary btn--sm" data-link="book" href="/pages/book-session">Book a Session</a>
+        <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav" aria-label="Mobile">
+      <a data-link="how" href="/pages/how-it-works">How it works</a>
+      <a data-link="advisors" href="/pages/find-advisor">Advisors</a>
+      <a data-link="services" href="/pages/services">Services</a>
+      <a data-link="pricing" href="/pages/pricing">Pricing</a>
+      <a data-link="about" href="/pages/about">About</a>
+      <a data-link="blog" href="/pages/blog">Blog</a>
+      <a data-link="faq" href="/pages/faq">FAQ</a>
+      <a data-link="contact" href="/pages/contact">Contact</a>
+      <a data-link="login" data-auth-guest hidden aria-hidden="true" href="/pages/login">Log in</a>
+      <a data-link="dashboard" data-auth-user hidden aria-hidden="true" href="/pages/dashboard">My account</a>
+      <button type="button" class="mobile-nav__logout" data-logout data-auth-user hidden aria-hidden="true">Log out</button>
+      <a data-link="admin" data-auth-admin hidden aria-hidden="true" href="/pages/admin">Admin</a>
+      <a class="btn btn--primary" data-link="book" href="/pages/book-session">Book a Session</a>
+    </nav>
+</div>
+<!-- crawler-header:end --></div>
   <main id="main" class="page-main">
     <section class="home-hero" aria-label="Hero">
       <div class="home-hero__media">
@@ -215,7 +260,7 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
         <h2>Who it is for</h2>
         <p>Anyone who wants to talk about everyday life. That includes relationships, family, stress, loneliness, or a decision you are turning over. You do not need a diagnosis, and MyTalk is not for a medical or safety emergency.</p>
         <h2>How to book a conversation</h2>
-        <p>Choose a listener on <a href="pages/find-advisor">Find an Advisor</a>, or open <a href="pages/book-session">Book a Session</a>. Pick a length and a time, then pay to confirm. Sessions start from ₹499 for 30 minutes. Sign-in is requested when you pay.</p>
+        <p>Choose a listener on <a href="pages/find-advisor">Find an Advisor</a>, or open <a href="pages/book-session">Book a Session</a>. Pick a length and a time, then pay to confirm. Sessions start from ₹499 for 30 minutes. Sign-in is requested when you pay. Guides on relationships, stress, and everyday conversations are on the <a href="pages/blog">MyTalk blog</a>.</p>
         <h2>What makes it different</h2>
         <p>The session is one conversation with one listener, at a time you choose, about ordinary life. MyTalk does not diagnose, treat, or replace a doctor, a counsellor, or emergency help.</p>
       </div>
@@ -316,10 +361,12 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
           <h2>Meet trusted listeners</h2>
           <p>Find someone who speaks your language and understands your situation.</p>
         </div>
-        <div class="grid-3 advisors-preview" data-home-advisors aria-busy="true">
-          <article class="card advisor-card advisor-card--skeleton" aria-hidden="true"><div class="advisor-card__media"><span class="skeleton skeleton--avatar"></span><div><span class="skeleton skeleton--lg"></span><span class="skeleton skeleton--block"></span></div></div><span class="skeleton skeleton--block"></span></article>
-          <article class="card advisor-card advisor-card--skeleton" aria-hidden="true"><div class="advisor-card__media"><span class="skeleton skeleton--avatar"></span><div><span class="skeleton skeleton--lg"></span><span class="skeleton skeleton--block"></span></div></div><span class="skeleton skeleton--block"></span></article>
-          <article class="card advisor-card advisor-card--skeleton" aria-hidden="true"><div class="advisor-card__media"><span class="skeleton skeleton--avatar"></span><div><span class="skeleton skeleton--lg"></span><span class="skeleton skeleton--block"></span></div></div><span class="skeleton skeleton--block"></span></article>
+        <div class="grid-3 advisors-preview" data-home-advisors>
+          <!-- crawler-home-advisors:start -->
+<article class="card advisor-card"><h3>Meera Sharma</h3><p>English, Hindi · 8 yrs experience · rank 1</p><div class="advisor-card__tags"><span class="tag">Relationship Guidance</span><span class="tag">Breakup Support</span><span class="tag">Marriage Discussions</span></div><p>Meera listens with warmth when relationships feel confusing. She helps people talk through communication, breakups, and marriage check-ins without judgment.</p><p class="price">₹499 <small>for 30 min</small></p><p><a href="/pages/advisor-profile?id=meera-sharma">Profile</a> · <a href="/pages/book-session?advisor=meera-sharma">Book</a></p></article>
+<article class="card advisor-card"><h3>Arjun Singh</h3><p>English, Hindi · 8 yrs experience · rank 2</p><div class="advisor-card__tags"><span class="tag">Career Stress</span><span class="tag">Life Decisions</span><span class="tag">Stress Support</span></div><p>Arjun supports people dealing with work pressure, isolation, and choices about what comes next.</p><p class="price">₹499 <small>for 30 min</small></p><p><a href="/pages/advisor-profile?id=arjun-singh">Profile</a> · <a href="/pages/book-session?advisor=arjun-singh">Book</a></p></article>
+<article class="card advisor-card"><h3>Kavya Iyer</h3><p>English, Tamil, Hindi · 7 yrs experience · rank 3</p><div class="advisor-card__tags"><span class="tag">Family Problems</span><span class="tag">Friendship Issues</span><span class="tag">Emotional Support</span></div><p>Kavya offers a calm space for family tension, friendship ruptures, and days that feel heavier than they should.</p><p class="price">₹549 <small>for 30 min</small></p><p><a href="/pages/advisor-profile?id=kavya-iyer">Profile</a> · <a href="/pages/book-session?advisor=kavya-iyer">Book</a></p></article>
+          <!-- crawler-home-advisors:end -->
         </div>
         <div class="text-center mt-8">
           <a class="btn btn--primary" href="pages/find-advisor">Browse all advisors</a>
@@ -333,7 +380,13 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
           <span class="section__eyebrow">Testimonials</span>
           <h2>Stories from people who felt heard</h2>
         </div>
-        <div class="grid-3" data-testimonials data-limit="3"></div>
+        <div class="grid-3" data-testimonials data-limit="3">
+          <!-- crawler-home-stories:start -->
+<article class="card testimonial"><p class="testimonial__quote">“I booked a voice call close to 11pm after a fight at home. I was switching between Hindi and English, and the advisor just let me talk. No ‘think positive’ lecture. I could sleep after that.”</p><div class="testimonial__author"><div><strong>Priya Nair</strong><span>Software engineer, Bengaluru</span></div></div></article>
+<article class="card testimonial"><p class="testimonial__quote">“I don’t usually talk about this stuff. Chat was easier than a call. We spoke about my parents and the marriage pressure, not some generic advice. Paid ₹499 on UPI and it went through in one shot.”</p><div class="testimonial__author"><div><strong>Rohan Mehta</strong><span>Chartered accountant, Mumbai</span></div></div></article>
+<article class="card testimonial"><p class="testimonial__quote">“Got a same-evening slot, which I needed. The session was kind and private. I’m giving 4 because my first time was already taken, so I had to move it by an hour. Still glad I booked.”</p><div class="testimonial__author"><div><strong>Anjali Sharma</strong><span>School teacher, Delhi</span></div></div></article>
+          <!-- crawler-home-stories:end -->
+        </div>
         <div class="text-center mt-8">
           <a class="btn btn--ghost" href="pages/testimonials">Read all stories</a>
         </div>
@@ -349,7 +402,16 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
           <a class="btn btn--ghost mt-6" href="pages/faq">View all FAQs</a>
           <p class="mt-4"><a href="pages/services">Services</a> · <a href="pages/careers">Careers</a> · <a href="pages/cancellation-policy">Cancellation policy</a></p>
         </div>
-        <div class="faq-preview" data-faq-preview></div>
+        <div class="faq-preview" data-faq-preview>
+          <!-- crawler-home-faq:start -->
+<article><h3>Are my conversations confidential?</h3><p>Yes. Sessions are private between you and your advisor. We do not share conversation content publicly. Review our Privacy Policy for details on data handling.</p></article>
+<article><h3>How do I book a session?</h3><p>Choose an advisor, select a date and time, apply a coupon if you have one, and complete payment to receive confirmation.</p></article>
+<article><h3>What payment methods do you accept?</h3><p>We support UPI, cards, net banking, and popular wallets. All payments are processed through secure payment gateways.</p></article>
+<article><h3>Is MyTalk therapy or medical care?</h3><p>No. MyTalk provides emotional support, guidance, and peer conversations only. Advisors do not diagnose illnesses or prescribe treatments.</p></article>
+<article><h3>Can I choose chat, voice, or video?</h3><p>Not while booking. Your advisor confirms how the session will happen.</p></article>
+<article><h3>Do I need an account to book?</h3><p>You can browse advisors without an account. Booking needs a free account so we can email your confirmation and keep the session on your dashboard. Sign-up takes about a minute, including with Google.</p></article>
+          <!-- crawler-home-faq:end -->
+        </div>
       </div>
     </section>
 
@@ -376,7 +438,70 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
       </div>
     </section>
   </main>
-  <div id="footer-root"></div>
+  <div id="footer-root"><!-- crawler-footer:start -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <a class="logo logo--on-dark" data-link="home" href="/" aria-label="MyTalk">
+          <img src="/assets/brand/logo.svg" class="logo__img logo__img--for-light" data-brand="logo.svg" alt="MyTalk" width="388" height="88" />
+          <img src="/assets/brand/logo-on-dark.svg" class="logo__img logo__img--for-dark" data-brand="logo-on-dark.svg" alt="" width="388" height="88" />
+        </a>
+        <p>Someone to talk. Someone to understand. Your safe space for private emotional support—real conversations, real support.</p>
+        <p class="site-footer__follow">Follow <a href="https://www.instagram.com/mytalkdotin/" rel="noopener noreferrer" target="_blank">@mytalkdotin on Instagram</a> for stories and updates.</p>
+        <form class="newsletter" data-newsletter-form>
+          <label class="sr-only" for="newsletter-email">Email for newsletter</label>
+          <input id="newsletter-email" type="email" name="email" placeholder="Your email" required autocomplete="email" />
+          <button class="btn btn--primary btn--sm" type="submit">Join</button>
+        </form>
+      </div>
+      <div class="site-footer__nav">
+        <h2>Explore</h2>
+        <ul>
+          <li><a data-link="about" href="/pages/about">About</a></li>
+          <li><a data-link="pricing" href="/pages/pricing">Pricing</a></li>
+          <li><a data-link="blog" href="/pages/blog">Blog</a></li>
+          <li><a data-link="contact" href="/pages/contact">Contact</a></li>
+          <li><a data-link="faq" href="/pages/faq">FAQ</a></li>
+          <li><a data-link="support" href="/pages/support">Support</a></li>
+          <li><a data-link="careers" href="/pages/careers">Careers</a></li>
+          <li><a data-link="become" href="/pages/become-advisor">Become an Advisor</a></li>
+          <li><a data-link="help" href="/pages/help-center">Help Center</a></li>
+        </ul>
+      </div>
+      <div class="site-footer__nav">
+        <h2>Trust &amp; Legal</h2>
+        <ul>
+          <li><a data-link="privacy" href="/pages/privacy">Privacy Policy</a></li>
+          <li><a data-link="terms" href="/pages/terms">Terms</a></li>
+          <li><a data-link="cookie" href="/pages/cookie-policy">Cookie Policy</a></li>
+          <li><a data-link="refund" href="/pages/refund-policy">Refund Policy</a></li>
+          <li><a data-link="cancellation" href="/pages/cancellation-policy">Cancellation Policy</a></li>
+          <li><a data-link="disclaimer" href="/pages/disclaimer">Disclaimer</a></li>
+          <li><a data-link="safety" href="/pages/safety-policy">Safety Policy</a></li>
+          <li><a data-link="emergency" href="/pages/emergency">Emergency Notice</a></li>
+          <li><a data-link="community" href="/pages/community-guidelines">Community Guidelines</a></li>
+          <li><a data-link="conduct" href="/pages/code-of-conduct">Code of Conduct</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="site-footer__crisis">
+      If you are in immediate danger, call <a href="tel:112">112</a>.
+      For mental health support in India, call Tele-MANAS <a href="tel:14416">14416</a>.
+      MyTalk is not an emergency service.
+      <a data-link="emergency" href="/pages/emergency">More helplines</a>
+    </p>
+    <div class="site-footer__bottom">
+      <p>&copy; <span data-year>2026</span> MyTalk. All rights reserved.</p>
+      <div class="site-footer__social">
+        <a href="https://www.instagram.com/mytalkdotin/" aria-label="Follow MyTalk on Instagram" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://wa.me/917777050076" aria-label="WhatsApp" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="mailto:support@mytalk.in" aria-label="Email support"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- crawler-footer:end --></div>
   <div id="cookie-root"></div>
   <a class="wa-float" href="https://wa.me/917777050076?text=Hi%20MyTalk%2C%20I%20would%20like%20to%20talk." target="_blank" rel="noopener noreferrer" aria-label="Chat with MyTalk on WhatsApp">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>

@@ -8,6 +8,7 @@
   }
 
   function escapeHtml(str) {
+    if (str && typeof str === "object") return "";
     return String(str == null ? "" : str)
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")

@@ -163,6 +163,7 @@
   }
 
   function formatRichText(text, base) {
+    if (text && typeof text === "object") return "";
     const raw = String(text == null ? "" : text);
     const re = /\[([^\]]+)\]\(([^)]+)\)/g;
     let out = "";

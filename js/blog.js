@@ -52,7 +52,9 @@
                 '">' +
                 '<img class="blog-card__image" src="' +
                 esc(p.image) +
-                '" alt="" width="640" height="400" loading="lazy" />' +
+                '" alt="' +
+                esc(p.imageAlt || p.title) +
+                '" width="640" height="400" loading="lazy" />' +
                 '<div class="blog-card__meta"><span class="tag">' +
                 esc(p.category) +
                 "</span><span>" +
@@ -160,6 +162,62 @@
     el.textContent = JSON.stringify(data);
   }
 
+  function formatRichText(text, base) {
+    const raw = String(text == null ? "" : text);
+    const re = /\[([^\]]+)\]\(([^)]+)\)/g;
+    let out = "";
+    let last = 0;
+    let match;
+    while ((match = re.exec(raw))) {
+      out += esc(raw.slice(last, match.index));
+      const label = esc(match[1]);
+      const target = String(match[2] || "").trim();
+      let href = "";
+      if (/^https:\/\//i.test(target) || /^\/pages\/[a-z0-9/?=_-]{1,180}$/i.test(target)) {
+        href = target;
+      } else if (/^[a-z0-9-]{1,120}$/i.test(target)) {
+        href = (base || ".") + "/pages/blog-details?slug=" + encodeURIComponent(target);
+      }
+      if (href) {
+        const external = /^https:\/\//i.test(href);
+        out +=
+          '<a href="' +
+          esc(href) +
+          '"' +
+          (external ? ' target="_blank" rel="noopener noreferrer"' : "") +
+          ">" +
+          label +
+          "</a>";
+      } else {
+        out += esc(match[0]);
+      }
+      last = match.index + match[0].length;
+    }
+    out += esc(raw.slice(last));
+    return out;
+  }
+
+  function renderContentItem(item, base) {
+    if (typeof item === "string") {
+      return "<p>" + formatRichText(item, base) + "</p>";
+    }
+    if (!item || typeof item !== "object") return "";
+    if (item.h2) return "<h2>" + formatRichText(item.h2, base) + "</h2>";
+    if (item.h3) return "<h3>" + formatRichText(item.h3, base) + "</h3>";
+    if (Array.isArray(item.ul) && item.ul.length) {
+      return (
+        "<ul>" +
+        item.ul
+          .map(function (li) {
+            return "<li>" + formatRichText(li, base) + "</li>";
+          })
+          .join("") +
+        "</ul>"
+      );
+    }
+    return "";
+  }
+
   function applyArticleSeo(post) {
     const url =
       "https://mytalk.in/pages/blog-details?slug=" +
@@ -208,6 +266,22 @@
         post.category +
         ", MyTalk, relationship advice, emotional support, communication",
     });
+    if (Array.isArray(post.faqs) && post.faqs.length) {
+      upsertJsonLd("blog-faq-jsonld", {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: post.faqs.map(function (item) {
+          return {
+            "@type": "Question",
+            name: item.q || "",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: item.a || "",
+            },
+          };
+        }),
+      });
+    }
   }
 
   async function initDetails() {
@@ -231,11 +305,49 @@
       });
     }
 
+    const base = window.MyTalksBase || ".";
     const body = (post.content || [])
       .map(function (p) {
-        return "<p>" + esc(p) + "</p>";
+        return renderContentItem(p, base);
       })
       .join("");
+    const faqsHtml =
+      Array.isArray(post.faqs) && post.faqs.length
+        ? "<h2>FAQs</h2><div class=\"blog-faq\">" +
+          post.faqs
+            .map(function (item) {
+              return (
+                "<details class=\"blog-faq__item\"><summary>" +
+                formatRichText(item.q || "", base) +
+                "</summary><p>" +
+                formatRichText(item.a || "", base) +
+                "</p></details>"
+              );
+            })
+            .join("") +
+          "</div>"
+        : "";
+    const refsHtml =
+      Array.isArray(post.references) && post.references.length
+        ? "<h2>References</h2><ul class=\"blog-refs\">" +
+          post.references
+            .map(function (ref) {
+              const label = formatRichText(ref.label || ref.url || "", base);
+              const url = String(ref.url || "");
+              if (/^https:\/\//i.test(url)) {
+                return (
+                  "<li><a href=\"" +
+                  esc(url) +
+                  '" target="_blank" rel="noopener noreferrer">' +
+                  label +
+                  "</a></li>"
+                );
+              }
+              return "<li>" + label + "</li>";
+            })
+            .join("") +
+          "</ul>"
+        : "";
 
     const allPosts = await window.MyTalksData.getBlogs();
     const related = allPosts
@@ -248,13 +360,12 @@
         })
       )
       .slice(0, 3);
-    const base = window.MyTalksBase || ".";
 
     root.innerHTML =
       '<img class="blog-detail__hero" src="' +
       esc(post.image) +
       '" alt="' +
-      esc(post.title) +
+      esc(post.imageAlt || post.title) +
       '" width="1200" height="514" />' +
       "<h1>" +
       esc(post.title) +
@@ -270,6 +381,8 @@
       "</span></div>" +
       '<div class="prose">' +
       body +
+      faqsHtml +
+      refsHtml +
       "</div>" +
       '<div class="share-buttons">' +
       '<button type="button" class="btn btn--ghost btn--sm" data-share="copy"><i class="fa-solid fa-link"></i> Copy link</button>' +

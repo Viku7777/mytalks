@@ -2417,6 +2417,38 @@ a.blog-card:hover h3 {
   margin-top: var(--space-8);
 }
 
+.blog-faq {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-8);
+}
+
+.blog-faq__item {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 0.9rem 1rem;
+  background: var(--color-surface);
+}
+
+.blog-faq__item summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--color-text);
+  list-style: none;
+}
+
+.blog-faq__item summary::-webkit-details-marker {
+  display: none;
+}
+
+.blog-faq__item p {
+  margin: var(--space-3) 0 0;
+}
+
+.blog-refs {
+  margin-bottom: var(--space-8);
+}
+
 /* Full-screen Google sign-in (redirect / return) */
 .auth-google-loading {
   position: fixed;

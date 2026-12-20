@@ -63,17 +63,18 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
     body{margin:0;background:#eceff3;color:#141414;font-family:system-ui,sans-serif;line-height:1.65}
     .skip-link{position:absolute;top:-100%;left:1rem}
     #header-root{min-height:3.75rem}
-    .home-hero{position:relative;min-height:0;display:grid;align-items:end;overflow:hidden}
+    .home-hero{position:relative;min-height:calc(100svh - 3.75rem);display:grid;align-items:end;overflow:hidden}
     .home-hero__media{position:absolute;inset:0}
     .home-hero__media img{width:100%;height:100%;object-fit:cover;object-position:78% 12%}
-    .home-hero__overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(248,250,252,.12),rgba(248,250,252,.92) 70%)}
+    .home-hero__overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 18%,rgba(17,24,39,.55) 58%,rgba(17,24,39,.94) 100%)}
     .container{width:min(100% - 2rem,72rem);margin-inline:auto}
-    .home-hero__content{position:relative;z-index:1;padding:16vh 0 1.5rem}
-    .home-hero__brand{font-size:2.25rem;line-height:.95;margin:0 0 .75rem}
-    .home-hero h1{margin:.4rem 0;font-size:1.45rem;line-height:1.05;max-width:18ch}
-    .home-hero__sub,.home-hero__note{margin:.4rem 0;line-height:1.65}
-    .home-hero__sub{margin-bottom:1.25rem}
-    .home-hero__note{margin-bottom:.75rem}
+    .home-hero__content{position:relative;z-index:1;padding:4.5rem 0 5.25rem}
+    .home-hero__kicker{margin:0 0 .75rem;font-size:.75rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+    .home-hero__brand{display:none}
+    .home-hero h1{margin:.2rem 0 .7rem;font-size:1.9rem;line-height:1.12;max-width:11ch;font-weight:650}
+    .home-hero__sub,.home-hero__note{margin:.35rem 0;line-height:1.5}
+    .home-hero__sub{margin-bottom:.55rem}
+    .home-hero__note{margin-bottom:1rem;opacity:.85;font-size:.875rem}
     .section{padding:2.5rem 0}
     .trust-bar__list{display:grid;grid-template-columns:1fr 1fr;list-style:none;margin:2.5rem 0;padding:0}
     .trust-bar__list li{padding:1.25rem 1rem;text-align:center}
@@ -83,7 +84,9 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
       .home-hero{align-items:center;min-height:calc(100svh - 4.5rem)}
       .home-hero__media img{object-position:72% 18%}
       .home-hero__content{padding:4rem 0}
-      .home-hero h1{font-size:2.75rem;max-width:none}
+      .home-hero__brand{display:none}
+      .home-hero__kicker{display:inline-flex}
+      .home-hero h1{font-size:2.75rem;max-width:13ch;font-weight:650}
       .section{padding:5rem 0}
       .trust-bar__list{grid-template-columns:repeat(4,1fr);margin:1.5rem 0}
     }
@@ -93,27 +96,30 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
       .btn-group{flex-direction:row;flex-wrap:wrap}
       .btn{width:auto}
     }
-    .btn--accent{background:#0f766e;color:#fff}
-    .btn--primary{background:#fff;color:#141414}
+    .btn--accent{background:#c2410c;color:#fff}
+    .btn--primary{background:#5b6cff;color:#fff}
+    .btn--ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+    .nav-toggle{width:2.5rem;height:2.5rem;display:inline-flex;align-items:center;justify-content:center;border-radius:.75rem;border:1px solid rgba(255,255,255,.35);background:transparent;color:#f8fafc}
+    .nav-toggle svg{display:block;width:1.25rem;height:1.25rem;fill:currentColor}
     .wa-float{position:fixed;right:1rem;bottom:1rem;z-index:180;width:3.5rem;height:3.5rem;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#25d366;color:#fff}
   </style>
-  <link rel="stylesheet" href="css/variables.css" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="css/base.css" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="css/layout.css" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="css/components.css" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="css/pages.css" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="css/dark.css" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="css/mobile.css" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="css/animations.css" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="css/variables.css?v=20261220h" />
+  <link rel="stylesheet" href="css/base.css?v=20261220h" />
+  <link rel="stylesheet" href="css/layout.css?v=20261220h" />
+  <link rel="stylesheet" href="css/components.css?v=20261220h" />
+  <link rel="stylesheet" href="css/pages.css?v=20261220h" />
+  <link rel="stylesheet" href="css/dark.css?v=20261220h" />
+  <link rel="stylesheet" href="css/mobile.css?v=20261220h" />
+  <link rel="stylesheet" href="css/animations.css?v=20261220h" />
   <noscript>
-    <link rel="stylesheet" href="css/variables.css" />
-    <link rel="stylesheet" href="css/base.css" />
-    <link rel="stylesheet" href="css/layout.css" />
-    <link rel="stylesheet" href="css/components.css" />
-    <link rel="stylesheet" href="css/pages.css" />
-    <link rel="stylesheet" href="css/dark.css" />
-    <link rel="stylesheet" href="css/mobile.css" />
-    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/variables.css?v=20261220h" />
+    <link rel="stylesheet" href="css/base.css?v=20261220h" />
+    <link rel="stylesheet" href="css/layout.css?v=20261220h" />
+    <link rel="stylesheet" href="css/components.css?v=20261220h" />
+    <link rel="stylesheet" href="css/pages.css?v=20261220h" />
+    <link rel="stylesheet" href="css/dark.css?v=20261220h" />
+    <link rel="stylesheet" href="css/mobile.css?v=20261220h" />
+    <link rel="stylesheet" href="css/animations.css?v=20261220h" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap" />
     <link rel="stylesheet" href="css/fontawesome.min.css" />
   </noscript>
@@ -189,9 +195,9 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
           </a>
         </div>
         <a class="btn btn--ghost btn--sm" data-link="admin" data-auth-admin hidden aria-hidden="true" href="/pages/admin">Admin</a>
-        <a class="btn btn--primary btn--sm" data-link="book" href="/pages/book-session">Book a Session</a>
+        <a class="btn btn--primary btn--sm" data-link="book" href="/pages/book-session" aria-label="Book a Session"><span class="header-book-full">Book a Session</span><span class="header-book-short">Book</span></a>
         <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false">
-          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+          <svg class="nav-toggle__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 6.5h16v2.25H4V6.5zm0 4.625h16v2.25H4v-2.25zm0 4.625h16V18H4v-2.25z"/></svg>
         </button>
       </div>
     </div>
@@ -232,12 +238,13 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
       </div>
       <div class="container home-hero__content">
         <p class="home-hero__brand">My<span>Talk</span></p>
+        <p class="home-hero__kicker">From ₹499 · 30 min</p>
         <h1>Someone to Talk.<br />Someone to Understand.</h1>
-        <p class="home-hero__sub">A safe space to talk. Friendly conversations online with a listener, when you want someone to talk to.</p>
-        <p class="home-hero__note">Sessions from ₹499. Non-clinical listening, not a clinic or an emergency service.</p>
+        <p class="home-hero__sub">A private conversation with a listener, when you want someone in your corner.</p>
+        <p class="home-hero__note">Non-clinical listening, not a clinic or an emergency service.</p>
         <div class="btn-group">
-          <a class="btn btn--accent" href="pages/book-session">Book a Session</a>
-          <a class="btn btn--primary" href="pages/find-advisor">Find an Advisor</a>
+          <a class="btn btn--accent" href="/pages/book-session">Book a Session</a>
+          <a class="btn btn--ghost" href="/pages/find-advisor">Find an Advisor</a>
         </div>
       </div>
     </section>
@@ -250,19 +257,6 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
           <li><strong>Private</strong><span>Just you and your advisor</span></li>
           <li><strong>UPI &amp; cards</strong><span>Pay the usual way</span></li>
         </ul>
-      </div>
-    </section>
-
-    <section class="section section--light" id="what-is-mytalk">
-      <div class="container prose">
-        <h2>What is MyTalk?</h2>
-        <p>MyTalk is a non-clinical listening service. It is a place for friendly conversations online when you want someone to talk to. You book a listener for a set time. The conversation can be chat, voice, or video.</p>
-        <h2>Who it is for</h2>
-        <p>Anyone who wants to talk about everyday life. That includes relationships, family, stress, loneliness, or a decision you are turning over. You do not need a diagnosis, and MyTalk is not for a medical or safety emergency.</p>
-        <h2>How to book a conversation</h2>
-        <p>Choose a listener on <a href="pages/find-advisor">Find an Advisor</a>, or open <a href="pages/book-session">Book a Session</a>. Pick a length and a time, then pay to confirm. Sessions start from ₹499 for 30 minutes. Sign-in is requested when you pay. Guides on relationships, stress, and everyday conversations are on the <a href="pages/blog">MyTalk blog</a>.</p>
-        <h2>What makes it different</h2>
-        <p>The session is one conversation with one listener, at a time you choose, about ordinary life. MyTalk does not diagnose, treat, or replace a doctor, a counsellor, or emergency help.</p>
       </div>
     </section>
 
@@ -310,7 +304,7 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
             <span class="section__eyebrow">Services</span>
             <h2>What you can talk about</h2>
             <p>People use MyTalk for relationship talks, family stress, loneliness, or a friendly conversation when they want someone to listen. It is an online listening service, not medical care.</p>
-            <a class="btn btn--primary mt-6" href="pages/services">Explore services</a>
+            <a class="btn btn--primary mt-6" href="/pages/services">Explore services</a>
           </div>
           <ul class="topic-list">
             <li><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 4.6-7 9-7 9z"/></svg></span><div><strong>Relationship guidance</strong><span>Communication, expectations, and next steps</span></div></li>
@@ -369,7 +363,7 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
           <!-- crawler-home-advisors:end -->
         </div>
         <div class="text-center mt-8">
-          <a class="btn btn--primary" href="pages/find-advisor">Browse all advisors</a>
+          <a class="btn btn--primary" href="/pages/find-advisor">Browse all advisors</a>
         </div>
       </div>
     </section>
@@ -388,19 +382,32 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
           <!-- crawler-home-stories:end -->
         </div>
         <div class="text-center mt-8">
-          <a class="btn btn--ghost" href="pages/testimonials">Read all stories</a>
+          <a class="btn btn--ghost" href="/pages/testimonials">Read all stories</a>
         </div>
       </div>
     </section>
 
-    <section class="section section--light">
+    <section class="section section--light" id="what-is-mytalk">
+      <div class="container prose">
+        <h2>What is MyTalk?</h2>
+        <p>MyTalk is a non-clinical listening service. It is a place for friendly conversations online when you want someone to talk to. You book a listener for a set time. The conversation can be chat, voice, or video.</p>
+        <h2>Who it is for</h2>
+        <p>Anyone who wants to talk about everyday life. That includes relationships, family, stress, loneliness, or a decision you are turning over. You do not need a diagnosis, and MyTalk is not for a medical or safety emergency.</p>
+        <h2>How to book a conversation</h2>
+        <p>Choose a listener on <a href="/pages/find-advisor">Find an Advisor</a>, or open <a href="/pages/book-session">Book a Session</a>. Pick a length and a time, then pay to confirm. Sessions start from ₹499 for 30 minutes. Sign-in is requested when you pay. Guides on relationships, stress, and everyday conversations are on the <a href="/pages/blog">MyTalk blog</a>.</p>
+        <h2>What makes it different</h2>
+        <p>The session is one conversation with one listener, at a time you choose, about ordinary life. MyTalk does not diagnose, treat, or replace a doctor, a counsellor, or emergency help.</p>
+      </div>
+    </section>
+
+    <section class="section">
       <div class="container home-faq">
         <div class="home-faq__intro">
           <span class="section__eyebrow">FAQ</span>
           <h2>Common questions</h2>
           <p>Clear answers about privacy, booking, and sessions.</p>
-          <a class="btn btn--ghost mt-6" href="pages/faq">View all FAQs</a>
-          <p class="mt-4"><a href="pages/services">Services</a> · <a href="pages/careers">Careers</a> · <a href="pages/cancellation-policy">Cancellation policy</a></p>
+          <a class="btn btn--ghost mt-6" href="/pages/faq">View all FAQs</a>
+          <p class="mt-4"><a href="/pages/services">Services</a> · <a href="/pages/careers">Careers</a> · <a href="/pages/cancellation-policy">Cancellation policy</a></p>
         </div>
         <div class="faq-preview" data-faq-preview>
           <!-- crawler-home-faq:start -->
@@ -434,7 +441,7 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
           <h2>You're never alone. Start talking.</h2>
           <p>Talk freely. Feel better—book your first session on mytalk.in.</p>
         </div>
-        <a class="btn btn--light" href="pages/book-session">Book a Session</a>
+        <a class="btn btn--light" href="/pages/book-session">Book a Session</a>
       </div>
     </section>
   </main>

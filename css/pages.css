@@ -34,7 +34,7 @@
 
 body:has(.cookie-banner.is-visible) .wa-float,
 body:has(.cookie-banner.is-visible) .blog-book-float {
-  bottom: 7.5rem;
+  bottom: 5.75rem;
 }
 
 .blog-book-float {
@@ -115,14 +115,19 @@ body:has(.cookie-banner.is-visible) .blog-book-float {
 }
 
 @media (max-width: 899px) {
+  .home-hero {
+    color: #f8fafc;
+  }
+
   .home-hero__overlay {
     background:
       linear-gradient(
         180deg,
-        rgba(248, 250, 252, 0.12) 0%,
-        rgba(248, 250, 252, 0.28) 32%,
-        rgba(248, 250, 252, 0.92) 62%,
-        rgba(248, 250, 252, 0.98) 100%
+        rgba(15, 23, 42, 0.12) 0%,
+        transparent 22%,
+        rgba(15, 23, 42, 0.42) 52%,
+        rgba(15, 23, 42, 0.92) 82%,
+        rgba(15, 23, 42, 0.98) 100%
       );
   }
 }
@@ -154,21 +159,25 @@ body:has(.cookie-banner.is-visible) .blog-book-float {
   .home-hero__content > * {
     max-width: 36rem;
   }
+}
 
-  .home-hero__brand {
-    font-size: clamp(2.75rem, 9vw, 5.25rem);
-    margin-bottom: var(--space-5);
-  }
-
-  .home-hero h1 {
-    font-size: clamp(1.5rem, 3vw, 2.125rem);
-    margin-bottom: var(--space-4);
-    max-width: 16ch;
-    line-height: 1.25;
-  }
+.home-hero__kicker {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 var(--space-3);
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .home-hero__brand {
+  display: none;
   font-family: var(--font-display);
   font-size: 2.25rem;
   font-weight: 700;
@@ -191,6 +200,30 @@ body:has(.cookie-banner.is-visible) .blog-book-float {
   margin: 0.4rem 0;
   max-width: 18ch;
   line-height: 1.05;
+}
+
+@media (min-width: 900px) {
+  .home-hero__kicker {
+    display: inline-flex;
+    margin-bottom: var(--space-4);
+    background: var(--color-primary-soft);
+    border-color: color-mix(in srgb, var(--color-primary) 28%, transparent);
+    color: var(--color-text);
+  }
+
+  .home-hero__brand {
+    display: none;
+  }
+
+  .home-hero h1 {
+    font-size: clamp(2.35rem, 4.4vw, 3.4rem);
+    font-weight: 650;
+    max-width: 13ch;
+    line-height: 1.12;
+    letter-spacing: -0.045em;
+    margin: 0 0 var(--space-4);
+    color: var(--color-text);
+  }
 }
 
 .home-hero__sub {
@@ -231,6 +264,14 @@ body:has(.cookie-banner.is-visible) .blog-book-float {
 
 .home-hero .btn--primary {
   box-shadow: 0 8px 22px rgba(91, 108, 255, 0.18);
+}
+
+.home-hero .btn--ghost {
+  background: transparent;
+}
+
+.home-hero .btn {
+  border-radius: 999px;
 }
 
 @media (max-width: 479px) {
@@ -674,6 +715,26 @@ body:has(.cookie-banner.is-visible) .blog-book-float {
   transform: none;
   background: rgba(22, 163, 74, 0.14);
   color: var(--color-success);
+}
+
+.booking-auth {
+  margin: 0 0 var(--space-5);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.booking-auth[hidden] {
+  display: none;
+}
+
+.booking-auth p {
+  margin: 0 0 var(--space-3);
+}
+
+.booking-auth .hint {
+  margin: var(--space-3) 0 0;
 }
 
 .booking-form .booking-actions {
@@ -1549,6 +1610,184 @@ a.blog-card:hover h3 {
   border-radius: var(--radius-xl);
   padding: var(--space-6);
   box-shadow: var(--shadow-sm);
+}
+
+.booking-progress {
+  --progress-node: 2.15rem;
+  --progress-line: 0.2rem;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 0 0.35rem;
+  padding: 0.2rem 0 0.9rem;
+  scroll-margin-top: calc(var(--header-height) + 0.75rem);
+}
+
+.booking-progress > li {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.booking-progress > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--progress-node) / 2 - var(--progress-line) / 2);
+  left: 50%;
+  width: 100%;
+  height: var(--progress-line);
+  background: var(--color-border);
+  z-index: 0;
+  pointer-events: none;
+  transition: background-color 0.28s ease;
+}
+
+.booking-progress > li.is-done:not(:last-child)::after {
+  background: var(--color-primary);
+}
+
+.booking-progress__step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-secondary);
+  text-align: center;
+  cursor: pointer;
+}
+
+.booking-progress__node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--progress-node);
+  height: var(--progress-node);
+  border-radius: 999px;
+  border: 2px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  box-shadow: 0 0 0 4px var(--color-surface);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.booking-progress__num {
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.booking-progress__check {
+  display: none;
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.booking-progress__label {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.booking-progress__step.is-current {
+  color: var(--color-primary);
+}
+
+.booking-progress__step.is-current .booking-progress__node {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+  transform: scale(1.06);
+  box-shadow:
+    0 0 0 4px var(--color-surface),
+    0 0 0 7px var(--color-primary-soft);
+}
+
+.booking-progress__step.is-done {
+  color: var(--color-text);
+}
+
+.booking-progress__step.is-done .booking-progress__node {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+
+.booking-progress__step.is-done .booking-progress__num {
+  display: none;
+}
+
+.booking-progress__step.is-done .booking-progress__check {
+  display: block;
+}
+
+.booking-progress__step:focus-visible {
+  outline: none;
+}
+
+.booking-progress__step:focus-visible .booking-progress__node {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.booking-progress__status {
+  margin: 0 0 var(--space-5);
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 379px) {
+  .booking-progress {
+    --progress-node: 1.85rem;
+  }
+
+  .booking-progress__label {
+    font-size: 0.625rem;
+    letter-spacing: 0.04em;
+  }
+}
+
+.booking-pane[hidden] {
+  display: none;
+}
+
+.booking-nav {
+  display: flex;
+  align-items: stretch;
+  gap: 0.75rem;
+  margin-top: var(--space-2);
+}
+
+.booking-nav .btn {
+  flex: 1 1 auto;
+  min-height: 3.25rem;
+}
+
+.booking-nav [data-booking-back]:not([hidden]) {
+  flex: 0 0 auto;
+  min-width: 5.75rem;
+}
+
+.booking-nav [hidden] {
+  display: none;
+}
+
+.booking-pane .booking-group:last-of-type {
+  margin-bottom: 0;
 }
 
 .booking-form .form-control,

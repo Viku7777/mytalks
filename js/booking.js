@@ -549,6 +549,14 @@
       return hour12 + ":" + pad2(m) + " " + suffix;
     }
 
+    function friendlyDate(value) {
+      var current = parseLocalDate(value);
+      if (!current) return value || "";
+      var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      var weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      return weekdays[current.getDay()] + ", " + current.getDate() + " " + months[current.getMonth()] + " " + current.getFullYear();
+    }
+
     function dayPhrase(days) {
       if (!days || !days.length || days.length >= 7) return "every day";
       var selected = {};
@@ -639,6 +647,9 @@
         return a.id === preselect;
       });
       if (preselectExists) advisorPicker.value = preselect;
+    }
+    if (advisorPicker && !advisorPicker.value && advisors.length) {
+      advisorPicker.value = advisors[0].id;
     }
 
     function syncTimeLimits(now) {
@@ -827,7 +838,7 @@
     if (requestedDuration() && durationHost) {
       var chosen = durationHost.querySelector("[name=duration]:checked");
       var group = chosen && chosen.closest(".booking-group");
-      if (group) group.scrollIntoView({ block: "center" });
+      if (group && !group.closest("[hidden]")) group.scrollIntoView({ block: "center" });
     }
     if (dateInput) {
       var today = toLocalDateString(new Date());
@@ -930,7 +941,7 @@
       const rows =
         summaryRow("Advisor", window.MyTalksData.escapeHtml(a.name)) +
         summaryRow("Length", selectedDuration() + " min") +
-        summaryRow("Date", dateInput.value || "") +
+        summaryRow("Date", friendlyDate(dateInput.value)) +
         summaryRow("Starts", start ? friendlyTime(formatTime(start)) : "") +
         summaryRow("Ends", end ? formatEndLabel(start, end) : "") +
         summaryRow("Contact", contactParts.join(" · "));
@@ -1015,6 +1026,7 @@
       advisorPicker.addEventListener("change", function () {
         renderDurations();
         if (dateInput) dateInput.value = "";
+        ensureOpenDate();
         if (typeof paintDatePicker === "function") paintDatePicker();
         var datePanel = form.querySelector("[data-date-panel]");
         if (datePanel) datePanel.hidden = true;
@@ -1515,14 +1527,149 @@
       return startProblem(new Date()).text;
     }
 
-    function restoreBookingDraft() {
+    var STEP_COPY = [
+      "Choose an advisor",
+      "Pick length, date and time",
+      "Add contact details",
+      "Review and pay",
+    ];
+    var bookingStep = 1;
+
+    function setBookingStep(n, opts) {
+      n = Math.max(1, Math.min(4, Number(n) || 1));
+      bookingStep = n;
+      form.querySelectorAll("[data-booking-pane]").forEach(function (pane) {
+        pane.hidden = Number(pane.getAttribute("data-booking-pane")) !== n;
+      });
+      form.querySelectorAll("[data-step-tab]").forEach(function (btn) {
+        var i = Number(btn.getAttribute("data-step-tab"));
+        var item = btn.closest("li");
+        btn.classList.toggle("is-current", i === n);
+        btn.classList.toggle("is-done", i < n);
+        if (item) {
+          item.classList.toggle("is-current", i === n);
+          item.classList.toggle("is-done", i < n);
+        }
+        if (i === n) btn.setAttribute("aria-current", "step");
+        else btn.removeAttribute("aria-current");
+      });
+      var backBtn = form.querySelector("[data-booking-back]");
+      var nextBtn = form.querySelector("[data-booking-next]");
+      var payBtn = form.querySelector('[type="submit"]');
+      if (backBtn) backBtn.hidden = n === 1;
+      if (nextBtn) nextBtn.hidden = n === 4;
+      if (payBtn) payBtn.hidden = n !== 4;
+      var status = form.querySelector("[data-step-status]");
+      if (status) status.textContent = "Step " + n + " of 4 — " + STEP_COPY[n - 1];
+      if (n === 2) {
+        ensureOpenDate();
+        if (typeof paintDatePicker === "function") paintDatePicker();
+        refreshTimer();
+      }
+      if (n === 4) updateSummary();
+      if (!opts || !opts.silent) {
+        var top = form.querySelector("[data-booking-progress]") || form;
+        if (top && typeof top.scrollIntoView === "function") {
+          top.scrollIntoView({ block: "start", behavior: "smooth" });
+        }
+      }
+    }
+
+    function stepToast(message) {
+      if (window.MyTalksUI) window.MyTalksUI.showToast(message, "error");
+      return false;
+    }
+
+    function canOpenStep(n) {
+      if (n <= 1) return true;
+      if (!selectedAdvisorId()) return stepToast("Choose an advisor to continue.");
+      if (n <= 2) return true;
+      var missing = missingSelectionMessage();
+      if (missing) return stepToast(missing);
+      if (n <= 3) return true;
+      if (!validateContact()) return false;
+      return true;
+    }
+
+    function inferredBookingStep() {
+      if (!hadBookingDraft) return 1;
+      if (!selectedAdvisorId()) return 1;
+      if (missingSelectionMessage()) return 2;
+      var email = emailInput ? emailInput.value.trim() : "";
+      var phone = phoneInput ? phoneInput.value.trim() : "";
+      if (!email && !phone) return 3;
+      return 4;
+    }
+
+    var DRAFT_KEY = "mytalks-booking-draft";
+    var hadBookingDraft = false;
+
+    function currentDraft() {
+      var contactEmail = emailInput ? emailInput.value.trim() : "";
+      var contactPhone = phoneInput ? phoneInput.value.trim() : "";
+      return {
+        advisor: selectedAdvisorId(),
+        date: dateInput ? dateInput.value : "",
+        start: timeInput ? timeInput.value : "",
+        duration: String(selectedDuration() || ""),
+        mode: selectedMode(),
+        coupon: couponInput ? couponInput.value : "",
+        email: contactEmail,
+        phone: contactPhone,
+      };
+    }
+
+    function saveBookingDraft(data) {
       var raw = "";
       try {
-        raw = sessionStorage.getItem("mytalks-booking-draft") || "";
-        if (raw) sessionStorage.removeItem("mytalks-booking-draft");
+        raw = JSON.stringify(data || currentDraft());
       } catch (err) {
         return;
       }
+      try {
+        sessionStorage.setItem(DRAFT_KEY, raw);
+      } catch (sessionErr) {
+        /* iOS can still keep localStorage */
+      }
+      try {
+        localStorage.setItem(DRAFT_KEY, raw);
+      } catch (localErr) {
+        /* ignore */
+      }
+    }
+
+    function clearBookingDraft() {
+      try {
+        sessionStorage.removeItem(DRAFT_KEY);
+      } catch (sessionErr) {
+        /* ignore */
+      }
+      try {
+        localStorage.removeItem(DRAFT_KEY);
+      } catch (localErr) {
+        /* ignore */
+      }
+    }
+
+    function readDraftRaw() {
+      var raw = "";
+      try {
+        raw = sessionStorage.getItem(DRAFT_KEY) || "";
+      } catch (sessionErr) {
+        raw = "";
+      }
+      if (!raw) {
+        try {
+          raw = localStorage.getItem(DRAFT_KEY) || "";
+        } catch (localErr) {
+          raw = "";
+        }
+      }
+      return raw;
+    }
+
+    function restoreBookingDraft() {
+      var raw = readDraftRaw();
       if (!raw) return;
       var draft;
       try {
@@ -1530,6 +1677,7 @@
       } catch (err) {
         return;
       }
+      hadBookingDraft = true;
       if (advisorPicker && draft.advisor) advisorPicker.value = draft.advisor;
       if (dateInput && draft.date) dateInput.value = draft.date;
       if (timeInput && draft.start) timeInput.value = draft.start;
@@ -1547,6 +1695,35 @@
       if (emailInput && draft.email) emailInput.value = draft.email;
       if (phoneInput && draft.phone) phoneInput.value = draft.phone;
       if (typeof paintDatePicker === "function") paintDatePicker();
+      clearBookingDraft();
+    }
+
+    function bookingReturnPath() {
+      return window.location.pathname + window.location.search;
+    }
+
+    function rememberBookingReturn() {
+      var next = bookingReturnPath();
+      if (Auth && Auth.storeAuthNext) Auth.storeAuthNext(next);
+      form.querySelectorAll("[data-booking-auth] a[data-link]").forEach(function (link) {
+        var href = link.getAttribute("href") || "";
+        if (!/\/pages\/(login|register)/.test(href)) return;
+        try {
+          var url = new URL(href, window.location.href);
+          url.searchParams.set("next", next);
+          link.setAttribute("href", url.pathname + url.search);
+        } catch (err) {
+          /* keep the default href */
+        }
+      });
+    }
+
+    function syncGuestAuthGate(user) {
+      var gate = form.querySelector("[data-booking-auth]");
+      if (!gate) return;
+      var guest = !user;
+      gate.hidden = !guest;
+      if (guest) rememberBookingReturn();
     }
 
     form.addEventListener("submit", async function (e) {
@@ -1554,39 +1731,44 @@
       if (form.querySelector("[name=website]").value) return;
       var missingMsg = missingSelectionMessage();
       if (missingMsg) {
+        setBookingStep(2);
         window.MyTalksUI.showToast(missingMsg, "error");
         return;
       }
 
       const contact = validateContact();
-      if (!contact) return;
+      if (!contact) {
+        setBookingStep(3);
+        return;
+      }
+      setBookingStep(4, { silent: true });
 
       const sessionUser = (await authReady) || (Auth && Auth.getUser ? Auth.getUser() : null);
       if (!sessionUser) {
-        try {
-          sessionStorage.setItem(
-            "mytalks-booking-draft",
-            JSON.stringify({
-              advisor: selectedAdvisorId(),
-              date: dateInput ? dateInput.value : "",
-              start: timeInput ? timeInput.value : "",
-              duration: String(selectedDuration() || ""),
-              mode: selectedMode(),
-              coupon: couponInput ? couponInput.value : "",
-              email: contact.email,
-              phone: contact.phone,
-            })
+        saveBookingDraft({
+          advisor: selectedAdvisorId(),
+          date: dateInput ? dateInput.value : "",
+          start: timeInput ? timeInput.value : "",
+          duration: String(selectedDuration() || ""),
+          mode: selectedMode(),
+          coupon: couponInput ? couponInput.value : "",
+          email: contact.email,
+          phone: contact.phone,
+        });
+        rememberBookingReturn();
+        var gate = form.querySelector("[data-booking-auth]");
+        if (gate) {
+          gate.hidden = false;
+          gate.scrollIntoView({ block: "center", behavior: "smooth" });
+          var googleBtn = gate.querySelector('[data-social-auth="Google"]');
+          if (googleBtn) googleBtn.focus();
+        }
+        if (window.MyTalksUI) {
+          window.MyTalksUI.showToast(
+            "Sign in to pay. Your session details stay on this page.",
+            "error"
           );
-        } catch (draftErr) {
-          /* the login page can still return them to booking */
         }
-        if (Auth && Auth.requireAuth) {
-          await Auth.requireAuth();
-          return;
-        }
-        var nextPath = window.location.pathname + window.location.search;
-        window.location.href =
-          (window.MyTalksBase || "..") + "/pages/login?next=" + encodeURIComponent(nextPath);
         return;
       }
       const advisor = currentAdvisor();
@@ -1878,12 +2060,55 @@
     });
 
     restoreBookingDraft();
+    ensureOpenDate();
     refreshTimer();
     updateSummary();
+    setBookingStep(inferredBookingStep(), { silent: true });
+
+    var nextBtn = form.querySelector("[data-booking-next]");
+    var backBtn = form.querySelector("[data-booking-back]");
+    if (nextBtn) {
+      nextBtn.addEventListener("click", function () {
+        if (!canOpenStep(bookingStep + 1)) return;
+        setBookingStep(bookingStep + 1);
+      });
+    }
+    if (backBtn) {
+      backBtn.addEventListener("click", function () {
+        setBookingStep(bookingStep - 1);
+      });
+    }
+    form.querySelectorAll("[data-step-tab]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var n = Number(btn.getAttribute("data-step-tab"));
+        if (n === bookingStep) return;
+        if (n > bookingStep) {
+          var i;
+          for (i = bookingStep + 1; i <= n; i += 1) {
+            if (!canOpenStep(i)) return;
+          }
+        }
+        setBookingStep(n);
+      });
+    });
+    form.addEventListener("keydown", function (event) {
+      if (event.key !== "Enter") return;
+      var tag = event.target && event.target.tagName;
+      if (tag === "TEXTAREA" || tag === "BUTTON") return;
+      if (bookingStep === 4) return;
+      event.preventDefault();
+      if (nextBtn) nextBtn.click();
+    });
+
     setInterval(refreshTimer, 1000);
+    authReady.then(function (user) {
+      syncGuestAuthGate(user || (Auth && Auth.getUser ? Auth.getUser() : null));
+    });
+    syncGuestAuthGate(Auth && Auth.getUser ? Auth.getUser() : null);
 
     document.addEventListener("mytalks:auth-changed", function () {
       prefillContact(form, window.MyTalksAuth);
+      syncGuestAuthGate(window.MyTalksAuth && window.MyTalksAuth.getUser ? window.MyTalksAuth.getUser() : null);
       updateSummary();
     });
   }

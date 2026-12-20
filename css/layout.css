@@ -114,10 +114,47 @@ html[data-auth-state="guest"] [data-auth-user] {
   display: none !important;
 }
 
+.header-book-short {
+  display: none;
+}
+
 @media (max-width: 1023px) {
-  .header-actions > .btn--ghost[data-auth-guest],
+  html:not([data-auth-state]) .header-actions > [data-auth-guest],
+  html:not([data-auth-state]) .header-actions > [data-auth-user],
+  .header-actions > .btn--ghost[data-auth-guest] {
+    display: none !important;
+  }
+
+  .header-actions {
+    gap: 0.4rem;
+  }
+
   .header-actions > .btn--primary[data-link="book"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.25rem;
+    min-height: 2.25rem;
+    padding: 0 0.8rem;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    flex-shrink: 0;
+    gap: 0;
+    max-width: 4.6rem;
+    overflow: hidden;
+  }
+
+  .header-actions > .btn--primary[data-link="book"]::after {
+    content: none;
+  }
+
+  .header-book-full {
     display: none;
+  }
+
+  .header-book-short {
+    display: inline;
+    font-size: 0.8125rem;
   }
 }
 
@@ -130,8 +167,26 @@ html[data-auth-state="guest"] [data-auth-user] {
   border-radius: var(--radius-md);
   color: var(--color-text);
   border: 1px solid var(--color-border);
-  background: var(--color-surface);
+  background: transparent;
   flex-shrink: 0;
+}
+
+.nav-toggle i {
+  display: none;
+}
+
+.nav-toggle svg,
+.nav-toggle__icon {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  fill: currentColor;
+}
+
+[data-theme="dark"] .nav-toggle {
+  color: #f8fafc;
+  border-color: rgba(248, 250, 252, 0.32);
 }
 
 .nav-toggle:hover {
@@ -403,20 +458,20 @@ html[data-auth-state="guest"] [data-auth-user] {
 
 .cookie-banner {
   position: fixed;
-  bottom: max(var(--space-4), env(safe-area-inset-bottom, 0px));
+  bottom: max(var(--space-3), env(safe-area-inset-bottom, 0px));
   left: var(--space-3);
   right: var(--space-3);
   z-index: var(--z-toast);
   background: var(--color-surface-elevated);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
-  padding: var(--space-5);
+  padding: 0.75rem 1rem;
   display: none;
-  gap: var(--space-4);
+  gap: 0.75rem;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   max-width: 48rem;
   margin-inline: auto;
 }
@@ -427,9 +482,26 @@ html[data-auth-state="guest"] [data-auth-user] {
 }
 
 .cookie-banner p {
-  flex: 1 1 100%;
+  flex: 1 1 auto;
   min-width: 0;
-  font-size: 0.9375rem;
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.cookie-banner .btn-group {
+  flex: 0 0 auto;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cookie-banner .btn {
+  width: auto;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.8rem;
+  white-space: nowrap;
 }
 
 .cookie-banner a {
@@ -437,15 +509,57 @@ html[data-auth-state="guest"] [data-auth-user] {
   text-underline-offset: 0.15em;
 }
 
+[data-theme="dark"] .cookie-banner {
+  background: #1f2937;
+  border-color: #374151;
+  color: #f3f4f6;
+}
+
 [data-theme="dark"] .cookie-banner a {
   color: #c7d2fe;
 }
 
-@media (min-width: 480px) {
+@media (max-width: 639px) {
+  .cookie-banner {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-width: none;
+    margin: 0;
+    border-radius: 1.15rem 1.15rem 0 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    padding: 0.8rem 1rem calc(0.8rem + env(safe-area-inset-bottom, 0px));
+    gap: 0.65rem;
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+
   .cookie-banner p {
     flex: 1 1 auto;
-    min-width: 12rem;
+    min-width: 0;
+    font-size: 0.72rem;
+    line-height: 1.35;
   }
+
+  .cookie-banner .btn {
+    min-height: 2.15rem;
+    padding: 0.3rem 0.7rem;
+    font-size: 0.8125rem;
+  }
+}
+
+body:has(.cookie-banner.is-visible) .home-hero__content {
+  padding-bottom: 5.75rem;
+}
+
+body:has(.cookie-banner.is-visible) .page-main {
+  padding-bottom: 4.5rem;
+}
+
+body.page-home:has(.cookie-banner.is-visible) .wa-float {
+  display: none;
 }
 
 body {

@@ -70,7 +70,7 @@
     root.querySelectorAll("[data-link]").forEach(function (el) {
       const key = el.getAttribute("data-link");
       const map = {
-        home: pageUrl("index"),
+        home: "/",
         about: pageUrl("pages/about"),
         how: pageUrl("pages/how-it-works"),
         services: pageUrl("pages/services"),
@@ -676,7 +676,18 @@
   }
 
   function scheduleHelp(key) {
-    if (key === "admin" || key === "admin-user" || key === "admin-advisor" || key === "google-callback") return;
+    if (
+      key === "admin" ||
+      key === "admin-user" ||
+      key === "admin-advisor" ||
+      key === "google-callback" ||
+      key === "book-session" ||
+      key === "login" ||
+      key === "register" ||
+      key === "index"
+    ) {
+      return;
+    }
     try {
       if (localStorage.getItem("mytalks-help-offer-3") === "1") return;
     } catch (err) {
@@ -690,10 +701,15 @@
     } catch (err) {
       /* keep the in-memory start */
     }
-    var wait = Math.max(0, 15000 - (Date.now() - started));
-    setTimeout(function () {
+    var wait = Math.max(0, 25000 - (Date.now() - started));
+    function tryOpen() {
+      if (document.querySelector(".cookie-banner.is-visible")) {
+        setTimeout(tryOpen, 2500);
+        return;
+      }
       openHelpDialog();
-    }, wait);
+    }
+    setTimeout(tryOpen, wait);
   }
 
   function dismissHelp(dialog) {

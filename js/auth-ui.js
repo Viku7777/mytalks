@@ -357,6 +357,13 @@
           }
           showGoogleAuthLoading("Signing you in…");
           if (window.MyTalksUI) window.MyTalksUI.showToast("Signed in with Google.");
+          var onBooking = /\/pages\/book-session/.test(window.location.pathname || "");
+          if (onBooking) {
+            hideGoogleAuthLoading();
+            btn.disabled = false;
+            btn.innerHTML = label;
+            return;
+          }
           Auth.redirectAfterAuth();
         } catch (err) {
           // #region agent log

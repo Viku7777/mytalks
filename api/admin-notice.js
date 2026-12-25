@@ -4,6 +4,11 @@
  */
 const crypto = require("crypto");
 const { sendAdminNotice } = require("../mail/send-admin");
+const {
+  resolveVisitDetails,
+  visitDetailLines,
+  visitNoticeSubject,
+} = require("../lib/visit-page-details");
 
 const PROJECT_ID = "location-461df";
 const API_KEY = "AIzaSyBj8PA7Eq04bV3TTL2bC4XmX4a6Ob6F8YQ";
@@ -99,14 +104,34 @@ async function sendNewIp(ip, path, page, hits) {
   if (!isPublicIp(ip)) return false;
   var claimed = await claimOnce(noticeId("ip", ip), "ip", ip);
   if (!claimed) return false;
-  await sendAdminNotice("New IP on MyTalk", [
+  var details = resolveVisitDetails(path, page);
+  await sendAdminNotice(visitNoticeSubject("New IP on MyTalk", details), [
     "A new address opened the site.",
     "IP: " + ip,
     "Visits: " + visitCount(hits),
     page ? "Page: " + page : "",
     path ? "Path: " + path : "",
+  ].concat(visitDetailLines(details), [
     "Time: " + new Date().toISOString(),
-  ]);
+  ]));
+  return true;
+}
+
+async function sendPageOpened(ip, path, page) {
+  if (!isPublicIp(ip)) return false;
+  var details = resolveVisitDetails(path, page);
+  if (!details) return false;
+  var prefix = details.kind === "advisor" ? "Advisor opened" : "Blog opened";
+  await sendAdminNotice(visitNoticeSubject(prefix, details), [
+    details.kind === "advisor"
+      ? "Someone opened an advisor profile."
+      : "Someone opened a blog article.",
+    "IP: " + ip,
+    page ? "Page: " + page : "",
+    path ? "Path: " + path : "",
+  ].concat(visitDetailLines(details), [
+    "Time: " + new Date().toISOString(),
+  ]));
   return true;
 }
 
@@ -208,4 +233,5 @@ async function handler(req, res) {
 }
 
 handler.sendNewIp = sendNewIp;
+handler.sendPageOpened = sendPageOpened;
 module.exports = handler;

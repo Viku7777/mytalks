@@ -523,7 +523,7 @@
   }
 
   function postVisit(page, token, user) {
-    var path = window.location.pathname || "/";
+    var path = (window.location.pathname || "/") + (window.location.search || "");
     if (!visitStamp(token ? "user" : "guest", page + path)) return Promise.resolve();
     var headers = { "Content-Type": "application/json" };
     if (token) headers.Authorization = "Bearer " + token;

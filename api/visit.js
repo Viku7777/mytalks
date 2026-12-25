@@ -5,7 +5,8 @@
  * The address comes from the request, never from the JSON body.
  */
 const crypto = require("crypto");
-const { sendNewIp } = require("./admin-notice");
+const { sendNewIp, sendPageOpened } = require("./admin-notice");
+const { resolveVisitDetails } = require("../lib/visit-page-details");
 
 const PROJECT_ID = "location-461df";
 const API_KEY = "AIzaSyBj8PA7Eq04bV3TTL2bC4XmX4a6Ob6F8YQ";
@@ -290,7 +291,7 @@ module.exports = async function handler(req, res) {
 
   var body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
   var path = clip(body.path, 300);
-  if (path.charAt(0) !== "/" || path.indexOf("://") !== -1) path = "/";
+  if (path.charAt(0) !== "/" || /[\s<>]/.test(path) || path.indexOf("://") !== -1) path = "/";
   var page = clip(body.page, 80).replace(/[^a-z0-9-]/gi, "") || "page";
   if (page === "admin" || page === "admin-user" || page === "admin-advisor") {
     return res.json({ ok: true, ip: ip, skipped: true });
@@ -301,11 +302,17 @@ module.exports = async function handler(req, res) {
 
   try {
     var saved = false;
+    var details = resolveVisitDetails(path, page);
     if (token) {
       var uid = await verifyUid(token);
       if (!uid) {
         res.statusCode = 401;
         return res.json({ ok: false, error: "Sign-in could not be checked." });
+      }
+      if (details) {
+        sendPageOpened(ip, path, page).catch(function (err) {
+          console.error("page opened email failed:", err);
+        });
       }
       return res.json({ ok: true, ip: ip, uid: uid });
     }
@@ -313,6 +320,10 @@ module.exports = async function handler(req, res) {
     if (saved === "created") {
       sendNewIp(ip, path, page, 1).catch(function (err) {
         console.error("new IP email failed:", err);
+      });
+    } else if (saved && details) {
+      sendPageOpened(ip, path, page).catch(function (err) {
+        console.error("page opened email failed:", err);
       });
     }
     return res.json({ ok: true, ip: ip, saved: !!saved });

@@ -297,7 +297,15 @@ module.exports = async function handler(req, res) {
     return res.json({ ok: false, error: "No address on this request." });
   }
 
-  var body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
+  var body = req.body;
+  if (typeof body === "string") {
+    try {
+      body = JSON.parse(body || "{}");
+    } catch (err) {
+      body = {};
+    }
+  }
+  if (!body || typeof body !== "object") body = {};
   var path = clip(body.path, 300);
   if (path.charAt(0) !== "/" || /[\s<>]/.test(path) || path.indexOf("://") !== -1) path = "/";
   var page = clip(body.page, 80).replace(/[^a-z0-9-]/gi, "") || "page";

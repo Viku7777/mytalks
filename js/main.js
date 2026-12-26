@@ -415,7 +415,9 @@
           el.classList.toggle("is-picked", el === btn);
         });
         trackAsk("topic_picked", topic);
-        goAdvisors(topic);
+        window.setTimeout(function () {
+          goAdvisors(topic);
+        }, 50);
       });
     });
 

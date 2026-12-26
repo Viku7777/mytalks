@@ -9,6 +9,8 @@ const {
   visitDetailLines,
   visitNoticeSubject,
   utmLines,
+  visitQueryLines,
+  visitSpecialty,
 } = require("../lib/visit-page-details");
 
 const PROJECT_ID = "location-461df";
@@ -156,21 +158,22 @@ async function sendVisitEvent(ip, payload) {
   var screen = String(payload.screen || page || "").slice(0, 80);
   var target = String(payload.target || "").slice(0, 160);
   var label = String(payload.label || "").slice(0, 160);
+  var topic = target || visitSpecialty(path);
   var hits = visitCount(payload.hits);
   var comes = visitCount(payload.comes);
   var details = resolveVisitDetails(path, page);
-  await sendAdminNotice(eventSubject(event, screen, target, details, path), [
-    eventLead(event, target),
+  await sendAdminNotice(eventSubject(event, screen, topic, details, path), [
+    eventLead(event, topic),
     "Action: " + event,
     screen ? "Screen: " + screen : "",
-    target ? "Tapped / selected: " + target : "",
+    topic ? "Tapped / selected: " + topic : "",
     label ? "Detail: " + label : "",
     "IP: " + ip,
     "Visits from this IP: " + hits,
     comes ? "Times this device opened the site: " + comes : "",
     page ? "Page: " + page : "",
     path ? "Path: " + path : "",
-  ].concat(utmLines(path), visitDetailLines(details), [
+  ].concat(visitQueryLines(path), utmLines(path), visitDetailLines(details), [
     "Time: " + new Date().toISOString(),
   ]));
   return true;

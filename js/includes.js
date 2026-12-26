@@ -564,12 +564,49 @@
     }
   }
 
-  function postVisit(page, token, user, extra) {
+  function visitPayload(page, extra) {
     extra = extra || {};
     var eventName = extra.event || "page_open";
     var path = (window.location.pathname || "/") + (window.location.search || "");
     var comes = eventName === "page_open" ? bumpDeviceComes() : deviceComes();
+    return {
+      path: path,
+      page: page === "index" ? "home" : page,
+      event: eventName,
+      screen: extra.screen || (page === "index" ? "home" : page),
+      target: extra.target || "",
+      label: extra.label || "",
+      comes: comes,
+    };
+  }
+
+  function sendVisitBeacon(payload) {
+    var body = JSON.stringify(payload);
+    try {
+      if (navigator.sendBeacon) {
+        var blob = new Blob([body], { type: "application/json" });
+        if (navigator.sendBeacon("/api/visit", blob)) return true;
+      }
+    } catch (err) {}
+    fetch("/api/visit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: body,
+      keepalive: true,
+    }).catch(function () {});
+    return true;
+  }
+
+  function postVisit(page, token, user, extra) {
+    extra = extra || {};
+    var eventName = extra.event || "page_open";
+    var path = (window.location.pathname || "/") + (window.location.search || "");
+    var payload = visitPayload(page, extra);
     if (eventName === "page_open" && !visitStamp(token ? "user" : "guest", page + path)) {
+      return Promise.resolve();
+    }
+    if (eventName !== "page_open") {
+      sendVisitBeacon(payload);
       return Promise.resolve();
     }
     var headers = { "Content-Type": "application/json" };
@@ -577,15 +614,7 @@
     return fetch("/api/visit", {
       method: "POST",
       headers: headers,
-      body: JSON.stringify({
-        path: path,
-        page: page === "index" ? "home" : page,
-        event: eventName,
-        screen: extra.screen || (page === "index" ? "home" : page),
-        target: extra.target || "",
-        label: extra.label || "",
-        comes: comes,
-      }),
+      body: JSON.stringify(payload),
       keepalive: true,
     })
       .then(function (res) {
@@ -645,9 +674,7 @@
     extra.event = eventName || "tap";
     extra.screen = extra.screen || pageKey(window.location.pathname);
     var page = extra.screen === "home" || extra.screen === "index" ? "index" : extra.screen;
-    var auth = window.MyTalksAuth;
-    var user = auth && auth.getUser ? auth.getUser() : null;
-    postVisitForUser(page, user, extra);
+    sendVisitBeacon(visitPayload(page, extra));
   }
 
   window.MyTalksVisit = { track: trackVisitEvent };

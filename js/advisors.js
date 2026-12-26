@@ -725,6 +725,7 @@
     root.hidden = false;
     root.classList.add("is-open");
     document.body.classList.add("topic-hook-open");
+    trackHook("topic_picked");
     trackHook("topic_hook_open");
   }
 

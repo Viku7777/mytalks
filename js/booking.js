@@ -1568,6 +1568,13 @@
       }
       if (n === 4) updateSummary();
       if (!opts || !opts.silent) {
+        if (window.MyTalksVisit) {
+          window.MyTalksVisit.track("booking_step", {
+            screen: "book-session",
+            target: "Step " + n + " of 4",
+            label: STEP_COPY[n - 1] || "",
+          });
+        }
         var top = form.querySelector("[data-booking-progress]") || form;
         if (top && typeof top.scrollIntoView === "function") {
           top.scrollIntoView({ block: "start", behavior: "smooth" });

@@ -286,10 +286,34 @@
     });
   }
 
+  var lastTapAt = 0;
+  var lastTapKey = "";
+
+  function mailTap(el) {
+    if (!window.MyTalksVisit || !el) return;
+    var path = window.location.pathname || "/";
+    if (/\/pages\/admin/.test(path)) return;
+    if (el.classList && el.classList.contains("skip-link")) return;
+    if (el.closest && (el.closest("[data-topic-ask]") || el.closest("[data-topic-hook]"))) return;
+    var text = (el.getAttribute("aria-label") || el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80);
+    if (!text) return;
+    var href = el.getAttribute("href") || "";
+    var key = text + "|" + href;
+    var now = Date.now();
+    if (key === lastTapKey && now - lastTapAt < 500) return;
+    lastTapKey = key;
+    lastTapAt = now;
+    window.MyTalksVisit.track("tap", {
+      target: text,
+      label: (el.getAttribute("data-link") || el.getAttribute("data-topic") || href).slice(0, 160),
+    });
+  }
+
   function trackClick(event) {
-    if (!window.MyTalksAnalytics) return;
     var el = event.target && event.target.closest ? event.target.closest("a, button") : null;
     if (!el) return;
+    mailTap(el);
+    if (!window.MyTalksAnalytics) return;
     var href = el.getAttribute("href") || "";
     var text = (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80);
     var pagePath = window.location.pathname || "/";
@@ -513,7 +537,7 @@
     try {
       var prev = sessionStorage.getItem("mytalks-visit-key") || "";
       var at = Number(sessionStorage.getItem("mytalks-visit-at") || 0);
-      if (prev === key && Date.now() - at < 10 * 60 * 1000) return false;
+      if (prev === key && Date.now() - at < 8 * 1000) return false;
       sessionStorage.setItem("mytalks-visit-key", key);
       sessionStorage.setItem("mytalks-visit-at", String(Date.now()));
     } catch (err) {
@@ -522,21 +546,53 @@
     return true;
   }
 
-  function postVisit(page, token, user) {
+  function deviceComes() {
+    try {
+      return Number(localStorage.getItem("mytalks-come-count") || 0) || 0;
+    } catch (err) {
+      return 0;
+    }
+  }
+
+  function bumpDeviceComes() {
+    try {
+      var n = deviceComes() + 1;
+      localStorage.setItem("mytalks-come-count", String(n));
+      return n;
+    } catch (err) {
+      return 0;
+    }
+  }
+
+  function postVisit(page, token, user, extra) {
+    extra = extra || {};
+    var eventName = extra.event || "page_open";
     var path = (window.location.pathname || "/") + (window.location.search || "");
-    if (!visitStamp(token ? "user" : "guest", page + path)) return Promise.resolve();
+    var comes = eventName === "page_open" ? bumpDeviceComes() : deviceComes();
+    if (eventName === "page_open" && !visitStamp(token ? "user" : "guest", page + path)) {
+      return Promise.resolve();
+    }
     var headers = { "Content-Type": "application/json" };
     if (token) headers.Authorization = "Bearer " + token;
     return fetch("/api/visit", {
       method: "POST",
       headers: headers,
-      body: JSON.stringify({ path: path, page: page === "index" ? "home" : page }),
+      body: JSON.stringify({
+        path: path,
+        page: page === "index" ? "home" : page,
+        event: eventName,
+        screen: extra.screen || (page === "index" ? "home" : page),
+        target: extra.target || "",
+        label: extra.label || "",
+        comes: comes,
+      }),
       keepalive: true,
     })
       .then(function (res) {
         return res.json();
       })
       .then(function (data) {
+        if (eventName !== "page_open") return null;
         if (!user || !user.uid || !data || !data.ip || !window.MyTalksDB || !window.MyTalksDB.recordUserIp) {
           return null;
         }
@@ -572,17 +628,29 @@
       });
   }
 
-  function postVisitForUser(page, user) {
+  function postVisitForUser(page, user, extra) {
     if (user && user.getIdToken) {
       user.getIdToken().then(function (token) {
-        postVisit(page, token || "", user);
+        postVisit(page, token || "", user, extra);
       }).catch(function () {
-        postVisit(page, "", user);
+        postVisit(page, "", user, extra);
       });
       return;
     }
-    postVisit(page, "");
+    postVisit(page, "", null, extra);
   }
+
+  function trackVisitEvent(eventName, extra) {
+    extra = extra || {};
+    extra.event = eventName || "tap";
+    extra.screen = extra.screen || pageKey(window.location.pathname);
+    var page = extra.screen === "home" || extra.screen === "index" ? "index" : extra.screen;
+    var auth = window.MyTalksAuth;
+    var user = auth && auth.getUser ? auth.getUser() : null;
+    postVisitForUser(page, user, extra);
+  }
+
+  window.MyTalksVisit = { track: trackVisitEvent };
 
   function recordSiteVisit(key) {
     if (key === "google-callback") return;

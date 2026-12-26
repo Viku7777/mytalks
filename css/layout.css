@@ -118,8 +118,31 @@ html[data-auth-state="guest"] [data-auth-user] {
   display: none !important;
 }
 
-.header-book-short {
+.header-actions > .btn--primary[data-link="book"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  max-width: 4.4rem;
+  height: 2.15rem;
+  min-height: 2.15rem;
+  padding: 0 0.8rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 650;
+  flex: 0 0 auto;
+  gap: 0;
+  line-height: 1;
+  overflow: hidden;
+}
+
+.header-book-full {
   display: none;
+}
+
+.header-book-short {
+  display: inline;
+  font-size: 0.78rem;
 }
 
 @media (max-width: 1023px) {
@@ -133,32 +156,8 @@ html[data-auth-state="guest"] [data-auth-user] {
     gap: 0.4rem;
   }
 
-  .header-actions > .btn--primary[data-link="book"] {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 2.25rem;
-    min-height: 2.25rem;
-    padding: 0 0.8rem;
-    border-radius: 999px;
-    font-size: 0.8125rem;
-    flex-shrink: 0;
-    gap: 0;
-    max-width: 4.6rem;
-    overflow: hidden;
-  }
-
   .header-actions > .btn--primary[data-link="book"]::after {
     content: none;
-  }
-
-  .header-book-full {
-    display: none;
-  }
-
-  .header-book-short {
-    display: inline;
-    font-size: 0.8125rem;
   }
 }
 

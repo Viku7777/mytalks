@@ -688,6 +688,15 @@
     if (punch) punch.textContent = hook.punch;
     if (line) line.textContent = hook.line;
 
+    function trackHook(eventName) {
+      if (!window.MyTalksVisit) return;
+      window.MyTalksVisit.track(eventName, {
+        screen: "find-advisor",
+        target: specialty,
+        label: hook.kicker || specialty,
+      });
+    }
+
     function closeHook() {
       root.hidden = true;
       root.classList.remove("is-open");
@@ -701,16 +710,22 @@
     }
 
     root.addEventListener("click", function (event) {
-      if (event.target.closest("[data-hook-close]")) closeHook();
+      if (!event.target.closest("[data-hook-close]")) return;
+      trackHook(event.target.closest(".topic-hook__go") ? "topic_hook_ok" : "topic_hook_close");
+      closeHook();
     });
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && root.classList.contains("is-open")) closeHook();
+      if (event.key === "Escape" && root.classList.contains("is-open")) {
+        trackHook("topic_hook_close");
+        closeHook();
+      }
     });
 
     root.removeAttribute("hidden");
     root.hidden = false;
     root.classList.add("is-open");
     document.body.classList.add("topic-hook-open");
+    trackHook("topic_hook_open");
   }
 
   document.addEventListener("DOMContentLoaded", function () {

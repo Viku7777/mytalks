@@ -23,12 +23,13 @@
 
   .header-actions {
     flex: 0 0 auto;
+    gap: 0.35rem;
   }
 
   .nav-toggle {
-    width: 2.5rem;
-    height: 2.5rem;
-    min-width: 2.5rem;
+    width: 2.15rem;
+    height: 2.15rem;
+    min-width: 2.15rem;
   }
 
   .mobile-nav {
@@ -264,6 +265,23 @@
     gap: 1.15rem;
   }
 
+  .page-home .home-hero--solid .home-hero__content {
+    display: contents;
+  }
+
+  .page-home .home-hero__copy {
+    order: 1;
+  }
+
+  .page-home .home-hero--solid .home-hero__visual {
+    order: 2;
+  }
+
+  .page-home .home-hero__tags {
+    order: 3;
+    margin-top: 0.15rem;
+  }
+
   .page-home .home-hero--solid .home-hero__visual {
     padding: 0.85rem 0.15rem 1.1rem;
   }
@@ -302,9 +320,9 @@
   }
 
   .page-home .home-hero__book {
-    min-height: 3.05rem;
-    width: 100%;
-    max-width: 22rem;
+    min-height: 2.7rem;
+    width: auto;
+    max-width: none;
   }
 
   .page-home .home-hero__tags li {

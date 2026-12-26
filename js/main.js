@@ -371,6 +371,15 @@
 
     var lastFocus = null;
 
+    function trackAsk(eventName, topic) {
+      if (!window.MyTalksVisit) return;
+      window.MyTalksVisit.track(eventName, {
+        screen: "home",
+        target: topic || "",
+        label: "Kis topic se related advisor chahiye?",
+      });
+    }
+
     function goAdvisors(topic) {
       window.location.href =
         "/pages/find-advisor?specialty=" +
@@ -379,6 +388,8 @@
     }
 
     function closeAsk() {
+      if (!root.classList.contains("is-open")) return;
+      trackAsk("topic_sheet_close");
       root.hidden = true;
       root.classList.remove("is-open");
       document.body.classList.remove("topic-ask-open");
@@ -392,6 +403,7 @@
       root.hidden = false;
       root.classList.add("is-open");
       document.body.classList.add("topic-ask-open");
+      trackAsk("topic_sheet_open");
       var first = root.querySelector("[data-topic]");
       if (first) first.focus();
     }
@@ -402,6 +414,7 @@
         root.querySelectorAll("[data-topic]").forEach(function (el) {
           el.classList.toggle("is-picked", el === btn);
         });
+        trackAsk("topic_picked", topic);
         goAdvisors(topic);
       });
     });

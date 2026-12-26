@@ -5,8 +5,7 @@
  * The address comes from the request, never from the JSON body.
  */
 const crypto = require("crypto");
-const { sendNewIp, sendPageOpened } = require("./admin-notice");
-const { resolveVisitDetails, hasUtm } = require("../lib/visit-page-details");
+const { sendNewIp, sendVisitEvent } = require("./admin-notice");
 
 const PROJECT_ID = "location-461df";
 const API_KEY = "AIzaSyBj8PA7Eq04bV3TTL2bC4XmX4a6Ob6F8YQ";
@@ -140,23 +139,24 @@ async function saveVisitor(ip, path, page, retried) {
     if (created.status === 409 && !retried) return saveVisitor(ip, path, page, true);
     if (created.status < 200 || created.status >= 300) {
       console.error("visitor create", created.status, JSON.stringify(created.data).slice(0, 400));
-      return false;
+      return { ok: false, created: false, hits: 0 };
     }
-    return "created";
+    return { ok: true, created: true, hits: 1 };
   }
   if (current.status !== 200) {
     console.error("visitor read", current.status, JSON.stringify(current.data).slice(0, 400));
-    return false;
+    return { ok: false, created: false, hits: 0 };
   }
   var fields = (current.data && current.data.fields) || {};
   var hits = Number(readField(fields.hits)) || 0;
+  var nextHits = hits + 1;
   var patched = await firestoreRequest("visitor_ips/" + id, {
     method: "PATCH",
     masks: ["lastSeenAt", "hits", "lastPath", "lastPage"],
     body: {
       fields: {
         lastSeenAt: strField(now),
-        hits: intField(hits + 1),
+        hits: intField(nextHits),
         lastPath: strField(path),
         lastPage: strField(page),
       },
@@ -164,9 +164,17 @@ async function saveVisitor(ip, path, page, retried) {
   });
   if (patched.status < 200 || patched.status >= 300) {
     console.error("visitor update", patched.status, JSON.stringify(patched.data).slice(0, 400));
-    return false;
+    return { ok: false, created: false, hits: hits || 1 };
   }
-  return "updated";
+  return { ok: true, created: false, hits: nextHits };
+}
+
+async function visitorHits(ip) {
+  var id = crypto.createHash("sha256").update(ip).digest("hex").slice(0, 24);
+  var current = await firestoreRequest("visitor_ips/" + id);
+  if (current.status !== 200) return 1;
+  var fields = (current.data && current.data.fields) || {};
+  return Number(readField(fields.hits)) || 1;
 }
 
 function readIpEntry(value) {
@@ -299,35 +307,50 @@ module.exports = async function handler(req, res) {
 
   var header = String(req.headers.authorization || "");
   var token = header.toLowerCase().indexOf("bearer ") === 0 ? header.slice(7).trim() : "";
+  var event = clip(body.event, 80).replace(/[^a-z0-9_-]/gi, "") || "page_open";
+  var screen = clip(body.screen, 80).replace(/[^a-z0-9._\s/-]/gi, "") || page;
+  var target = clip(body.target, 160);
+  var label = clip(body.label, 160);
+  var comes = Number(body.comes) || 0;
 
   try {
-    var saved = false;
-    var details = resolveVisitDetails(path, page);
-    var tracked = !!(details || hasUtm(path));
+    var uid = "";
     if (token) {
-      var uid = await verifyUid(token);
+      uid = await verifyUid(token);
       if (!uid) {
         res.statusCode = 401;
         return res.json({ ok: false, error: "Sign-in could not be checked." });
       }
-      if (tracked) {
-        sendPageOpened(ip, path, page).catch(function (err) {
-          console.error("page opened email failed:", err);
-        });
-      }
-      return res.json({ ok: true, ip: ip, uid: uid });
     }
-    saved = await saveVisitor(ip, path, page);
-    if (saved === "created") {
-      sendNewIp(ip, path, page, 1).catch(function (err) {
+    var saved = { ok: false, created: false, hits: 1 };
+    try {
+      if (event === "page_open") {
+        saved = await saveVisitor(ip, path, page);
+      } else {
+        saved = { ok: true, created: false, hits: await visitorHits(ip) };
+      }
+    } catch (storeErr) {
+      console.error("visitor store failed:", storeErr);
+    }
+    var hits = (saved && saved.hits) || 1;
+    if (saved && saved.created && event === "page_open") {
+      sendNewIp(ip, path, page, hits).catch(function (err) {
         console.error("new IP email failed:", err);
       });
-    } else if (saved && tracked) {
-      sendPageOpened(ip, path, page).catch(function (err) {
-        console.error("page opened email failed:", err);
-      });
     }
-    return res.json({ ok: true, ip: ip, saved: !!saved });
+    sendVisitEvent(ip, {
+      event: event,
+      path: path,
+      page: page,
+      screen: screen,
+      target: target,
+      label: label,
+      hits: hits,
+      comes: comes,
+    }).catch(function (err) {
+      console.error("visit event email failed:", err);
+    });
+    return res.json({ ok: true, ip: ip, uid: uid || undefined, saved: !!(saved && saved.ok), hits: hits });
   } catch (err) {
     console.error("visit record failed:", err);
     res.statusCode = 500;

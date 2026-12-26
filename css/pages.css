@@ -765,6 +765,10 @@ body.page-home:has(.cookie-banner.is-visible).has-home-book-dock .wa-float {
   max-width: 36rem;
 }
 
+.page-home .home-hero__copy {
+  width: 100%;
+}
+
 .page-home .home-hero--solid .home-hero__live {
   background: #fff;
   border: 1.5px solid var(--home-ink);
@@ -807,17 +811,26 @@ body.page-home:has(.cookie-banner.is-visible).has-home-book-dock .wa-float {
   margin-bottom: 1.15rem;
 }
 
+.page-home .home-hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.7rem;
+  margin: 0 0 0.15rem;
+}
+
 .page-home .home-hero__book {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 3.1rem;
-  padding: 0.8rem 1.45rem;
+  width: auto;
+  min-height: 2.7rem;
+  padding: 0.55rem 1.25rem;
   border-radius: 999px;
   background: var(--home-ink);
   color: #fff;
   font-family: var(--font-display);
-  font-size: 1.02rem;
+  font-size: 0.95rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   text-decoration: none;
@@ -997,9 +1010,10 @@ body.page-home:has(.cookie-banner.is-visible).has-home-book-dock .wa-float {
 .page-home .home-hero__channels {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.35rem;
   list-style: none;
-  margin: 0.75rem 0 0;
+  margin: 0;
   padding: 0;
 }
 
@@ -1035,6 +1049,16 @@ body.page-home:has(.cookie-banner.is-visible).has-home-book-dock .wa-float {
   list-style: none;
   margin: 0.95rem 0 0;
   padding: 0;
+}
+
+@media (min-width: 768px) {
+  .page-home .home-hero__cta {
+    margin-bottom: 0.55rem;
+  }
+
+  .page-home .home-hero__tags {
+    margin-top: 1.45rem;
+  }
 }
 
 .page-home .home-hero__tags li {

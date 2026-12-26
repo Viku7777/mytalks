@@ -9,7 +9,6 @@ const {
   visitDetailLines,
   visitNoticeSubject,
   utmLines,
-  hasUtm,
 } = require("../lib/visit-page-details");
 
 const PROJECT_ID = "location-461df";
@@ -119,29 +118,66 @@ async function sendNewIp(ip, path, page, hits) {
   return true;
 }
 
-async function sendPageOpened(ip, path, page) {
+function eventLead(event, target) {
+  if (event === "topic_sheet_open") return "The topic check-in sheet opened.";
+  if (event === "topic_picked") return "Someone picked a topic on the check-in sheet.";
+  if (event === "topic_sheet_close") return "Someone closed the topic check-in sheet.";
+  if (event === "topic_hook_open") return "The topic hook sheet opened on Find an advisor.";
+  if (event === "topic_hook_ok") return "Someone tapped Theek hai, dikhao on the topic hook.";
+  if (event === "topic_hook_close") return "Someone closed the topic hook sheet.";
+  if (event === "booking_step") return "Someone moved a booking step.";
+  if (event === "tap") return "Someone tapped on the site.";
+  if (event === "page_open") return "Someone opened a page.";
+  return "Someone used the site.";
+}
+
+function eventSubject(event, screen, target, details, path) {
+  if (event === "topic_picked" && target) return "Topic picked — " + String(target).slice(0, 70);
+  if (event === "topic_sheet_open") return "Topic sheet opened";
+  if (event === "topic_sheet_close") return "Topic sheet closed";
+  if (event === "topic_hook_open") return "Topic hook opened — " + String(target || screen || "advisor").slice(0, 70);
+  if (event === "topic_hook_ok") return "Topic hook OK — " + String(target || screen || "advisor").slice(0, 70);
+  if (event === "topic_hook_close") return "Topic hook closed — " + String(target || screen || "advisor").slice(0, 70);
+  if (event === "booking_step") return "Booking step — " + String(target || screen || "book").slice(0, 70);
+  if (event === "tap" && target) return "Tap — " + String(target).slice(0, 70);
+  if (event === "page_open") {
+    var prefix = "Opened " + (screen || "page");
+    return visitNoticeSubject(prefix, details, path);
+  }
+  return "MyTalk step — " + String(event || "action").slice(0, 70);
+}
+
+async function sendVisitEvent(ip, payload) {
+  payload = payload || {};
   if (!isPublicIp(ip)) return false;
+  var event = String(payload.event || "page_open").slice(0, 80);
+  var path = String(payload.path || "").slice(0, 300);
+  var page = String(payload.page || "").slice(0, 80);
+  var screen = String(payload.screen || page || "").slice(0, 80);
+  var target = String(payload.target || "").slice(0, 160);
+  var label = String(payload.label || "").slice(0, 160);
+  var hits = visitCount(payload.hits);
+  var comes = visitCount(payload.comes);
   var details = resolveVisitDetails(path, page);
-  if (!details && !hasUtm(path)) return false;
-  var prefix = details
-    ? details.kind === "advisor"
-      ? "Advisor opened"
-      : "Blog opened"
-    : "Visit from UTM";
-  var lead = details
-    ? details.kind === "advisor"
-      ? "Someone opened an advisor profile."
-      : "Someone opened a blog article."
-    : "Someone opened the site with a UTM link.";
-  await sendAdminNotice(visitNoticeSubject(prefix, details, path), [
-    lead,
+  await sendAdminNotice(eventSubject(event, screen, target, details, path), [
+    eventLead(event, target),
+    "Action: " + event,
+    screen ? "Screen: " + screen : "",
+    target ? "Tapped / selected: " + target : "",
+    label ? "Detail: " + label : "",
     "IP: " + ip,
+    "Visits from this IP: " + hits,
+    comes ? "Times this device opened the site: " + comes : "",
     page ? "Page: " + page : "",
     path ? "Path: " + path : "",
   ].concat(utmLines(path), visitDetailLines(details), [
     "Time: " + new Date().toISOString(),
   ]));
   return true;
+}
+
+async function sendPageOpened(ip, path, page) {
+  return sendVisitEvent(ip, { event: "page_open", path: path, page: page });
 }
 
 async function lookupAccount(idToken) {
@@ -243,4 +279,5 @@ async function handler(req, res) {
 
 handler.sendNewIp = sendNewIp;
 handler.sendPageOpened = sendPageOpened;
+handler.sendVisitEvent = sendVisitEvent;
 module.exports = handler;

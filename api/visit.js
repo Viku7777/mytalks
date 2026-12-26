@@ -316,6 +316,14 @@ module.exports = async function handler(req, res) {
   var header = String(req.headers.authorization || "");
   var token = header.toLowerCase().indexOf("bearer ") === 0 ? header.slice(7).trim() : "";
   var event = clip(body.event, 80).replace(/[^a-z0-9_-]/gi, "") || "page_open";
+  if (
+    event === "topic_sheet_open" ||
+    event === "topic_sheet_close" ||
+    event === "topic_hook_open" ||
+    event === "topic_hook_close"
+  ) {
+    return res.json({ ok: true, skipped: true });
+  }
   var screen = clip(body.screen, 80).replace(/[^a-z0-9._\s/-]/gi, "") || page;
   var target = clip(body.target, 160);
   var label = clip(body.label, 160);

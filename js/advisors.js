@@ -711,14 +711,11 @@
 
     root.addEventListener("click", function (event) {
       if (!event.target.closest("[data-hook-close]")) return;
-      trackHook(event.target.closest(".topic-hook__go") ? "topic_hook_ok" : "topic_hook_close");
+      if (event.target.closest(".topic-hook__go")) trackHook("topic_hook_ok");
       closeHook();
     });
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && root.classList.contains("is-open")) {
-        trackHook("topic_hook_close");
-        closeHook();
-      }
+      if (event.key === "Escape" && root.classList.contains("is-open")) closeHook();
     });
 
     root.removeAttribute("hidden");
@@ -726,7 +723,6 @@
     root.classList.add("is-open");
     document.body.classList.add("topic-hook-open");
     trackHook("topic_picked");
-    trackHook("topic_hook_open");
   }
 
   document.addEventListener("DOMContentLoaded", function () {

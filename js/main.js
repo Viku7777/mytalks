@@ -389,7 +389,6 @@
 
     function closeAsk() {
       if (!root.classList.contains("is-open")) return;
-      trackAsk("topic_sheet_close");
       root.hidden = true;
       root.classList.remove("is-open");
       document.body.classList.remove("topic-ask-open");
@@ -403,7 +402,6 @@
       root.hidden = false;
       root.classList.add("is-open");
       document.body.classList.add("topic-ask-open");
-      trackAsk("topic_sheet_open");
       var first = root.querySelector("[data-topic]");
       if (first) first.focus();
     }

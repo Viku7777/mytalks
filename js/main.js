@@ -376,7 +376,7 @@
       window.MyTalksVisit.track(eventName, {
         screen: "home",
         target: topic || "",
-        label: "Kis topic se related advisor chahiye?",
+        label: "What topic do you need an advisor for?",
       });
     }
 

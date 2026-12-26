@@ -112,7 +112,7 @@ function eventLead(event, target) {
   if (event === "topic_picked") return "Someone picked a topic on the check-in sheet.";
   if (event === "topic_sheet_close") return "Someone closed the topic check-in sheet.";
   if (event === "topic_hook_open") return "The topic hook sheet opened on Find an advisor.";
-  if (event === "topic_hook_ok") return "Someone tapped Theek hai, dikhao on the topic hook.";
+  if (event === "topic_hook_ok") return "Someone tapped Show me on the topic hook.";
   if (event === "topic_hook_close") return "Someone closed the topic hook sheet.";
   if (event === "booking_step") return "Someone moved a booking step.";
   if (event === "tap") return "Someone tapped on the site.";

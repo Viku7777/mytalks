@@ -432,7 +432,7 @@
     window.setTimeout(function () {
       if (!document.body.classList.contains("page-home")) return;
       openAsk();
-    }, 5000);
+    }, 7000);
   }
 
   document.addEventListener("DOMContentLoaded", function () {

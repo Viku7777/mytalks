@@ -1191,6 +1191,10 @@ body.page-home:has(.cookie-banner.is-visible).has-home-book-dock .wa-float {
 }
 
 .topic-ask__topics button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
   width: 100%;
   min-height: 2.75rem;
   padding: 0.55rem 0.7rem;
@@ -1202,6 +1206,11 @@ body.page-home:has(.cookie-banner.is-visible).has-home-book-dock .wa-float {
   font-size: 0.92rem;
   font-weight: 650;
   cursor: pointer;
+}
+
+.topic-ask__topics button span {
+  font-size: 1.05rem;
+  line-height: 1;
 }
 
 .topic-ask__topics button:hover,
@@ -1321,7 +1330,10 @@ body.topic-ask-open {
 }
 
 .topic-hook__kicker {
-  margin: 0 0 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 2.6rem 0.55rem 0;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -1329,13 +1341,36 @@ body.topic-ask-open {
   color: var(--home-teal-deep);
 }
 
-.topic-hook__line {
-  margin: 0 2.4rem 1.2rem 0;
+.topic-hook__icon {
+  flex: 0 0 auto;
+  font-size: 1.2rem;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1;
+}
+
+.topic-hook__icon[hidden] {
+  display: none;
+}
+
+.topic-hook__punch {
+  margin: 0 0 0.55rem;
   font-family: var(--font-display);
   font-size: 1.22rem;
-  font-weight: 750;
+  font-weight: 800;
   letter-spacing: -0.035em;
   line-height: 1.28;
+}
+
+.topic-hook__line {
+  margin: 0 0 1.15rem;
+  max-width: 23rem;
+  font-family: var(--font-body);
+  font-size: 1.02rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
+  color: rgba(40, 38, 42, 0.78);
 }
 
 .topic-hook__go {

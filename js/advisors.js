@@ -619,35 +619,51 @@
   var TOPIC_HOOKS = {
     "Relationship Guidance": {
       kicker: "relationship",
-      line: "Tension mat lo. Honestly bata denge — teri galti hai ya partner ki. 100% neutral.",
+      icon: "❤️",
+      punch: "Pyaar mein problem hai ya problem hi pyaar hai?",
+      line: "Teri galti, uski galti ya dono ka combined project? Bina side liye sunenge. Haan, sach thoda kadwa ho sakta hai.",
     },
     "Breakup Support": {
       kicker: "breakup",
-      line: "Chat still open? Block pe haath? Yahan 'move on' nahi. Tera version. 100% no gyaan.",
+      icon: "💔",
+      punch: "Move on bolna easy hai, bhai. Karke dikhao pehle.",
+      line: "Instagram pe unfollow kar diya, dil se kaise karein? Jo yaad aa raha hai, bol de. Yahan move on ka lecture nahi milega.",
     },
     "Family Problems": {
       kicker: "family",
-      line: "Family WhatsApp vs tu. Hum mummy-papa ki side nahi lenge. Dump kar. Judge zero.",
+      icon: "🏠",
+      punch: "Ghar wale samajhte nahi, aur tu samjha-samjha ke thak gaya?",
+      line: "Mummy ki side nahi, papa ki side nahi. Yahan koi family court nahi lagega. Jo dil mein daba rakha hai, bol de.",
     },
     "Marriage Discussions": {
       kicker: "marriage",
-      line: "Rishta, in-laws, 'adjust kar lo'. Yahan adjust ka lecture nahi. Tu bol. Hum sunenge.",
+      icon: "💍",
+      punch: "Shaadi hui hai ya lifetime adjustment package mila hai?",
+      line: "Har baat pe adjust karna zaroori nahi. Partner ho, in-laws ho ya expectations ka circus — bina filter bol.",
     },
     "Career Stress": {
       kicker: "career",
-      line: "Manager, targets, Sunday anxiety. Yeh hustle reel nahi hai. Bol. 100% sunna, 0 grindset.",
+      icon: "💻",
+      punch: "Salary aa rahi hai, par sukoon notice period pe hai?",
+      line: "Monday blues se lekar Sunday ke Slack tak, sab bol. Yahan hustle culture ka pravachan nahi milega.",
     },
     Loneliness: {
       kicker: "loneliness",
-      line: "Koi nahi hai text karne ko? Ab hai. Pity nahi. 'Go outside' nahi. Sirf koi jo sunega.",
+      icon: "🫠",
+      punch: "Online sab hain, par baat karne wala koi nahi?",
+      line: "Story pe views hazaar, par haal poochhne wala ek bhi nahi? Koi judge nahi karega. Aaj jo mann mein hai, sab bol de.",
     },
     "Dating Advice": {
       kicker: "dating",
-      line: "Situationship, mixed signals, almost. Hum 'leave them' nahi chelenge. Tera scene, teri pace.",
+      icon: "💌",
+      punch: "Committed nahi, single bhi nahi. Bhai, chal kya raha hai?",
+      line: "Situationship, mixed signals ya talking stage ka never-ending season? Label ki tension chhod. Pehle poori story suna.",
     },
     "General Conversation": {
       kicker: "just talk",
-      line: "Topic nahi chahiye. Mood dump kar. Overthink later. Abhi sirf bol. 100% no agenda.",
+      icon: "🗣️",
+      punch: "Kuch hua nahi, bas dimaag mein 47 tabs khule hain?",
+      line: "Na topic chahiye, na reason. Bakwaas karni hai, rant karna hai ya bas mann halka? Bol, hum sun rahe hain.",
     },
   };
 
@@ -660,9 +676,16 @@
     var hook = TOPIC_HOOKS[specialty];
     if (!hook) return;
 
+    var icon = root.querySelector("[data-hook-icon]");
     var kicker = root.querySelector("[data-hook-kicker]");
+    var punch = root.querySelector("[data-hook-punch]");
     var line = root.querySelector("[data-hook-line]");
+    if (icon) {
+      icon.textContent = hook.icon || "";
+      icon.hidden = !hook.icon;
+    }
     if (kicker) kicker.textContent = hook.kicker;
+    if (punch) punch.textContent = hook.punch;
     if (line) line.textContent = hook.line;
 
     function closeHook() {

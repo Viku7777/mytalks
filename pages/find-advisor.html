@@ -46,7 +46,7 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
   <link rel="stylesheet" href="../css/base.css?v=20261226u" />
   <link rel="stylesheet" href="../css/layout.css?v=202612279" />
   <link rel="stylesheet" href="../css/components.css?v=20261226u" />
-  <link rel="stylesheet" href="../css/pages.css?v=202612292" />
+  <link rel="stylesheet" href="../css/pages.css?v=202612298" />
   <link rel="stylesheet" href="../css/dark.css?v=20261226u" media="print" onload="this.onload=null;this.media='all'" />
   <link rel="stylesheet" href="../css/mobile.css?v=202612266" />
   <link rel="stylesheet" href="../css/animations.css?v=202612277" media="print" onload="this.onload=null;this.media='all'" />
@@ -282,8 +282,12 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
     <button type="button" class="topic-hook__backdrop" data-hook-close tabindex="-1" aria-label="Close"></button>
     <div class="topic-hook__sheet" role="dialog" aria-modal="true" aria-labelledby="topic-hook-title">
       <button type="button" class="topic-hook__close" data-hook-close aria-label="Close">&times;</button>
-      <p class="topic-hook__kicker" data-hook-kicker></p>
-      <p class="topic-hook__line" id="topic-hook-title" data-hook-line></p>
+      <p class="topic-hook__kicker">
+        <span class="topic-hook__icon" data-hook-icon aria-hidden="true"></span>
+        <span data-hook-kicker></span>
+      </p>
+      <p class="topic-hook__punch" id="topic-hook-title" data-hook-punch></p>
+      <p class="topic-hook__line" data-hook-line></p>
       <button type="button" class="btn btn--primary topic-hook__go" data-hook-close>Theek hai, dikhao</button>
     </div>
   </div>
@@ -291,6 +295,6 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
   <script src="../js/includes.js?v=202612283" defer></script>
   <script src="../js/data-loader.js?v=202612283" defer></script>
   <script src="../js/main.js" defer></script>
-  <script src="../js/advisors.js?v=202612293" defer></script>
+  <script src="../js/advisors.js?v=202612298" defer></script>
 </body>
 </html>

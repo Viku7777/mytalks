@@ -156,7 +156,7 @@
     font-size: 1.02rem;
     line-height: 1.45;
     margin-bottom: 0.45rem;
-    max-width: 28ch;
+    max-width: 36ch;
   }
 
   .page-home .home-hero__note {
@@ -292,8 +292,8 @@
   }
 
   .page-home .home-chip {
-    font-size: 0.74rem;
-    max-width: 10.5rem;
+    font-size: 0.72rem;
+    max-width: 11.75rem;
     padding: 0.42rem 0.65rem;
   }
 

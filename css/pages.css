@@ -773,8 +773,8 @@ body.page-home:has(.cookie-banner.is-visible).has-home-book-dock .wa-float {
   background: #fff;
   border: 1.5px solid var(--home-ink);
   color: var(--home-ink);
-  text-transform: lowercase;
-  letter-spacing: 0.02em;
+  text-transform: none;
+  letter-spacing: 0.01em;
 }
 
 .page-home .home-hero--solid h1 {
@@ -805,7 +805,7 @@ body.page-home:has(.cookie-banner.is-visible).has-home-book-dock .wa-float {
   font-family: var(--font-display);
   font-size: 1.12rem;
   font-weight: 550;
-  max-width: 22ch;
+  max-width: 38ch;
   line-height: 1.35;
   letter-spacing: -0.02em;
   margin-bottom: 1.15rem;
@@ -909,7 +909,7 @@ body.page-home:has(.cookie-banner.is-visible).has-home-book-dock .wa-float {
   position: absolute;
   z-index: 2;
   margin: 0;
-  max-width: 12.5rem;
+  max-width: 13.75rem;
   padding: 0.55rem 0.8rem;
   font-family: var(--font-display);
   font-size: 0.82rem;
@@ -946,8 +946,9 @@ body.page-home:has(.cookie-banner.is-visible).has-home-book-dock .wa-float {
   font-family: var(--font-display);
   font-size: 0.68rem;
   font-weight: 750;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .page-home .home-badge--private {

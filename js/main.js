@@ -369,24 +369,7 @@
     var root = document.querySelector("[data-topic-ask]");
     if (!root || !document.body.classList.contains("page-home")) return;
 
-    var KEY = "mytalks-topic-ask-picked";
     var lastFocus = null;
-
-    function stored(key) {
-      try {
-        return sessionStorage.getItem(key) || "";
-      } catch (err) {
-        return "";
-      }
-    }
-
-    function store(key, value) {
-      try {
-        sessionStorage.setItem(key, value);
-      } catch (err) {
-        /* private mode */
-      }
-    }
 
     function goAdvisors(topic) {
       window.location.href =
@@ -403,7 +386,6 @@
     }
 
     function openAsk() {
-      if (stored(KEY)) return;
       if (root.classList.contains("is-open")) return;
       lastFocus = document.activeElement;
       root.removeAttribute("hidden");
@@ -420,7 +402,6 @@
         root.querySelectorAll("[data-topic]").forEach(function (el) {
           el.classList.toggle("is-picked", el === btn);
         });
-        store(KEY, "1");
         goAdvisors(topic);
       });
     });
@@ -433,7 +414,10 @@
       if (event.key === "Escape" && root.classList.contains("is-open")) closeAsk();
     });
 
-    window.setTimeout(openAsk, 5000);
+    window.setTimeout(function () {
+      if (!document.body.classList.contains("page-home")) return;
+      openAsk();
+    }, 3000);
   }
 
   document.addEventListener("DOMContentLoaded", function () {

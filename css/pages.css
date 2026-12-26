@@ -1168,17 +1168,11 @@ body.page-home:has(.cookie-banner.is-visible).has-home-book-dock .wa-float {
 }
 
 .topic-ask__card h2 {
-  margin: 0 0 0.45rem;
+  margin: 0 0 1.1rem;
   font-family: var(--font-display);
   font-size: 1.45rem;
   line-height: 1.2;
   letter-spacing: -0.03em;
-}
-
-.topic-ask__sub {
-  margin: 0 0 1.1rem;
-  color: rgba(40, 38, 42, 0.72);
-  font-size: 0.95rem;
 }
 
 .topic-ask__topics {

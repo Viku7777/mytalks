@@ -45,6 +45,10 @@
     var groups = [
       { selector: ".section__header", variant: "" },
       { selector: ".trust-bar__list li", variant: "" },
+      { selector: ".home-modes__list li", variant: "" },
+      { selector: ".home-stage__copy", variant: "" },
+      { selector: ".home-stage__panel", variant: "reveal--scale" },
+      { selector: ".topic-bento li", variant: "" },
       { selector: ".steps__item", variant: "" },
       { selector: ".home-split__intro", variant: "" },
       { selector: ".topic-list li", variant: "" },
@@ -202,12 +206,173 @@
     });
   }
 
+  function initHomeStage() {
+    var root = document.querySelector("[data-home-stage]");
+    var hero = document.querySelector("[data-home-hero]");
+    if (!root && !hero) return;
+
+    var modes = ["chat", "voice", "video"];
+    var labels = {
+      chat: "Book a chat session",
+      voice: "Book a voice session",
+      video: "Book a video session",
+    };
+    var titles = {
+      chat: "Chat support",
+      voice: "Voice support",
+      video: "Video support",
+    };
+    var texts = {
+      chat: "Type it out when a call feels like too much. Private, one to one.",
+      voice: "Talk it through without being on camera. Same privacy. Same care.",
+      video: "A face-to-face hour when you want to be seen, not just heard.",
+    };
+    var stageTitle = root ? root.querySelector("[data-stage-title]") : null;
+    var stageText = root ? root.querySelector("[data-stage-text]") : null;
+    var index = 0;
+    var timer = null;
+    var resumeTimer = null;
+    var paused = false;
+    var tabs = root ? root.querySelectorAll("[data-stage]") : [];
+    var scenes = root ? root.querySelectorAll("[data-scene]") : [];
+    var book = root ? root.querySelector("[data-stage-book]") : null;
+    var floats = hero ? hero.querySelectorAll("[data-float]") : [];
+    var ways = hero ? hero.querySelectorAll("[data-way]") : [];
+
+    function setMode(mode) {
+      var next = modes.indexOf(mode);
+      index = next < 0 ? 0 : next;
+      mode = modes[index];
+
+      tabs.forEach(function (tab) {
+        var on = tab.getAttribute("data-stage") === mode;
+        tab.setAttribute("aria-selected", on ? "true" : "false");
+      });
+
+      scenes.forEach(function (scene) {
+        var on = scene.getAttribute("data-scene") === mode;
+        scene.classList.toggle("is-active", on);
+        if (on) scene.removeAttribute("hidden");
+        else scene.setAttribute("hidden", "");
+      });
+
+      floats.forEach(function (el) {
+        el.classList.toggle("is-active", el.getAttribute("data-float") === mode);
+      });
+
+      ways.forEach(function (el) {
+        el.classList.toggle("is-active", el.getAttribute("data-way") === mode);
+      });
+
+      if (book) {
+        book.setAttribute("href", "/pages/book-session?mode=" + mode);
+        book.textContent = labels[mode] || "Book a Session";
+      }
+      if (stageTitle) stageTitle.textContent = titles[mode] || "";
+      if (stageText) stageText.textContent = texts[mode] || "";
+    }
+
+    function stop() {
+      if (timer) window.clearInterval(timer);
+      timer = null;
+    }
+
+    function start() {
+      if (!motionEnabled || paused) return;
+      stop();
+      timer = window.setInterval(function () {
+        setMode(modes[(index + 1) % modes.length]);
+      }, 5000);
+    }
+
+    function pauseFromUser() {
+      paused = true;
+      stop();
+      if (resumeTimer) window.clearTimeout(resumeTimer);
+      resumeTimer = window.setTimeout(function () {
+        paused = false;
+        start();
+      }, 8000);
+    }
+
+    setMode("chat");
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        setMode(tab.getAttribute("data-stage"));
+        pauseFromUser();
+      });
+    });
+
+    ways.forEach(function (el) {
+      el.addEventListener("mouseenter", function () {
+        setMode(el.getAttribute("data-way"));
+        pauseFromUser();
+      });
+      el.addEventListener("focus", function () {
+        setMode(el.getAttribute("data-way"));
+        pauseFromUser();
+      });
+    });
+
+    if (root) {
+      root.addEventListener("mouseenter", stop);
+      root.addEventListener("mouseleave", function () {
+        if (!paused) start();
+      });
+    }
+
+    start();
+  }
+
+  function initHomeBookDock() {
+    var dock = document.querySelector("[data-home-book-dock]");
+    if (!dock) return;
+    var cta = document.querySelector(".cta-band");
+    var ctaVisible = false;
+    var ticking = false;
+
+    function update() {
+      var show = window.scrollY > 88 && !ctaVisible;
+      dock.classList.toggle("is-visible", show);
+      dock.setAttribute("aria-hidden", show ? "false" : "true");
+      if (show) dock.removeAttribute("tabindex");
+      else dock.setAttribute("tabindex", "-1");
+      document.body.classList.toggle("has-home-book-dock", show);
+      ticking = false;
+    }
+
+    if (cta && "IntersectionObserver" in window) {
+      var io = new IntersectionObserver(
+        function (entries) {
+          ctaVisible = !!(entries[0] && entries[0].isIntersecting);
+          update();
+        },
+        { threshold: 0.25 }
+      );
+      io.observe(cta);
+    }
+
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(update);
+      },
+      { passive: true }
+    );
+    update();
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initReveal();
     initHeroParallax();
     initAccordion();
     initNewsletter();
     initYear();
+    initHomeBookDock();
+    initHomeStage();
   });
 
   document.addEventListener("mytalks:layout-ready", function () {

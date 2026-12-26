@@ -3,10 +3,11 @@
 
   function getPreferred() {
     const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored === "light" || stored === "dark") return stored;
-    return window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
+    if (stored === "dark") {
+      localStorage.setItem(STORAGE_KEY, "light");
+      return "light";
+    }
+    return "light";
   }
 
   function applyTheme(theme) {

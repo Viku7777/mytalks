@@ -24,13 +24,13 @@
 }
 
 .btn--primary {
-  background: var(--color-primary);
-  color: #fff;
+  background: var(--color-accent);
+  color: #28262a;
 }
 
 .btn--primary:hover {
-  background: var(--color-secondary);
-  color: #fff;
+  background: #e69510;
+  color: #28262a;
 }
 
 .btn--secondary {
@@ -56,12 +56,12 @@
 
 .btn--accent {
   background: var(--color-accent);
-  color: #fff;
+  color: #28262a;
 }
 
 .btn--accent:hover {
-  background: #9a3412;
-  color: #fff;
+  background: #e69510;
+  color: #28262a;
 }
 
 .btn--light {

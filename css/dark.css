@@ -1,90 +1,52 @@
-/* Dark-mode polish beyond CSS variables */
+/* Cream / gold theme — keep dark toggle on yellow-white, never navy */
 [data-theme="dark"] .site-header {
-  background: color-mix(in srgb, var(--color-bg) 85%, transparent);
+  background: #fff;
 }
 
-[data-theme="dark"] .home-hero {
-  background: #111827;
-  color: #f9fafb;
+[data-theme="dark"] .page-home .home-hero--solid {
+  background: var(--home-gold, #f5a623);
+  color: #28262a;
 }
 
-[data-theme="dark"] .home-hero__overlay {
-  background:
-    linear-gradient(
-      105deg,
-      rgba(17, 24, 39, 0.88) 0%,
-      rgba(17, 24, 39, 0.72) 28%,
-      rgba(17, 24, 39, 0.28) 52%,
-      rgba(17, 24, 39, 0.06) 72%,
-      transparent 86%
-    ),
-    linear-gradient(
-      180deg,
-      rgba(17, 24, 39, 0.18) 0%,
-      transparent 40%,
-      rgba(17, 24, 39, 0.45) 100%
-    );
+[data-theme="dark"] .page-home .home-hero--solid h1,
+[data-theme="dark"] .page-home .home-hero--solid .home-hero__sub,
+[data-theme="dark"] .page-home .home-hero--solid .home-hero__note {
+  color: #28262a;
 }
 
-@media (max-width: 767px) {
-  [data-theme="dark"] .home-hero__overlay {
-    background:
-      linear-gradient(
-        180deg,
-        rgba(15, 23, 42, 0.18) 0%,
-        transparent 24%,
-        rgba(15, 23, 42, 0.48) 54%,
-        rgba(15, 23, 42, 0.94) 84%,
-        #0b1220 100%
-      );
-  }
+[data-theme="dark"] .home-about,
+[data-theme="dark"] .home-marquee {
+  background: var(--color-bg);
 }
 
-[data-theme="dark"] .home-hero__brand {
-  color: #f9fafb;
+[data-theme="dark"] .home-about h2 {
+  color: var(--color-text);
 }
 
-[data-theme="dark"] .home-hero__brand span {
-  color: #a5b4fc;
+[data-theme="dark"] .page-home .home-stage__shell {
+  background: var(--color-bg-light);
 }
 
-[data-theme="dark"] .home-hero h1 {
-  color: #f9fafb;
+[data-theme="dark"] .page-home .home-stage__panel,
+[data-theme="dark"] .page-home .home-why article,
+[data-theme="dark"] .page-home .topic-bento li {
+  background: var(--color-surface);
+  border-color: var(--color-border);
 }
 
-[data-theme="dark"] .home-hero__kicker {
-  background: rgba(15, 23, 42, 0.55);
-  border-color: rgba(249, 250, 251, 0.22);
-  color: #e5e7eb;
+[data-theme="dark"] .home-trustband {
+  background: var(--home-gold, #f5a623);
+  color: #28262a;
 }
 
-@media (min-width: 900px) {
-  [data-theme="dark"] .home-hero__kicker {
-    background: rgba(165, 180, 252, 0.14);
-    border-color: rgba(165, 180, 252, 0.32);
-    color: #e0e7ff;
-  }
-}
-
-[data-theme="dark"] .home-hero__sub,
-[data-theme="dark"] .home-hero__note {
-  color: #d1d5db;
-}
-
-[data-theme="dark"] .home-hero .btn--ghost {
-  border-color: rgba(249, 250, 251, 0.4);
-  color: #f9fafb;
-}
-
-[data-theme="dark"] .home-hero .btn--ghost:hover {
-  border-color: #c7d2fe;
-  color: #c7d2fe;
-  background: rgba(15, 23, 42, 0.35);
+[data-theme="dark"] .page-home .home-stage__tabs button[aria-selected="true"] {
+  background: #f5a623;
+  color: #28262a;
 }
 
 [data-theme="dark"] .btn--light {
-  background: var(--color-surface-elevated);
-  color: var(--color-text);
+  background: #fff;
+  color: #28262a;
 }
 
 [data-theme="dark"] .btn--ghost {
@@ -92,30 +54,29 @@
 }
 
 [data-theme="dark"] .cta-band {
-  background: linear-gradient(135deg, #4338ca, #5b6cff);
+  background: #f5a623;
+  color: #28262a;
 }
 
 [data-theme="dark"] .newsletter input {
-  background: #111827;
+  background: #fff;
+  color: var(--color-text);
 }
 
 [data-theme="dark"] img[loading="lazy"] {
-  background: #1f2937;
+  background: var(--color-bg-light);
 }
 
 [data-theme="dark"] .why-card,
 [data-theme="dark"] .step-card,
 [data-theme="dark"] .service-tile,
-[data-theme="dark"] .reason-grid article {
+[data-theme="dark"] .reason-grid article,
+[data-theme="dark"] .trust-bar__list li,
+[data-theme="dark"] .steps__item {
   background: var(--color-surface);
   border-color: var(--color-border);
 }
 
 [data-theme="dark"] .trust-bar {
   background: var(--color-bg);
-}
-
-[data-theme="dark"] .trust-bar__list li,
-[data-theme="dark"] .steps__item {
-  background: var(--color-surface);
 }

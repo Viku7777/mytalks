@@ -8,8 +8,7 @@
   top: 0;
   z-index: var(--z-header);
   height: var(--header-height);
-  background: color-mix(in srgb, var(--color-bg) 88%, transparent);
-  backdrop-filter: blur(12px);
+  background: #fff;
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -41,7 +40,7 @@
 }
 
 [data-theme="dark"] .logo span {
-  color: #c7d2fe;
+  color: var(--color-primary);
 }
 
 .logo:hover {
@@ -67,11 +66,11 @@
 }
 
 .logo--on-dark .logo__img--for-light {
-  display: none !important;
+  display: block !important;
 }
 
 .logo--on-dark .logo__img--for-dark {
-  display: block !important;
+  display: none !important;
 }
 
 .nav {
@@ -185,8 +184,8 @@ html[data-auth-state="guest"] [data-auth-user] {
 }
 
 [data-theme="dark"] .nav-toggle {
-  color: #f8fafc;
-  border-color: rgba(248, 250, 252, 0.32);
+  color: var(--color-text);
+  border-color: var(--color-border);
 }
 
 .nav-toggle:hover {
@@ -264,14 +263,15 @@ html[data-auth-state="guest"] [data-auth-user] {
 }
 
 .site-footer {
-  background: #111827;
-  color: #f3f4f6;
+  background: #fff;
+  color: var(--color-text);
   padding: var(--space-16) 0 var(--space-8);
   margin-top: auto;
+  border-top: 4px solid var(--color-accent);
 }
 
 .site-footer a {
-  color: #d1d5db;
+  color: var(--color-text-secondary);
   font-size: 0.9375rem;
   min-height: 2.5rem;
   display: inline-flex;
@@ -279,7 +279,7 @@ html[data-auth-state="guest"] [data-auth-user] {
 }
 
 .site-footer a:hover {
-  color: #fff;
+  color: var(--color-primary);
 }
 
 .site-footer__grid {
@@ -323,7 +323,7 @@ html[data-auth-state="guest"] [data-auth-user] {
 }
 
 .site-footer__brand p {
-  color: #f3f4f6;
+  color: var(--color-text-secondary);
   max-width: 18rem;
   margin: 0;
 }
@@ -333,12 +333,12 @@ html[data-auth-state="guest"] [data-auth-user] {
 }
 
 .site-footer__follow a {
-  color: #c7d2fe;
+  color: var(--color-primary);
   font-weight: 600;
 }
 
 .site-footer h2 {
-  color: #fff;
+  color: var(--color-text);
   font-size: 1.25rem;
   font-family: var(--font-display);
   font-weight: 700;
@@ -355,15 +355,15 @@ html[data-auth-state="guest"] [data-auth-user] {
   margin-top: var(--space-10);
   padding: var(--space-4) var(--space-5);
   border-radius: var(--radius-lg);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid #374151;
-  color: #f3f4f6;
+  background: var(--color-bg-light);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
   font-size: 0.875rem;
   line-height: 1.5;
 }
 
 .site-footer__crisis a {
-  color: #c7d2fe;
+  color: var(--color-primary);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -371,20 +371,20 @@ html[data-auth-state="guest"] [data-auth-user] {
 .site-footer__bottom {
   margin-top: var(--space-6);
   padding-top: var(--space-6);
-  border-top: 1px solid #374151;
+  border-top: 1px solid var(--color-border);
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-4);
   justify-content: space-between;
   align-items: center;
-  background: #111827;
-  color: #f9fafb;
+  background: #fff;
+  color: var(--color-text-secondary);
   font-size: 0.875rem;
 }
 
 .site-footer__bottom p,
 .site-footer__bottom span {
-  color: #f9fafb;
+  color: var(--color-text-secondary);
 }
 
 .site-footer__social {
@@ -399,7 +399,7 @@ html[data-auth-state="guest"] [data-auth-user] {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  border: 1px solid #374151;
+  border: 1px solid var(--color-border);
 }
 
 .newsletter {
@@ -416,9 +416,9 @@ html[data-auth-state="guest"] [data-auth-user] {
   min-height: var(--tap-min);
   padding: var(--space-3);
   border-radius: var(--radius-md);
-  border: 1px solid #374151;
-  background: #1f2937;
-  color: #fff;
+  border: 1px solid var(--color-border);
+  background: #fff;
+  color: var(--color-text);
 }
 
 .newsletter .btn {
@@ -510,13 +510,13 @@ html[data-auth-state="guest"] [data-auth-user] {
 }
 
 [data-theme="dark"] .cookie-banner {
-  background: #1f2937;
-  border-color: #374151;
-  color: #f3f4f6;
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text);
 }
 
 [data-theme="dark"] .cookie-banner a {
-  color: #c7d2fe;
+  color: var(--color-primary);
 }
 
 @media (max-width: 639px) {

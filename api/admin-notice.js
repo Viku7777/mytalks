@@ -103,21 +103,8 @@ function visitCount(value) {
   return count;
 }
 
-async function sendNewIp(ip, path, page, hits) {
-  if (!isPublicIp(ip)) return false;
-  var claimed = await claimOnce(noticeId("ip", ip), "ip", ip);
-  if (!claimed) return false;
-  var details = resolveVisitDetails(path, page);
-  await sendAdminNotice(visitNoticeSubject("New IP on MyTalk", details, path), [
-    "A new address opened the site.",
-    "IP: " + ip,
-    "Visits: " + visitCount(hits),
-    page ? "Page: " + page : "",
-    path ? "Path: " + path : "",
-  ].concat(utmLines(path), visitDetailLines(details), [
-    "Time: " + new Date().toISOString(),
-  ]));
-  return true;
+async function sendNewIp() {
+  return false;
 }
 
 function eventLead(event, target) {

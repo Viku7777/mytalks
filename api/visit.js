@@ -5,7 +5,7 @@
  * The address comes from the request, never from the JSON body.
  */
 const crypto = require("crypto");
-const { sendNewIp, sendVisitEvent } = require("./admin-notice");
+const { sendVisitEvent } = require("./admin-notice");
 
 const PROJECT_ID = "location-461df";
 const API_KEY = "AIzaSyBj8PA7Eq04bV3TTL2bC4XmX4a6Ob6F8YQ";
@@ -349,11 +349,6 @@ module.exports = async function handler(req, res) {
       console.error("visitor store failed:", storeErr);
     }
     var hits = (saved && saved.hits) || 1;
-    if (saved && saved.created && event === "page_open") {
-      sendNewIp(ip, path, page, hits).catch(function (err) {
-        console.error("new IP email failed:", err);
-      });
-    }
     sendVisitEvent(ip, {
       event: event,
       path: path,

@@ -307,7 +307,7 @@
           base +
           (p.id === "corporate"
             ? "/pages/contact"
-            : "/pages/book-session?duration=" + encodeURIComponent(p.id)) +
+            : "/pages/find-advisor") +
           '">' +
           (p.id === "corporate" ? "Contact sales" : "Get started") +
           "</a></article>"

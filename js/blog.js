@@ -363,6 +363,9 @@
       .slice(0, 3);
 
     root.innerHTML =
+      '<p class="profile-back"><a href="' +
+      base +
+      '/pages/blog">← all blogs</a></p>' +
       '<img class="blog-detail__hero" src="' +
       esc(post.image) +
       '" alt="' +
@@ -391,11 +394,11 @@
       encodeURIComponent(post.title) +
       '"><i class="fa-brands fa-x-twitter"></i> Share</a>' +
       "</div>" +
-      '<h2 class="mt-8">Related posts</h2><div class="grid-3 mt-6">' +
+      '<h2 class="mt-8">More like this</h2><div class="grid-3 mt-6" data-blog-grid>' +
       related
         .map(function (p) {
           return (
-            '<a class="card" href="' +
+            '<a class="card blog-card" href="' +
             base +
             "/pages/blog-details?slug=" +
             esc(p.slug) +
@@ -409,11 +412,12 @@
         .join("") +
       "</div>" +
       '<div class="blog-book card">' +
-      "<h2>Book a session</h2>" +
-      '<p class="mt-4 mb-4">Choose a listener and book a time when you want to talk this through.</p>' +
+      '<p class="home-kicker">say it out loud</p>' +
+      "<h2>Need a listener?</h2>" +
+      '<p class="mt-4 mb-4">Vibe match hui toh book. Overthink mat.</p>' +
       '<a class="btn btn--primary" href="' +
       base +
-      '/pages/find-advisor">Book a session</a></div>';
+      '/pages/find-advisor">Pick a listener</a></div>';
 
     root.querySelector("[data-share=copy]").addEventListener("click", function () {
       navigator.clipboard.writeText(window.location.href).then(function () {

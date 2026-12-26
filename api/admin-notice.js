@@ -8,6 +8,8 @@ const {
   resolveVisitDetails,
   visitDetailLines,
   visitNoticeSubject,
+  utmLines,
+  hasUtm,
 } = require("../lib/visit-page-details");
 
 const PROJECT_ID = "location-461df";
@@ -105,13 +107,13 @@ async function sendNewIp(ip, path, page, hits) {
   var claimed = await claimOnce(noticeId("ip", ip), "ip", ip);
   if (!claimed) return false;
   var details = resolveVisitDetails(path, page);
-  await sendAdminNotice(visitNoticeSubject("New IP on MyTalk", details), [
+  await sendAdminNotice(visitNoticeSubject("New IP on MyTalk", details, path), [
     "A new address opened the site.",
     "IP: " + ip,
     "Visits: " + visitCount(hits),
     page ? "Page: " + page : "",
     path ? "Path: " + path : "",
-  ].concat(visitDetailLines(details), [
+  ].concat(utmLines(path), visitDetailLines(details), [
     "Time: " + new Date().toISOString(),
   ]));
   return true;
@@ -120,16 +122,23 @@ async function sendNewIp(ip, path, page, hits) {
 async function sendPageOpened(ip, path, page) {
   if (!isPublicIp(ip)) return false;
   var details = resolveVisitDetails(path, page);
-  if (!details) return false;
-  var prefix = details.kind === "advisor" ? "Advisor opened" : "Blog opened";
-  await sendAdminNotice(visitNoticeSubject(prefix, details), [
-    details.kind === "advisor"
+  if (!details && !hasUtm(path)) return false;
+  var prefix = details
+    ? details.kind === "advisor"
+      ? "Advisor opened"
+      : "Blog opened"
+    : "Visit from UTM";
+  var lead = details
+    ? details.kind === "advisor"
       ? "Someone opened an advisor profile."
-      : "Someone opened a blog article.",
+      : "Someone opened a blog article."
+    : "Someone opened the site with a UTM link.";
+  await sendAdminNotice(visitNoticeSubject(prefix, details, path), [
+    lead,
     "IP: " + ip,
     page ? "Page: " + page : "",
     path ? "Path: " + path : "",
-  ].concat(visitDetailLines(details), [
+  ].concat(utmLines(path), visitDetailLines(details), [
     "Time: " + new Date().toISOString(),
   ]));
   return true;

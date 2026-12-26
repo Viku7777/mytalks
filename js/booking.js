@@ -1493,7 +1493,7 @@
       var label =
         quote && quote.ok && !quote.empty && quote.off > 0
           ? "Pay only ₹" + quote.payable
-          : "Confirm & Pay";
+          : "Pay now";
       submitBtn.textContent = label;
     }
 
@@ -1528,10 +1528,10 @@
     }
 
     var STEP_COPY = [
-      "Choose an advisor",
-      "Pick length, date and time",
-      "Add contact details",
-      "Review and pay",
+      "Pick your listener",
+      "Length, date, time",
+      "How we reach you",
+      "Check it. Pay.",
     ];
     var bookingStep = 1;
 

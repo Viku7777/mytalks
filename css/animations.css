@@ -41,6 +41,23 @@
     will-change: transform;
   }
 
+  .page-home .home-hero--solid .home-hero__media--svg img {
+    animation: homeTalkBreathe 8s ease-in-out infinite;
+    transform-origin: center center;
+  }
+
+  .page-home .home-hero__book {
+    animation-delay: 0.38s;
+  }
+
+  .page-home .home-hero__channels {
+    animation-delay: 0.46s;
+  }
+
+  .page-home .home-hero__tags {
+    animation-delay: 0.54s;
+  }
+
   .home-hero__content > * {
     opacity: 0;
     transform: translateY(1.25rem);
@@ -203,12 +220,20 @@
       border-color 0.3s ease, box-shadow 0.35s ease, background 0.3s ease;
   }
 
-  .advisor-card:hover,
   .testimonial:hover,
   .pricing-card:hover,
   .reason-grid article:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow-md);
+  }
+
+  .advisor-card:hover {
+    transform: none;
+  }
+
+  .page-home .home-listeners .advisor-card:hover,
+  .page-advisors .advisor-card:hover {
+    box-shadow: 4px 4px 0 var(--home-ink);
   }
 
   .topic-list li {

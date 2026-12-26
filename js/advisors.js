@@ -46,20 +46,19 @@
       esc(a.photo) +
       '" alt="Portrait of ' +
       esc(a.name) +
-      '" width="72" height="72" loading="lazy" />' +
+      '" width="72" height="72" loading="' +
+      (index < 2 ? "eager" : "lazy") +
+      '" decoding="async" />' +
       "<div>" +
       "<h3>" +
       esc(a.name) +
       "</h3>" +
       '<p class="advisor-card__meta">' +
-      "Rank " +
-      rank +
-      " · " +
       esc((a.languages || []).join(", ")) +
       " · " +
       esc(a.experience) +
-      " yrs experience</p>" +
-      '<div class="rating"><i class="fa-solid fa-star" aria-hidden="true"></i> ' +
+      " yrs</p>" +
+      '<div class="rating"><span class="advisor-card__star" aria-hidden="true">★</span> ' +
       esc(a.rating) +
       " <span>(" +
       esc(a.reviewsCount) +
@@ -68,7 +67,7 @@
       '<div class="advisor-card__tags">' +
       tags +
       "</div>" +
-      '<div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:auto">' +
+      '<div class="advisor-card__foot">' +
       '<div class="price">₹' +
       esc((durationPrices(a)[0] || {}).price || a.price) +
       " <small>/ 30 min</small></div>" +
@@ -99,6 +98,23 @@
     const specialty = document.querySelector("[data-filter-specialty]");
     const rating = document.querySelector("[data-filter-rating]");
     const statusEl = document.querySelector("[data-advisors-status]");
+    const openBtn = document.querySelector("[data-filter-open]");
+    const countEl = document.querySelector("[data-filter-count]");
+    const params = new URLSearchParams(window.location.search);
+    const wantedSpecialty = (params.get("specialty") || "").trim();
+
+    if (wantedSpecialty && specialty) {
+      var options = [];
+      for (var i = 0; i < specialty.options.length; i += 1) {
+        options.push(specialty.options[i].value);
+      }
+      if (options.indexOf(wantedSpecialty) !== -1) {
+        specialty.value = wantedSpecialty;
+      } else if (search && !search.value) {
+        search.value = wantedSpecialty;
+      }
+    }
+
 
     function render() {
       let list = window.MyTalksData.sortAdvisors
@@ -140,14 +156,84 @@
         statusEl.removeAttribute("aria-busy");
         statusEl.textContent =
           list.length +
-          (list.length === 1 ? " advisor available" : " advisors available");
+          (list.length === 1 ? " listener on" : " listeners on");
       }
       grid.innerHTML = list.length
         ? list.map(function (a, index) {
             return advisorCard(a, base, index);
           }).join("")
-        : '<p class="empty-state">No advisors match your filters.</p>';
+        : '<p class="empty-state">Nobody matches that mix. Loosen a filter.</p>';
+      syncFilterCount();
     }
+
+    function activeFilterCount() {
+      var n = 0;
+      if (gender && gender.value) n += 1;
+      if (language && language.value) n += 1;
+      if (specialty && specialty.value) n += 1;
+      if (rating && rating.value) n += 1;
+      return n;
+    }
+
+    function syncFilterCount() {
+      var n = activeFilterCount();
+      if (countEl) {
+        countEl.hidden = n < 1;
+        countEl.textContent = String(n);
+      }
+      if (openBtn) {
+        if (n) openBtn.setAttribute("data-active", "true");
+        else openBtn.removeAttribute("data-active");
+      }
+    }
+
+    function openFilterSheet() {
+      var liveSheet = document.querySelector("[data-filter-sheet]");
+      var liveBtn = document.querySelector("[data-filter-open]");
+      if (!liveSheet) return;
+      liveSheet.hidden = false;
+      document.body.classList.add("filter-sheet-open");
+      if (liveBtn) liveBtn.setAttribute("aria-expanded", "true");
+      var panel = liveSheet.querySelector(".filter-sheet__panel");
+      if (panel) {
+        panel.setAttribute("tabindex", "-1");
+        panel.focus();
+      }
+    }
+
+    function closeFilterSheet() {
+      var liveSheet = document.querySelector("[data-filter-sheet]");
+      var liveBtn = document.querySelector("[data-filter-open]");
+      if (!liveSheet) return;
+      liveSheet.hidden = true;
+      document.body.classList.remove("filter-sheet-open");
+      if (liveBtn) {
+        liveBtn.setAttribute("aria-expanded", "false");
+        liveBtn.focus();
+      }
+    }
+
+    document.addEventListener("click", function (event) {
+      if (event.target.closest("[data-filter-open]")) {
+        event.preventDefault();
+        openFilterSheet();
+        return;
+      }
+      if (event.target.closest("[data-filter-apply]") || event.target.closest("[data-filter-close]")) {
+        closeFilterSheet();
+        return;
+      }
+      if (event.target.closest("[data-filter-clear]")) {
+        [gender, language, specialty, rating].forEach(function (el) {
+          if (el) el.value = "";
+        });
+        render();
+      }
+    });
+    document.addEventListener("keydown", function (event) {
+      var liveSheet = document.querySelector("[data-filter-sheet]");
+      if (event.key === "Escape" && liveSheet && !liveSheet.hidden) closeFilterSheet();
+    });
 
     [search, gender, language, specialty, rating].forEach(function (el) {
       if (!el) return;
@@ -382,7 +468,7 @@
           ? "Finished for today"
           : "Not scheduled today") + (hours ? " · " + hours : "");
     return (
-      '<h2 class="mt-8">Availability</h2><div class="calendar-placeholder mt-4">' +
+      '<h2 class="mt-8">When they’re on</h2><div class="calendar-placeholder mt-4">' +
       '<p class="week-status">' +
       esc(status) +
       "</p>" +
@@ -400,58 +486,64 @@
       .join("");
     var specs = (a.specialties || [])
       .map(function (s) {
-        return "<li>" + esc(s) + "</li>";
+        return '<span class="tag">' + esc(s) + "</span>";
       })
       .join("");
     return (
+      '<p class="profile-back"><a href="' +
+      base +
+      '/pages/find-advisor">← all listeners</a></p>' +
       '<div class="profile-layout">' +
       '<div class="profile-header">' +
+      '<div class="profile-header__photo">' +
+      '<span class="advisor-card__rank">#' +
+      shownRank(a, 0) +
+      "</span>" +
       '<img src="' +
       esc(a.photo) +
       '" alt="Portrait of ' +
       esc(a.name) +
       '" width="128" height="128" />' +
+      "</div>" +
       "<div>" +
+      '<p class="home-kicker">your listener</p>' +
       "<h1>" +
       esc(a.name) +
       "</h1>" +
-      '<p class="advisor-rank">Rank ' +
-      shownRank(a, 0) +
-      "</p>" +
-      '<p class="mt-4">' +
+      '<p class="profile-header__meta">' +
       esc((a.languages || []).join(", ")) +
       " · " +
       esc(a.experience) +
-      " years experience</p>" +
-      '<div class="rating mt-4"><i class="fa-solid fa-star"></i> ' +
+      " yrs</p>" +
+      '<div class="rating"><span class="advisor-card__star" aria-hidden="true">★</span> ' +
       esc(a.rating) +
       " <span>(" +
       esc(a.reviewsCount) +
-      " reviews)</span></div>" +
+      ")</span></div>" +
+      '<div class="advisor-card__tags">' +
+      specs +
+      "</div>" +
       "</div></div>" +
       '<aside class="card profile-sidebar">' +
-      '<p class="profile-price__label">Starting at</p>' +
+      '<p class="profile-price__label">from</p>' +
       '<p class="profile-price"><span class="profile-price__amount">₹' +
       esc((a.durationPrices && (a.durationPrices["30"] || a.durationPrices[30])) || a.price30 || a.price) +
-      '</span><span class="profile-price__unit">30 minute session</span></p>' +
+      '</span><span class="profile-price__unit">30 min · no lectures</span></p>' +
       '<a class="btn btn--primary btn--block profile-price__book" href="' +
       base +
       "/pages/book-session?advisor=" +
       esc(a.id) +
-      '">Book Session</a>' +
+      '">Book this listener</a>' +
       '<ul class="profile-price__notes">' +
-      '<li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Verified advisor</li>' +
-      '<li><i class="fa-solid fa-lock" aria-hidden="true"></i> Confidential sessions</li>' +
+      "<li>Verified listener</li>" +
+      "<li>Private 1:1</li>" +
       "</ul></aside>" +
-      '<div class="profile-body"><h2>Biography</h2><p class="mt-4">' +
+      '<div class="profile-body"><h2>The vibe</h2><p class="mt-4">' +
       esc(a.bio) +
       "</p>" +
-      '<h2 class="mt-8">Education</h2><p class="mt-4">' +
+      '<h2 class="mt-8">Background</h2><p class="mt-4">' +
       esc(a.education) +
       "</p>" +
-      '<h2 class="mt-8">Specialties</h2><ul class="values-list mt-4">' +
-      specs +
-      "</ul>" +
       '<h2 class="mt-8">Skills</h2><div class="advisor-card__tags mt-4">' +
       skills +
       "</div>" +
@@ -524,11 +616,86 @@
       .join("");
   }
 
+  var TOPIC_HOOKS = {
+    "Relationship Guidance": {
+      kicker: "relationship",
+      line: "Tension mat lo. Honestly bata denge — teri galti hai ya partner ki. 100% neutral.",
+    },
+    "Breakup Support": {
+      kicker: "breakup",
+      line: "Chat still open? Block pe haath? Yahan 'move on' nahi. Tera version. 100% no gyaan.",
+    },
+    "Family Problems": {
+      kicker: "family",
+      line: "Family WhatsApp vs tu. Hum mummy-papa ki side nahi lenge. Dump kar. Judge zero.",
+    },
+    "Marriage Discussions": {
+      kicker: "marriage",
+      line: "Rishta, in-laws, 'adjust kar lo'. Yahan adjust ka lecture nahi. Tu bol. Hum sunenge.",
+    },
+    "Career Stress": {
+      kicker: "career",
+      line: "Manager, targets, Sunday anxiety. Yeh hustle reel nahi hai. Bol. 100% sunna, 0 grindset.",
+    },
+    Loneliness: {
+      kicker: "loneliness",
+      line: "Koi nahi hai text karne ko? Ab hai. Pity nahi. 'Go outside' nahi. Sirf koi jo sunega.",
+    },
+    "Dating Advice": {
+      kicker: "dating",
+      line: "Situationship, mixed signals, almost. Hum 'leave them' nahi chelenge. Tera scene, teri pace.",
+    },
+    "General Conversation": {
+      kicker: "just talk",
+      line: "Topic nahi chahiye. Mood dump kar. Overthink later. Abhi sirf bol. 100% no agenda.",
+    },
+  };
+
+  function initTopicHook() {
+    var root = document.querySelector("[data-topic-hook]");
+    if (!root) return;
+    var params = new URLSearchParams(window.location.search);
+    if (params.get("from") !== "checkin") return;
+    var specialty = (params.get("specialty") || "").trim();
+    var hook = TOPIC_HOOKS[specialty];
+    if (!hook) return;
+
+    var kicker = root.querySelector("[data-hook-kicker]");
+    var line = root.querySelector("[data-hook-line]");
+    if (kicker) kicker.textContent = hook.kicker;
+    if (line) line.textContent = hook.line;
+
+    function closeHook() {
+      root.hidden = true;
+      root.classList.remove("is-open");
+      document.body.classList.remove("topic-hook-open");
+      params.delete("from");
+      var next = params.toString();
+      var path = window.location.pathname + (next ? "?" + next : "");
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState({}, "", path);
+      }
+    }
+
+    root.addEventListener("click", function (event) {
+      if (event.target.closest("[data-hook-close]")) closeHook();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && root.classList.contains("is-open")) closeHook();
+    });
+
+    root.removeAttribute("hidden");
+    root.hidden = false;
+    root.classList.add("is-open");
+    document.body.classList.add("topic-hook-open");
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     if (!window.MyTalksData) return;
     initList();
     initProfile();
     initHomePreview();
     initTestimonials();
+    initTopicHook();
   });
 })();

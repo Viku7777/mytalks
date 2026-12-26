@@ -6,7 +6,7 @@
  */
 const crypto = require("crypto");
 const { sendNewIp, sendPageOpened } = require("./admin-notice");
-const { resolveVisitDetails } = require("../lib/visit-page-details");
+const { resolveVisitDetails, hasUtm } = require("../lib/visit-page-details");
 
 const PROJECT_ID = "location-461df";
 const API_KEY = "AIzaSyBj8PA7Eq04bV3TTL2bC4XmX4a6Ob6F8YQ";
@@ -303,13 +303,14 @@ module.exports = async function handler(req, res) {
   try {
     var saved = false;
     var details = resolveVisitDetails(path, page);
+    var tracked = !!(details || hasUtm(path));
     if (token) {
       var uid = await verifyUid(token);
       if (!uid) {
         res.statusCode = 401;
         return res.json({ ok: false, error: "Sign-in could not be checked." });
       }
-      if (details) {
+      if (tracked) {
         sendPageOpened(ip, path, page).catch(function (err) {
           console.error("page opened email failed:", err);
         });
@@ -321,7 +322,7 @@ module.exports = async function handler(req, res) {
       sendNewIp(ip, path, page, 1).catch(function (err) {
         console.error("new IP email failed:", err);
       });
-    } else if (saved && details) {
+    } else if (saved && tracked) {
       sendPageOpened(ip, path, page).catch(function (err) {
         console.error("page opened email failed:", err);
       });

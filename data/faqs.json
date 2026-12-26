@@ -1,27 +1,45 @@
 [
   {
+    "id": "13",
+    "category": "About",
+    "question": "What is MyTalk?",
+    "answer": "MyTalk is a non-clinical listening service. It is a place for friendly conversations online when you want someone to talk to. You book a listener for a set time. The conversation can be chat, voice, or video."
+  },
+  {
+    "id": "14",
+    "category": "About",
+    "question": "Who is MyTalk for?",
+    "answer": "Anyone who wants to talk about everyday life. That includes relationships, family, stress, loneliness, or a decision you are turning over. You do not need a diagnosis, and MyTalk is not for a medical or safety emergency."
+  },
+  {
+    "id": "2",
+    "category": "Booking",
+    "question": "How do I book a session?",
+    "answer": "Choose a listener on Find an Advisor, or open Book a Session. Pick a length and a time, then pay to confirm. Sessions start from ₹499 for 30 minutes. Sign-in is requested when you pay. You can apply a coupon if you have one."
+  },
+  {
+    "id": "15",
+    "category": "About",
+    "question": "What makes MyTalk different?",
+    "answer": "The session is one conversation with one listener, at a time you choose, about ordinary life. MyTalk does not diagnose, treat, or replace a doctor, a counsellor, or emergency help."
+  },
+  {
     "id": "1",
     "category": "Privacy",
     "question": "Are my conversations confidential?",
     "answer": "Yes. Sessions are private between you and your advisor. We do not share conversation content publicly. Review our Privacy Policy for details on data handling."
   },
   {
-    "id": "2",
-    "category": "Booking",
-    "question": "How do I book a session?",
-    "answer": "Choose an advisor, select a date and time, apply a coupon if you have one, and complete payment to receive confirmation."
+    "id": "4",
+    "category": "Sessions",
+    "question": "Is MyTalk therapy or medical care?",
+    "answer": "No. MyTalk provides emotional support, guidance, and peer conversations only. Advisors do not diagnose illnesses or prescribe treatments."
   },
   {
     "id": "3",
     "category": "Payments",
     "question": "What payment methods do you accept?",
     "answer": "We support UPI, cards, net banking, and popular wallets. All payments are processed through secure payment gateways."
-  },
-  {
-    "id": "4",
-    "category": "Sessions",
-    "question": "Is MyTalk therapy or medical care?",
-    "answer": "No. MyTalk provides emotional support, guidance, and peer conversations only. Advisors do not diagnose illnesses or prescribe treatments."
   },
   {
     "id": "5",

@@ -9,6 +9,8 @@
     const faqs = await window.MyTalksData.getFaqs();
     const search = document.querySelector("[data-faq-search]");
     const cats = document.querySelector("[data-faq-categories]");
+    const openBtn = document.querySelector("[data-filter-open]");
+    const countEl = document.querySelector("[data-filter-count]");
     let activeCat = "";
 
     const categories = Array.from(
@@ -19,13 +21,18 @@
       )
     );
 
-    if (cats) {
+    function paintCats() {
+      if (!cats) return;
       cats.innerHTML =
-        '<button type="button" class="btn btn--sm btn--secondary" data-cat="">All</button>' +
+        '<button type="button" class="faq-cat' +
+        (!activeCat ? " is-active" : "") +
+        '" data-cat="">All</button>' +
         categories
           .map(function (c) {
             return (
-              '<button type="button" class="btn btn--sm btn--ghost" data-cat="' +
+              '<button type="button" class="faq-cat' +
+              (c === activeCat ? " is-active" : "") +
+              '" data-cat="' +
               esc(c) +
               '">' +
               esc(c) +
@@ -33,19 +40,46 @@
             );
           })
           .join("");
-      cats.addEventListener("click", function (e) {
-        const btn = e.target.closest("[data-cat]");
-        if (!btn) return;
-        activeCat = btn.getAttribute("data-cat");
-        cats.querySelectorAll("button").forEach(function (b) {
-          b.className =
-            "btn btn--sm " +
-            (b.getAttribute("data-cat") === activeCat
-              ? "btn--secondary"
-              : "btn--ghost");
-        });
-        render();
-      });
+    }
+
+    function syncFilterBtn() {
+      if (!openBtn) return;
+      if (activeCat) {
+        openBtn.setAttribute("data-active", "true");
+        if (countEl) {
+          countEl.hidden = false;
+          countEl.textContent = "1";
+        }
+      } else {
+        openBtn.removeAttribute("data-active");
+        if (countEl) countEl.hidden = true;
+      }
+    }
+
+    function openFilterSheet() {
+      var liveSheet = document.querySelector("[data-filter-sheet]");
+      var liveBtn = document.querySelector("[data-filter-open]");
+      if (!liveSheet) return;
+      liveSheet.hidden = false;
+      document.body.classList.add("filter-sheet-open");
+      if (liveBtn) liveBtn.setAttribute("aria-expanded", "true");
+      var panel = liveSheet.querySelector(".filter-sheet__panel");
+      if (panel) {
+        panel.setAttribute("tabindex", "-1");
+        panel.focus();
+      }
+    }
+
+    function closeFilterSheet() {
+      var liveSheet = document.querySelector("[data-filter-sheet]");
+      var liveBtn = document.querySelector("[data-filter-open]");
+      if (!liveSheet) return;
+      liveSheet.hidden = true;
+      document.body.classList.remove("filter-sheet-open");
+      if (liveBtn) {
+        liveBtn.setAttribute("aria-expanded", "false");
+        liveBtn.focus();
+      }
     }
 
     function render() {
@@ -55,25 +89,27 @@
         const text = (f.question + " " + f.answer).toLowerCase();
         return catOk && (!q || text.includes(q));
       });
-      listEl.innerHTML = items
-        .map(function (f, i) {
-          return (
-            '<div class="accordion-item' +
-            (i === 0 ? " is-open" : "") +
-            '">' +
-            '<button class="accordion-trigger" type="button" aria-expanded="' +
-            (i === 0 ? "true" : "false") +
-            '">' +
-            esc(f.question) +
-            ' <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>' +
-            '<div class="accordion-panel"><p>' +
-            esc(f.answer) +
-            "</p><p class=\"hint mt-4\">Category: " +
-            esc(f.category) +
-            "</p></div></div>"
-          );
-        })
-        .join("");
+      listEl.innerHTML = items.length
+        ? items
+            .map(function (f, i) {
+              return (
+                '<div class="accordion-item' +
+                (i === 0 ? " is-open" : "") +
+                '">' +
+                '<button class="accordion-trigger" type="button" aria-expanded="' +
+                (i === 0 ? "true" : "false") +
+                '">' +
+                esc(f.question) +
+                ' <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>' +
+                '<div class="accordion-panel"><p>' +
+                esc(f.answer) +
+                '</p><p class="mt-4"><span class="tag">' +
+                esc(f.category) +
+                "</span></p></div></div>"
+              );
+            })
+            .join("")
+        : '<p class="empty-state">Nothing in this lane.</p>';
 
       listEl.querySelectorAll(".accordion-trigger").forEach(function (btn) {
         btn.addEventListener("click", function () {
@@ -96,7 +132,31 @@
           }
         });
       });
+      paintCats();
+      syncFilterBtn();
     }
+
+    document.addEventListener("click", function (event) {
+      if (event.target.closest("[data-filter-open]")) {
+        event.preventDefault();
+        openFilterSheet();
+        return;
+      }
+      if (event.target.closest("[data-filter-close]")) {
+        closeFilterSheet();
+        return;
+      }
+      const catBtn = event.target.closest("[data-faq-categories] [data-cat]");
+      if (catBtn) {
+        activeCat = catBtn.getAttribute("data-cat") || "";
+        render();
+        closeFilterSheet();
+      }
+    });
+    document.addEventListener("keydown", function (event) {
+      var liveSheet = document.querySelector("[data-filter-sheet]");
+      if (event.key === "Escape" && liveSheet && !liveSheet.hidden) closeFilterSheet();
+    });
 
     if (search) search.addEventListener("input", render);
     render();

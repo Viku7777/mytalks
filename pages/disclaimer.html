@@ -40,20 +40,21 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
   <meta name="twitter:image" content="https://mytalk.in/assets/images/hero.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,144,600&family=Outfit:wght@500;600;700;800&family=Source+Sans+3:wght@400;600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="stylesheet" href="../css/fontawesome.min.css" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="../css/variables.css?v=20261226l" />
-  <link rel="stylesheet" href="../css/base.css?v=20261226l" />
-  <link rel="stylesheet" href="../css/layout.css?v=20261226l" />
-  <link rel="stylesheet" href="../css/components.css?v=20261226l" />
-  <link rel="stylesheet" href="../css/pages.css?v=20261226l" />
-  <link rel="stylesheet" href="../css/dark.css?v=20261226l" />
-  <link rel="stylesheet" href="../css/mobile.css?v=20261226l" />
-  <link rel="stylesheet" href="../css/animations.css?v=20261226l" />
+  <link rel="stylesheet" href="../css/variables.css?v=20261226u" />
+  <link rel="stylesheet" href="../css/base.css?v=20261226u" />
+  <link rel="stylesheet" href="../css/layout.css?v=202612279" />
+  <link rel="stylesheet" href="../css/components.css?v=20261226u" />
+  <link rel="stylesheet" href="../css/pages.css?v=202612289" />
+  <link rel="stylesheet" href="../css/dark.css?v=20261226u" media="print" onload="this.onload=null;this.media='all'" />
+  <link rel="stylesheet" href="../css/mobile.css?v=202612266" />
+  <link rel="stylesheet" href="../css/animations.css?v=202612277" media="print" onload="this.onload=null;this.media='all'" />
   
-  <script src="../js/theme.js?v=20261226l"></script>
+  <style>html,body{background:#fff8e8}</style>
+  <script src="../js/theme.js?v=202612283"></script>
 </head>
-<body>
+<body class="page-advisors">
   <a class="skip-link" href="#main">Skip to content</a>
   <div id="header-root"><!-- crawler-header:start -->
 <div class="site-chrome">
@@ -77,7 +78,7 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
           </a>
         </div>
         <a class="btn btn--ghost btn--sm" data-link="admin" data-auth-admin hidden aria-hidden="true" href="/pages/admin">Admin</a>
-        <a class="btn btn--primary btn--sm" data-link="book" href="/pages/book-session" aria-label="Book a Session"><span class="header-book-full">Book a Session</span><span class="header-book-short">Book</span></a>
+        <a class="btn btn--primary btn--sm" data-link="book" href="/pages/find-advisor" aria-label="Book a Session"><span class="header-book-full">Book a Session</span><span class="header-book-short">Book</span></a>
         <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false">
           <svg class="nav-toggle__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 6.5h16v2.25H4V6.5zm0 4.625h16v2.25H4v-2.25zm0 4.625h16V18H4v-2.25z"/></svg>
         </button>
@@ -88,7 +89,6 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
       <a data-link="how" href="/pages/how-it-works">How it works</a>
       <a data-link="advisors" href="/pages/find-advisor">Advisors</a>
       <a data-link="services" href="/pages/services">Services</a>
-      <a data-link="pricing" href="/pages/pricing">Pricing</a>
       <a data-link="about" href="/pages/about">About</a>
       <a data-link="blog" href="/pages/blog">Blog</a>
       <a data-link="faq" href="/pages/faq">FAQ</a>
@@ -97,15 +97,16 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
       <a data-link="dashboard" data-auth-user hidden aria-hidden="true" href="/pages/dashboard">My account</a>
       <button type="button" class="mobile-nav__logout" data-logout data-auth-user hidden aria-hidden="true">Log out</button>
       <a data-link="admin" data-auth-admin hidden aria-hidden="true" href="/pages/admin">Admin</a>
-      <a class="btn btn--primary" data-link="book" href="/pages/book-session">Book a Session</a>
+      <a class="btn btn--primary" data-link="book" href="/pages/find-advisor">Book a Session</a>
     </nav>
 </div>
 <!-- crawler-header:end --></div>
   <main id="main" class="page-main">
     <section class="page-hero">
       <div class="container">
-        <h1>Disclaimer</h1>
-        <p>Important limits of the MyTalk platform.</p>
+        <p class="home-kicker">the fine print</p>
+        <h1>The <em>limits</em></h1>
+        <p>What MyTalk is, and what it is not.</p>
       </div>
     </section>
     <section class="section">
@@ -190,8 +191,8 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
 </footer>
 <!-- crawler-footer:end --></div>
   <div id="cookie-root"></div>
-  <script src="../js/includes.js" defer></script>
-  <script src="../js/data-loader.js" defer></script>
+  <script src="../js/includes.js?v=202612283" defer></script>
+  <script src="../js/data-loader.js?v=202612283" defer></script>
   <script src="../js/main.js" defer></script>
   
 </body>

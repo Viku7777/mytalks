@@ -40,20 +40,21 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
   <meta name="twitter:image" content="https://mytalk.in/assets/images/hero.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,144,600&family=Outfit:wght@500;600;700;800&family=Source+Sans+3:wght@400;600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="stylesheet" href="../css/fontawesome.min.css" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="../css/variables.css?v=20261226l" />
   <link rel="stylesheet" href="../css/base.css?v=20261226l" />
-  <link rel="stylesheet" href="../css/layout.css?v=20261226l" />
+  <link rel="stylesheet" href="../css/layout.css?v=202612279" />
   <link rel="stylesheet" href="../css/components.css?v=20261226l" />
-  <link rel="stylesheet" href="../css/pages.css?v=20261226l" />
-  <link rel="stylesheet" href="../css/dark.css?v=20261226l" />
-  <link rel="stylesheet" href="../css/mobile.css?v=20261226l" />
-  <link rel="stylesheet" href="../css/animations.css?v=20261226l" />
+  <link rel="stylesheet" href="../css/pages.css?v=202612282" />
+  <link rel="stylesheet" href="../css/dark.css?v=20261226l" media="print" onload="this.onload=null;this.media='all'" />
+  <link rel="stylesheet" href="../css/mobile.css?v=202612266" />
+  <link rel="stylesheet" href="../css/animations.css?v=202612277" media="print" onload="this.onload=null;this.media='all'" />
   
-  <script src="../js/theme.js?v=20261226l"></script>
+  <style>html,body{background:#fff8e8}</style>
+  <script src="../js/theme.js?v=202612283"></script>
 </head>
-<body>
+<body class="page-advisors">
   <a class="skip-link" href="#main">Skip to content</a>
   <div id="header-root"><!-- crawler-header:start -->
 <div class="site-chrome">
@@ -77,7 +78,7 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
           </a>
         </div>
         <a class="btn btn--ghost btn--sm" data-link="admin" data-auth-admin hidden aria-hidden="true" href="/pages/admin">Admin</a>
-        <a class="btn btn--primary btn--sm" data-link="book" href="/pages/book-session" aria-label="Book a Session"><span class="header-book-full">Book a Session</span><span class="header-book-short">Book</span></a>
+        <a class="btn btn--primary btn--sm" data-link="book" href="/pages/find-advisor" aria-label="Book a Session"><span class="header-book-full">Book a Session</span><span class="header-book-short">Book</span></a>
         <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false">
           <svg class="nav-toggle__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 6.5h16v2.25H4V6.5zm0 4.625h16v2.25H4v-2.25zm0 4.625h16V18H4v-2.25z"/></svg>
         </button>
@@ -88,7 +89,6 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
       <a data-link="how" href="/pages/how-it-works">How it works</a>
       <a data-link="advisors" href="/pages/find-advisor">Advisors</a>
       <a data-link="services" href="/pages/services">Services</a>
-      <a data-link="pricing" href="/pages/pricing">Pricing</a>
       <a data-link="about" href="/pages/about">About</a>
       <a data-link="blog" href="/pages/blog">Blog</a>
       <a data-link="faq" href="/pages/faq">FAQ</a>
@@ -97,23 +97,25 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
       <a data-link="dashboard" data-auth-user hidden aria-hidden="true" href="/pages/dashboard">My account</a>
       <button type="button" class="mobile-nav__logout" data-logout data-auth-user hidden aria-hidden="true">Log out</button>
       <a data-link="admin" data-auth-admin hidden aria-hidden="true" href="/pages/admin">Admin</a>
-      <a class="btn btn--primary" data-link="book" href="/pages/book-session">Book a Session</a>
+      <a class="btn btn--primary" data-link="book" href="/pages/find-advisor">Book a Session</a>
     </nav>
 </div>
 <!-- crawler-header:end --></div>
   <main id="main" class="page-main">
     <section class="page-hero">
       <div class="container">
-        <h1>Book a Session</h1>
-        <p>Four short steps. Pick a listener, a time, your contact, then pay.</p>
+        <p class="home-kicker">no lectures</p>
+        <h1>Lock it <em>in</em></h1>
+        <p>Listener. Time. Pay. That’s it.</p>
       </div>
     </section>
 
     <section class="section section--tight booking-section" aria-busy="true" data-booking-section>
       <div class="container container--narrow">
+        <p class="profile-back"><a href="../pages/find-advisor">← all listeners</a></p>
         <div class="booking-loading" data-booking-loading hidden role="status" aria-live="polite">
-          <p class="booking-loading__title">Preparing your booking</p>
-          <p class="booking-loading__text">Loading advisors…</p>
+          <p class="booking-loading__title">Setting your slot</p>
+          <p class="booking-loading__text">Loading listeners…</p>
         </div>
 
         <div data-booking-ui>
@@ -125,7 +127,7 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
                     <span class="booking-progress__num">1</span>
                     <svg class="booking-progress__check" viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M6 12.4l4.1 4.2L18.2 8"/></svg>
                   </span>
-                  <span class="booking-progress__label">Advisor</span>
+                  <span class="booking-progress__label">Listener</span>
                 </button>
               </li>
               <li>
@@ -143,7 +145,7 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
                     <span class="booking-progress__num">3</span>
                     <svg class="booking-progress__check" viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M6 12.4l4.1 4.2L18.2 8"/></svg>
                   </span>
-                  <span class="booking-progress__label">Contact</span>
+                  <span class="booking-progress__label">You</span>
                 </button>
               </li>
               <li>
@@ -152,17 +154,17 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
                     <span class="booking-progress__num">4</span>
                     <svg class="booking-progress__check" viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M6 12.4l4.1 4.2L18.2 8"/></svg>
                   </span>
-                  <span class="booking-progress__label">Review</span>
+                  <span class="booking-progress__label">Pay</span>
                 </button>
               </li>
             </ol>
-            <p class="booking-progress__status" data-step-status>Step 1 of 4 — Choose an advisor</p>
+            <p class="booking-progress__status" data-step-status>Step 1 of 4 — Pick your listener</p>
 
             <div class="booking-pane" data-booking-pane="1">
             <fieldset class="booking-group">
-              <legend class="booking-group__title">Advisor</legend>
+              <legend class="booking-group__title">Your listener</legend>
               <div class="form-group">
-                <label for="advisor">Select your advisor</label>
+                <label for="advisor">Who’s sitting with you</label>
                 <select
                   class="form-select"
                   id="advisor"
@@ -224,7 +226,7 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
             </fieldset>
 
             <fieldset class="booking-group">
-              <legend class="booking-group__title">Session length</legend>
+              <legend class="booking-group__title">How long</legend>
               <div class="duration-options" data-duration-options role="radiogroup" aria-label="Session length">
                 <!-- crawler-durations:start -->
 <label class="duration-option"><input type="radio" name="duration" value="30" checked /> <span class="duration-option__mins">30 min</span> <span class="duration-option__price">₹499</span></label>
@@ -237,8 +239,8 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
             </fieldset>
 
             <fieldset class="booking-group">
-              <legend class="booking-group__title">Date &amp; time</legend>
-              <p class="hint">Pick an open day, then tap the time you want the session to start.</p>
+              <legend class="booking-group__title">When</legend>
+              <p class="hint">Open day first. Then tap a start time.</p>
               <div class="form-group">
                 <label id="date-label">Date</label>
                 <div class="date-picker" data-date-picker>
@@ -273,8 +275,8 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
 
             <div class="booking-pane" data-booking-pane="3" hidden>
             <fieldset class="booking-group">
-              <legend class="booking-group__title">Contact</legend>
-              <p class="hint">We need an email or a phone number to confirm your session.</p>
+              <legend class="booking-group__title">How we reach you</legend>
+              <p class="hint">Email or a 10-digit number. Either works.</p>
               <div class="form-row">
                 <div class="form-group">
                   <label for="booking-email">Email</label>
@@ -291,7 +293,7 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
 
             <div class="booking-pane" data-booking-pane="4" hidden>
             <fieldset class="booking-group">
-              <legend class="booking-group__title">Review</legend>
+              <legend class="booking-group__title">Check it</legend>
               <div class="booking-summary" data-booking-summary hidden></div>
               <div class="form-group">
                 <label for="coupon">Coupon code <span class="label-optional">(optional)</span></label>
@@ -313,8 +315,8 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
 
             <div class="booking-nav">
               <button type="button" class="btn btn--ghost" data-booking-back hidden>Back</button>
-              <button type="button" class="btn btn--primary" data-booking-next>Continue</button>
-              <button class="btn btn--primary" type="submit" hidden>Confirm &amp; Pay</button>
+              <button type="button" class="btn btn--primary" data-booking-next>Next</button>
+              <button class="btn btn--primary" type="submit" hidden>Pay now</button>
             </div>
           </form>
         </div>
@@ -398,11 +400,11 @@ oaiq("init",{pixelId:"CHxNo6UxMPrzF9HzrFxFYX",debug:true});
 </footer>
 <!-- crawler-footer:end --></div>
   <div id="cookie-root"></div>
-  <script src="../js/includes.js" defer></script>
-  <script src="../js/data-loader.js" defer></script>
+  <script src="../js/includes.js?v=202612283" defer></script>
+  <script src="../js/data-loader.js?v=202612283" defer></script>
   <script src="../js/main.js" defer></script>
   <script src="../js/mail.js" defer></script>
   <script src="../js/razorpay.js" defer></script>
-  <script src="../js/booking.js?v=20261226l" defer></script>
+  <script src="../js/booking.js?v=202612282" defer></script>
 </body>
 </html>

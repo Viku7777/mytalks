@@ -4,7 +4,7 @@
 }
 
 [data-theme="dark"] .page-home .home-hero--solid {
-  background: var(--home-gold, #f5a623);
+  background: #fff6e4;
   color: #28262a;
 }
 
@@ -14,13 +14,18 @@
   color: #28262a;
 }
 
-[data-theme="dark"] .home-about,
+[data-theme="dark"] .home-flow,
 [data-theme="dark"] .home-marquee {
   background: var(--color-bg);
 }
 
-[data-theme="dark"] .home-about h2 {
+[data-theme="dark"] .home-flow h2 {
   color: var(--color-text);
+}
+
+[data-theme="dark"] .home-flow__steps li {
+  background: var(--color-bg-light);
+  border-color: var(--color-border);
 }
 
 [data-theme="dark"] .page-home .home-stage__shell {
@@ -29,9 +34,10 @@
 
 [data-theme="dark"] .page-home .home-stage__panel,
 [data-theme="dark"] .page-home .home-why article,
-[data-theme="dark"] .page-home .topic-bento li {
+[data-theme="dark"] .page-home .home-topics__grid li,
+[data-theme="dark"] .page-home .home-why__grid li {
   background: var(--color-surface);
-  border-color: var(--color-border);
+  border-color: var(--home-ink, #28262a);
 }
 
 [data-theme="dark"] .home-trustband {

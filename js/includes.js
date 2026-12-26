@@ -80,7 +80,7 @@
         blog: pageUrl("pages/blog"),
         faq: pageUrl("pages/faq"),
         contact: pageUrl("pages/contact"),
-        book: pageUrl("pages/book-session"),
+        book: pageUrl("pages/find-advisor"),
         login: pageUrl("pages/login"),
         register: pageUrl("pages/register"),
         dashboard: pageUrl("pages/dashboard"),
@@ -784,27 +784,43 @@
     var key = pageKey(window.location.pathname);
     scheduleHelp(key);
     recordSiteVisit(key);
-    if (key === "index") {
+    var needFirebaseNow =
+      key === "login" ||
+      key === "register" ||
+      key === "dashboard" ||
+      key === "book-session" ||
+      key === "admin" ||
+      key === "admin-user" ||
+      key === "admin-advisor";
+    function bootFirebase() {
+      ensureFirebase().then(function () {
+        dispatchStoredConsent();
+        trackSignedInPage();
+        if (key !== "index") return;
+        var auth = window.MyTalksAuth;
+        var ready = auth && auth.ready ? auth.ready : Promise.resolve(auth && auth.getUser ? auth.getUser() : null);
+        Promise.resolve(ready)
+          .then(function (user) {
+            postVisitForUser("index", user);
+          })
+          .catch(function () {});
+      });
+    }
+    if (needFirebaseNow) {
+      await ensureFirebase();
+      dispatchStoredConsent();
+      trackSignedInPage();
+    } else {
       var started = false;
       var kick = function () {
         if (started) return;
         started = true;
-        ensureFirebase().then(function () {
-          dispatchStoredConsent();
-          trackSignedInPage();
-          var auth = window.MyTalksAuth;
-          var ready = auth && auth.ready ? auth.ready : Promise.resolve(auth && auth.getUser ? auth.getUser() : null);
-          Promise.resolve(ready).then(function (user) {
-            postVisitForUser("index", user);
-          }).catch(function () {});
-        });
+        bootFirebase();
       };
       window.addEventListener("pointerdown", kick, { once: true, passive: true });
       window.addEventListener("keydown", kick, { once: true });
-    } else {
-      await ensureFirebase();
-      dispatchStoredConsent();
-      trackSignedInPage();
+      if (typeof requestIdleCallback === "function") requestIdleCallback(kick, { timeout: 2500 });
+      else setTimeout(kick, 1800);
     }
   }
 

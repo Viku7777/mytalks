@@ -123,9 +123,9 @@
   }
 
   async function getAdvisors() {
-    var remote = await fetchRemoteAdvisors();
-    if (remote && remote.length) return remote.slice();
-    return localAdvisors();
+    var local = await localAdvisors();
+    fetchRemoteAdvisors();
+    return local;
   }
 
   async function getAdvisorById(id) {

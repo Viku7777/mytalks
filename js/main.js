@@ -365,6 +365,77 @@
     update();
   }
 
+  function initTopicAsk() {
+    var root = document.querySelector("[data-topic-ask]");
+    if (!root || !document.body.classList.contains("page-home")) return;
+
+    var KEY = "mytalks-topic-ask-picked";
+    var lastFocus = null;
+
+    function stored(key) {
+      try {
+        return sessionStorage.getItem(key) || "";
+      } catch (err) {
+        return "";
+      }
+    }
+
+    function store(key, value) {
+      try {
+        sessionStorage.setItem(key, value);
+      } catch (err) {
+        /* private mode */
+      }
+    }
+
+    function goAdvisors(topic) {
+      window.location.href =
+        "/pages/find-advisor?specialty=" +
+        encodeURIComponent(topic) +
+        "&from=checkin";
+    }
+
+    function closeAsk() {
+      root.hidden = true;
+      root.classList.remove("is-open");
+      document.body.classList.remove("topic-ask-open");
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    function openAsk() {
+      if (stored(KEY)) return;
+      if (root.classList.contains("is-open")) return;
+      lastFocus = document.activeElement;
+      root.removeAttribute("hidden");
+      root.hidden = false;
+      root.classList.add("is-open");
+      document.body.classList.add("topic-ask-open");
+      var first = root.querySelector("[data-topic]");
+      if (first) first.focus();
+    }
+
+    root.querySelectorAll("[data-topic]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var topic = btn.getAttribute("data-topic") || "";
+        root.querySelectorAll("[data-topic]").forEach(function (el) {
+          el.classList.toggle("is-picked", el === btn);
+        });
+        store(KEY, "1");
+        goAdvisors(topic);
+      });
+    });
+
+    root.addEventListener("click", function (event) {
+      if (event.target === root || event.target.closest("[data-ask-close]")) closeAsk();
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && root.classList.contains("is-open")) closeAsk();
+    });
+
+    window.setTimeout(openAsk, 5000);
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initReveal();
     initHeroParallax();
@@ -373,6 +444,7 @@
     initYear();
     initHomeBookDock();
     initHomeStage();
+    initTopicAsk();
   });
 
   document.addEventListener("mytalks:layout-ready", function () {

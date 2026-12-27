@@ -295,9 +295,15 @@
     if (/\/pages\/admin/.test(path)) return;
     if (el.classList && el.classList.contains("skip-link")) return;
     if (el.closest && (el.closest("[data-topic-ask]") || el.closest("[data-topic-hook]"))) return;
+    var href = el.getAttribute("href") || "";
+    if (href && href.charAt(0) !== "#" && !/^(mailto:|tel:|javascript:)/i.test(href)) {
+      try {
+        var next = new URL(href, window.location.href);
+        if (next.origin === window.location.origin) return;
+      } catch (err) {}
+    }
     var text = (el.getAttribute("aria-label") || el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80);
     if (!text) return;
-    var href = el.getAttribute("href") || "";
     var key = text + "|" + href;
     var now = Date.now();
     if (key === lastTapKey && now - lastTapAt < 500) return;

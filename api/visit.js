@@ -317,6 +317,7 @@ module.exports = async function handler(req, res) {
   var token = header.toLowerCase().indexOf("bearer ") === 0 ? header.slice(7).trim() : "";
   var event = clip(body.event, 80).replace(/[^a-z0-9_-]/gi, "") || "page_open";
   if (
+    event === "tap" ||
     event === "topic_sheet_open" ||
     event === "topic_sheet_close" ||
     event === "topic_hook_open" ||

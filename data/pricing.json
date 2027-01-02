@@ -41,6 +41,7 @@
       "features": ["Longest session", "Complex situations", "All communication modes", "Follow-up tips"]
     }
   ],
+  "listenerDiscountPercent": 0,
   "discounts": [],
   "paymentMethods": ["UPI", "Cards", "Net Banking", "Wallet"],
   "coupons": {

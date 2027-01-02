@@ -275,7 +275,13 @@
     grid.innerHTML = data.plans
       .map(function (p) {
         var price =
-          p.price === null ? "Custom" : p.price === 0 ? "Free" : "₹" + p.price;
+          p.price === null
+            ? "Custom"
+            : p.price === 0
+              ? "Free"
+              : window.MyTalksData.priceMarkup
+                ? window.MyTalksData.priceMarkup(p.price)
+                : "₹" + p.price;
         var features = (p.features || [])
           .map(function (f) {
             return (

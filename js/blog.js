@@ -216,6 +216,33 @@
         "</ul>"
       );
     }
+    if (item.table && Array.isArray(item.table.headers) && Array.isArray(item.table.rows)) {
+      var head =
+        "<thead><tr>" +
+        item.table.headers
+          .map(function (cell) {
+            return "<th>" + formatRichText(cell, base) + "</th>";
+          })
+          .join("") +
+        "</tr></thead>";
+      var body =
+        "<tbody>" +
+        item.table.rows
+          .map(function (row) {
+            return (
+              "<tr>" +
+              (row || [])
+                .map(function (cell) {
+                  return "<td>" + formatRichText(cell, base) + "</td>";
+                })
+                .join("") +
+              "</tr>"
+            );
+          })
+          .join("") +
+        "</tbody>";
+      return '<div class="blog-table-wrap"><table class="blog-table">' + head + body + "</table></div>";
+    }
     return "";
   }
 

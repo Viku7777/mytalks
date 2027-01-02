@@ -459,11 +459,20 @@
       return [30, 45, 60, 90, 120].map(function (minutes) {
         var discount = { 30: 0, 45: 0.05, 60: 0.1, 90: 0.15, 120: 0.2 }[minutes];
         var saved = stored[String(minutes)] != null ? stored[String(minutes)] : stored[minutes];
-        var price =
+        var original =
           saved != null
             ? Number(saved)
             : Math.round(base * (minutes / 30) * (1 - discount));
-        return { minutes: minutes, price: price };
+        var info =
+          window.MyTalksData && window.MyTalksData.pricedAmount
+            ? window.MyTalksData.pricedAmount(original)
+            : { original: original, price: original, percent: 0 };
+        return {
+          minutes: minutes,
+          original: info.original,
+          price: info.price,
+          discountPercent: info.percent,
+        };
       });
     }
 
@@ -479,10 +488,32 @@
             mins = match ? Number(match[1]) : 0;
           }
           if (!mins || p.price == null) return null;
-          return { minutes: mins, price: Number(p.price) };
+          var original = Number(p.price);
+          var info =
+            window.MyTalksData && window.MyTalksData.pricedAmount
+              ? window.MyTalksData.pricedAmount(original)
+              : { original: original, price: original, percent: 0 };
+          return {
+            minutes: mins,
+            original: info.original,
+            price: info.price,
+            discountPercent: info.percent,
+          };
         })
         .filter(Boolean);
-      return fromPlans.length ? fromPlans : FALLBACK_DURATIONS.slice();
+      if (fromPlans.length) return fromPlans;
+      return FALLBACK_DURATIONS.map(function (item) {
+        var info =
+          window.MyTalksData && window.MyTalksData.pricedAmount
+            ? window.MyTalksData.pricedAmount(item.price)
+            : { original: item.price, price: item.price, percent: 0 };
+        return {
+          minutes: item.minutes,
+          original: info.original,
+          price: info.price,
+          discountPercent: info.percent,
+        };
+      });
     }
 
     function requestedMode() {
@@ -623,10 +654,18 @@
               (a.skills && a.skills[0]) ||
               "";
             var fromPrice = a.price30 || a.price || 0;
+            var priced =
+              window.MyTalksData && window.MyTalksData.pricedAmount
+                ? window.MyTalksData.pricedAmount(fromPrice)
+                : { original: fromPrice, price: fromPrice, percent: 0 };
             var rank = Number(a.rank) > 0 ? Number(a.rank) : 0;
             var label = (rank ? "#" + rank + " " : "") + (a.name || "Advisor");
             if (specialty) label += " — " + specialty;
-            if (fromPrice) label += " (from ₹" + fromPrice + ")";
+            if (priced.price) {
+              label += " (from ₹" + priced.price;
+              if (priced.percent) label += ", " + priced.percent + "% off";
+              label += ")";
+            }
             return (
               '<option value="' +
               window.MyTalksData.escapeHtml(a.id) +
@@ -818,8 +857,16 @@
             '<span class="duration-option__mins">' +
             c.minutes +
             " min</span>" +
-            '<span class="duration-option__price">₹' +
-            c.price +
+            '<span class="duration-option__price">' +
+            (c.discountPercent
+              ? "₹" +
+                c.price +
+                ' <s class="price-was">₹' +
+                c.original +
+                '</s> <span class="price-off">' +
+                c.discountPercent +
+                "% off</span>"
+              : "₹" + c.price) +
             "</span></label>"
           );
         })

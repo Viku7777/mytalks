@@ -723,14 +723,14 @@
     var firestore = await waitForDb();
     if (!firestore) return null;
     var snap = await firestore.collection(COL.settings).doc("pricing").get();
-    if (!snap.exists) return null;
+    if (!snap.exists) return { listenerDiscountPercent: 0, source: "firestore" };
     var data = snap.data() || {};
-    if (!data.plans || !data.plans.length) return null;
     return {
-      plans: data.plans,
+      plans: data.plans || [],
       discounts: data.discounts || [],
       paymentMethods: data.paymentMethods || [],
       coupons: data.coupons || {},
+      listenerDiscountPercent: Number(data.listenerDiscountPercent) || 0,
       updatedAt: toMillis(data.updatedAt),
       source: "firestore",
     };
@@ -749,9 +749,26 @@
         discounts: pricing.discounts || [],
         paymentMethods: pricing.paymentMethods || [],
         coupons: pricing.coupons || { SAFE10: 10 },
+        listenerDiscountPercent: Number(pricing.listenerDiscountPercent) || 0,
         updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
       });
     return true;
+  }
+
+  async function saveListenerDiscount(percent) {
+    var firestore = await waitForDb();
+    if (!firestore) throw new Error("Firestore is not available.");
+    var off = Math.round(Number(percent) || 0);
+    if (off < 0) off = 0;
+    if (off > 90) off = 90;
+    await firestore.collection(COL.settings).doc("pricing").set(
+      {
+        listenerDiscountPercent: off,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+      },
+      { merge: true }
+    );
+    return off;
   }
 
   async function getPricing() {
@@ -1244,6 +1261,7 @@
     listTransactions: listTransactions,
     getPricing: getPricing,
     seedPricing: seedPricing,
+    saveListenerDiscount: saveListenerDiscount,
     getUserProfile: getUserProfile,
     upsertUserProfile: upsertUserProfile,
     assertUserNotBlocked: assertUserNotBlocked,

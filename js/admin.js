@@ -28,6 +28,7 @@
     txTo: "",
     rankSaving: "",
     userFilter: "all",
+    listenerDiscountPercent: 0,
   };
 
   function esc(value) {
@@ -111,6 +112,16 @@
       var sample = await window.MyTalksData.loadJson("advisors.json");
       state.advisors = await DB.seedAdvisors(sample);
     }
+    try {
+      var pricing = window.MyTalksData && window.MyTalksData.getPricing
+        ? await window.MyTalksData.getPricing()
+        : DB.getPricing
+          ? await DB.getPricing()
+          : null;
+      state.listenerDiscountPercent = Number(pricing && pricing.listenerDiscountPercent) || 0;
+    } catch (discountErr) {
+      state.listenerDiscountPercent = 0;
+    }
     saveAdminCache();
   }
 
@@ -139,6 +150,7 @@
           transactions: state.transactions,
           coupons: state.coupons,
           visitors: state.visitors,
+          listenerDiscountPercent: state.listenerDiscountPercent || 0,
           transactionsError: state.transactionsError || "",
         })
       );
@@ -170,6 +182,7 @@
       state.transactions = data.transactions || [];
       state.coupons = data.coupons || [];
       state.visitors = data.visitors || [];
+      state.listenerDiscountPercent = Number(data.listenerDiscountPercent) || 0;
       state.transactionsError = data.transactionsError || "";
       return true;
     } catch (err) {
@@ -292,6 +305,10 @@
     return booking.time || "—";
   }
 
+  function ipLookupUrl(ip) {
+    return "https://ipinfo.io/" + encodeURIComponent(String(ip || "").trim());
+  }
+
   function ipRows(entries, emptyText) {
     var rows = (Array.isArray(entries) ? entries.slice() : []).filter(function (entry) {
       return entry && entry.ip;
@@ -300,14 +317,18 @@
       return String(b.lastSeenAt || "").localeCompare(String(a.lastSeenAt || ""));
     });
     if (!rows.length) {
-      return '<tr><td colspan="5">' + esc(emptyText) + "</td></tr>";
+      return '<tr><td colspan="6">' + esc(emptyText) + "</td></tr>";
     }
     return rows
       .map(function (entry) {
+        var address = String(entry.ip || "").trim();
+        var lookup = ipLookupUrl(address);
         return (
-          '<tr><td data-label="IP">' +
-          esc(entry.ip) +
-          '</td><td data-label="First seen">' +
+          '<tr><td data-label="IP"><a href="' +
+          esc(lookup) +
+          '" target="_blank" rel="noopener noreferrer">' +
+          esc(address) +
+          '</a></td><td data-label="First seen">' +
           prettyWhen(entry.firstSeenAt) +
           '</td><td data-label="Last seen">' +
           prettyWhen(entry.lastSeenAt) +
@@ -315,7 +336,9 @@
           esc(entry.hits || 1) +
           '</td><td data-label="Last page">' +
           esc(entry.lastPage || entry.lastPath || "—") +
-          "</td></tr>"
+          '</td><td data-label=""><a class="btn btn--ghost btn--sm" href="' +
+          esc(lookup) +
+          '" target="_blank" rel="noopener noreferrer">Open</a></td></tr>'
         );
       })
       .join("");
@@ -324,7 +347,7 @@
   function renderVisitors() {
     return (
       '<p class="admin-user__hint">People who opened the site without signing in. A signed-in address stays on that user’s profile, not in this list.</p>' +
-      '<div class="table-wrap card"><table><thead><tr><th>IP</th><th>First seen</th><th>Last seen</th><th>Visits</th><th>Last page</th></tr></thead><tbody>' +
+      '<div class="table-wrap card"><table><thead><tr><th>IP</th><th>First seen</th><th>Last seen</th><th>Visits</th><th>Last page</th><th></th></tr></thead><tbody>' +
       ipRows(state.visitors, "No signed-out visits yet.") +
       "</tbody></table></div>"
     );
@@ -1253,6 +1276,45 @@
     });
   }
 
+  function discountPreviewLine(percent) {
+    var Data = window.MyTalksData;
+    var samples = [499, 549, 599];
+    return samples
+      .map(function (amount) {
+        var sale = Data && Data.applyListenerDiscount
+          ? Data.applyListenerDiscount(amount, percent)
+          : amount;
+        return "₹" + amount + " → ₹" + sale;
+      })
+      .join(" · ");
+  }
+
+  function renderDiscountCard() {
+    var percent = Number(state.listenerDiscountPercent) || 0;
+    var presets = [0, 10, 20, 25, 50];
+    var buttons = presets
+      .map(function (value) {
+        return (
+          '<button type="button" class="btn btn--ghost btn--sm" data-discount-preset="' +
+          value +
+          '">' +
+          value +
+          "%</button>"
+        );
+      })
+      .join(" ");
+    return (
+      '<div class="card mb-6"><h2>Listener discount</h2><p class="hint mt-4">Set a percent off every listener price. 50% makes ₹499 become ₹249. Leftover amounts like ₹259 or ₹279 round to ₹249.</p>' +
+      '<form class="mt-6" data-discount-form><div class="form-row"><div class="form-group"><label for="site-discount">Percent off</label><input class="form-control" id="site-discount" name="percent" type="number" min="0" max="90" step="1" value="' +
+      esc(percent) +
+      '" /></div></div><p class="hint mt-4">' +
+      buttons +
+      '</p><p class="hint mt-4" data-discount-preview>' +
+      esc(discountPreviewLine(percent)) +
+      '</p><div class="mt-6"><button class="btn btn--primary" type="submit">Save discount</button></div></form></div>'
+    );
+  }
+
   function renderAdvisors() {
     var ordered = sortedAdvisors();
     var total = ordered.length;
@@ -1330,6 +1392,7 @@
           .join("")
       : '<p class="empty-state">No advisors in Firestore yet.</p>';
     return (
+      renderDiscountCard() +
       '<p class="admin-user__hint">Tap an advisor name to open their bookings.</p>' +
       '<div class="btn-group mb-6"><button type="button" class="btn btn--primary" data-new-advisor>Add advisor</button></div>' +
       (state.editing !== null ? advisorForm(state.editing) : "") +
@@ -1496,7 +1559,7 @@
       fact("Booking page visits", user.bookingPageVisitCount) +
       "</dl></section>" +
       '<section class="profile-section"><div class="profile-section__head"><h3>IP addresses</h3><p>Every address this account has used.</p></div>' +
-      '<div class="table-wrap card"><table><thead><tr><th>IP</th><th>First seen</th><th>Last seen</th><th>Visits</th><th>Last page</th></tr></thead><tbody>' +
+      '<div class="table-wrap card"><table><thead><tr><th>IP</th><th>First seen</th><th>Last seen</th><th>Visits</th><th>Last page</th><th></th></tr></thead><tbody>' +
       ipRows(
         user.ips && user.ips.length
           ? user.ips
@@ -2292,6 +2355,17 @@
   });
 
   root.addEventListener("click", function (e) {
+    var discountPreset = e.target.closest("[data-discount-preset]");
+    if (discountPreset) {
+      var field = root.querySelector("[data-discount-form] [name=percent]");
+      var preview = root.querySelector("[data-discount-preview]");
+      var next = discountPreset.getAttribute("data-discount-preset");
+      if (field) {
+        field.value = next;
+        if (preview) preview.textContent = discountPreviewLine(next);
+      }
+      return;
+    }
     var preset = e.target.closest("[data-hours-preset]");
     if (preset) {
       var parts = preset.getAttribute("data-hours-preset").split(",");
@@ -2835,6 +2909,11 @@
   });
 
   root.addEventListener("input", function (e) {
+    if (e.target && e.target.closest("[data-discount-form]") && e.target.name === "percent") {
+      var discountPreview = root.querySelector("[data-discount-preview]");
+      if (discountPreview) discountPreview.textContent = discountPreviewLine(e.target.value);
+      return;
+    }
     if (!e.target || e.target.name !== "price30") return;
     var preview = e.target.closest("form");
     preview = preview && preview.querySelector("[data-rate-preview]");
@@ -2886,6 +2965,28 @@
           submitBtn.textContent = "Send email";
         }
         toast((err && err.message) || "Could not send the email.", "error");
+      }
+      return;
+    }
+    var discountForm = e.target.closest("[data-discount-form]");
+    if (discountForm) {
+      e.preventDefault();
+      var percentField = discountForm.querySelector("[name=percent]");
+      var percent = percentField ? percentField.value : 0;
+      try {
+        if (!window.MyTalksDB || !window.MyTalksDB.saveListenerDiscount) {
+          throw new Error("Could not save discount.");
+        }
+        var saved = await window.MyTalksDB.saveListenerDiscount(percent);
+        state.listenerDiscountPercent = saved;
+        if (window.MyTalksData && window.MyTalksData.setSiteDiscountPercent) {
+          window.MyTalksData.setSiteDiscountPercent(saved);
+        }
+        saveAdminCache();
+        render();
+        toast(saved ? saved + "% off listener prices." : "Listener discount cleared.");
+      } catch (err) {
+        toast((err && err.message) || "Could not save discount.", "error");
       }
       return;
     }

@@ -15,11 +15,20 @@
     ];
     return tiers.map(function (tier) {
       var saved = stored[String(tier.minutes)] != null ? stored[String(tier.minutes)] : stored[tier.minutes];
-      var price =
+      var original =
         saved != null
           ? Number(saved)
           : Math.round(base * (tier.minutes / 30) * (1 - tier.discount));
-      return { minutes: tier.minutes, price: price };
+      var info =
+        window.MyTalksData && window.MyTalksData.pricedAmount
+          ? window.MyTalksData.pricedAmount(original)
+          : { original: original, price: original, percent: 0 };
+      return {
+        minutes: tier.minutes,
+        original: info.original,
+        price: info.price,
+        discountPercent: info.percent,
+      };
     });
   }
 
@@ -68,9 +77,14 @@
       tags +
       "</div>" +
       '<div class="advisor-card__foot">' +
-      '<div class="price">₹' +
-      esc((durationPrices(a)[0] || {}).price || a.price) +
-      " <small>/ 30 min</small></div>" +
+      '<div class="advisor-card__price">' +
+      '<div class="price">' +
+      (window.MyTalksData && window.MyTalksData.priceMarkup
+        ? window.MyTalksData.priceMarkup((durationPrices(a)[0] || {}).original || a.price)
+        : "₹" + esc((durationPrices(a)[0] || {}).price || a.price)) +
+      "</div>" +
+      '<span class="advisor-card__unit">30 min</span>' +
+      "</div>" +
       '<div class="btn-group">' +
       '<a class="btn btn--ghost btn--sm" href="' +
       base +
@@ -241,11 +255,15 @@
       el.addEventListener("change", render);
     });
     render();
+    window.MyTalksData.getPricing().catch(function () {
+      /* discount stays at last known value */
+    });
     document.addEventListener("mytalks:advisors-updated", function (event) {
       if (!event.detail || !event.detail.length) return;
       advisors = event.detail;
       render();
     });
+    document.addEventListener("mytalks:pricing-updated", render);
     if (window.MyTalksAnalytics) {
       window.MyTalksAnalytics.track("view_item_list", {
         item_list_id: "advisors",
@@ -380,11 +398,16 @@
         });
       }
     }
-    function paintProfile(person) {
+    var person = a;
+    function paintProfile(next) {
+      person = next;
       root.innerHTML = profileHtml(person, base);
     }
 
     paintProfile(a);
+    window.MyTalksData.getPricing().catch(function () {
+      /* discount stays at last known value */
+    });
     document.addEventListener("mytalks:advisors-updated", function (event) {
       var next = (event.detail || []).find(function (item) {
         return String(item.id) === String(id);
@@ -393,6 +416,9 @@
         applyAdvisorSeo(next);
         paintProfile(next);
       }
+    });
+    document.addEventListener("mytalks:pricing-updated", function () {
+      if (person) paintProfile(person);
     });
   }
 
@@ -526,8 +552,25 @@
       "</div></div>" +
       '<aside class="card profile-sidebar">' +
       '<p class="profile-price__label">from</p>' +
-      '<p class="profile-price"><span class="profile-price__amount">₹' +
-      esc((a.durationPrices && (a.durationPrices["30"] || a.durationPrices[30])) || a.price30 || a.price) +
+      '<p class="profile-price"><span class="profile-price__amount">' +
+      (function () {
+        var thirty = durationPrices(a)[0] || {};
+        var original = thirty.original || thirty.price || a.price30 || a.price;
+        var info =
+          window.MyTalksData && window.MyTalksData.pricedAmount
+            ? window.MyTalksData.pricedAmount(original)
+            : { original: original, price: original, percent: 0 };
+        if (!info.percent) return "₹" + esc(info.original);
+        return (
+          "₹" +
+          esc(info.price) +
+          '</span><span class="profile-price__sale"><s class="price-was">₹' +
+          esc(info.original) +
+          '</s> <span class="price-off">' +
+          esc(info.percent) +
+          "% off</span>"
+        );
+      })() +
       '</span><span class="profile-price__unit">30 min · no lectures</span></p>' +
       '<a class="btn btn--primary btn--block profile-price__book" href="' +
       base +
@@ -570,11 +613,15 @@
     }
     renderHome();
     grid.removeAttribute("aria-busy");
+    window.MyTalksData.getPricing().catch(function () {
+      /* discount stays at last known value */
+    });
     document.addEventListener("mytalks:advisors-updated", function (event) {
       if (!event.detail || !event.detail.length) return;
       advisors = event.detail;
       renderHome();
     });
+    document.addEventListener("mytalks:pricing-updated", renderHome);
   }
 
   async function initTestimonials() {

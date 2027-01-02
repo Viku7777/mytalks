@@ -432,7 +432,7 @@
         /* Error reporting optional */
       }
       if (!window.MyTalksDB) {
-        await loadScript(BASE + "/js/firestore.js");
+        await loadScript(BASE + "/js/firestore.js?v=202701021");
       }
       if (!window.MyTalksAuth) {
         await loadScript(BASE + "/js/auth.js");
